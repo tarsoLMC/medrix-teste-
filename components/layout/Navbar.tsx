@@ -47,7 +47,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <a
-              href="/"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}\/`}
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
               aria-label="Medrix — página inicial"
             >

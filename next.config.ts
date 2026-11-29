@@ -1,9 +1,10 @@
 import type { NextConfig } from 'next'
 
-// Hostinger: serve from the root of the selected domain.
-const basePath = ''
+// GitHub Pages project URL; set MEDRIX_BASE_PATH='' for a custom domain.
+const basePath = process.env.MEDRIX_BASE_PATH ?? '/medrix-teste-'
 
 const nextConfig: NextConfig = {
+  output: 'export',
   trailingSlash: true,
   basePath,
   assetPrefix: basePath,
