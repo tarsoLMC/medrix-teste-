@@ -32,6 +32,12 @@ jobs:
           test -d out/_next/static
           test -s out/works/DWXelx9DV1m.mp4
           test ! -e out/CNAME
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verify exported site in Chromium
+        run: node scripts/smoke-pages.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
