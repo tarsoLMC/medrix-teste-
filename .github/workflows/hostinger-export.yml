@@ -17,6 +17,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Bundle original font families locally
+        run: |
+          npm install --no-save --package-lock=false @fontsource-variable/inter @fontsource-variable/syne
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/layout.tsx')
+          s = p.read_text()
+          s = s.replace("import { Inter, Syne } from 'next/font/google'", "import '@fontsource-variable/inter'\nimport '@fontsource-variable/syne'")
+          start = s.index('const inter = Inter(')
+          end = s.index('export const viewport:', start)
+          s = s[:start] + s[end:]
+          s = s.replace('className={`${inter.variable} ${syne.variable}`}', """style={{ '--font-inter': '"Inter Variable"', '--font-syne': '"Syne Variable"' } as React.CSSProperties}""")
+          p.write_text(s)
+          PY
       - run: npm run build
       - name: Validate and package
         run: |
