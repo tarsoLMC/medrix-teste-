@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-nf9lfqwlm-tarso2.vercel.app/
-- Deployment novo: dpl_3xS95QErhiT5WqY7rxZF1F8Pp2Rw — READY, target preview/null.
-- Commit da implementação publicada: ece72b701f9919c6361826a30407da21184f0998.
+- Nova versão verificada: https://medrix-original-h69wkrmu4-tarso2.vercel.app/
+- Deployment novo: dpl_5ZEftscJnHB63FNFgqm2WbuSHerV — READY, target preview/null.
+- Commit da implementação publicada: 1b226c31d03a07652791bafab2d517f3ca023d31.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -116,3 +116,5 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Validação desta revisão: build e TypeScript aprovados. Chromium/iframe desktop 1366×650, 1366×768 e 1920×1080: Hero com altura do viewport; cada seção editorial e cada cena de depoimento com altura do viewport menos 96 px; nenhum título, parágrafo, campo ou vídeo ultrapassou verticalmente sua cena. Mobile 390 px sem overflow horizontal. A película permanece como transição entre as duas cenas.
 
 - Conferência adicional no Edge conectado em zoom 100%, viewport 1912×871: demais seções com 775 px úteis. Acrescentada folga de 16 px ao orçamento do player da abertura para tolerar diferenças de fonte entre navegadores.
+
+- Publicação final desta revisão: dpl_5ZEftscJnHB63FNFgqm2WbuSHerV, READY. Edge conectado em zoom 100% com viewport de 871 px: abertura começa abaixo do menu em y=96 e termina exatamente em y=871; altura de 775 px. Todas as demais seções editoriais medidas com 775 px. ZIP atualizado: Medrix_100porcento_Completo.zip (inclui áudio corrigido de Rosana).
