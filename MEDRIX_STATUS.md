@@ -165,3 +165,8 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Conferência pública em iframe 390×844: sem overflow horizontal, abertura com 756 px, texto de 16 px, arte mobile carregada com 640 px; dois depoimentos reproduzidos e pausa automática confirmada.
 - Telefones menores 320/360 px também sem overflow; em alturas pequenas a cena pode crescer para preservar leitura e controles, sem cortar conteúdo.
 - ZIP completo: Medrix_PC_Telefone_Completo.zip. Próxima ação: revisão do usuário no próprio telefone.
+
+## Robô projetor 30% maior no telefone
+- Ajuste solicitado na captura do iPhone: imagem do robô/projetor ampliada 1,3× apenas no telefone, com deslocamento óptico de -0,35 rem.
+- Mantidos o orçamento de altura da cena, os textos, o player e a versão desktop.
+- Reservada folga de 1,25 rem antes da legenda lateral para manter cabos e texto separados.

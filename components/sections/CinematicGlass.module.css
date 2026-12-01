@@ -278,3 +278,9 @@
   .copy h3 { font-size: 1.25rem; }
   .projectorSetup { height: 8rem; }
 }
+
+/* Phone-only optical enlargement: preserve the scene's layout budget. */
+@media (max-width: 44rem) {
+  .projectorSetup > img { transform: translateY(-.35rem) scale(1.3); transform-origin: center; }
+  .firstStory .service { margin-top: 1.25rem; }
+}
