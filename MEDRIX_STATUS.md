@@ -118,3 +118,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Conferência adicional no Edge conectado em zoom 100%, viewport 1912×871: demais seções com 775 px úteis. Acrescentada folga de 16 px ao orçamento do player da abertura para tolerar diferenças de fonte entre navegadores.
 
 - Publicação final desta revisão: dpl_5ZEftscJnHB63FNFgqm2WbuSHerV, READY. Edge conectado em zoom 100% com viewport de 871 px: abertura começa abaixo do menu em y=96 e termina exatamente em y=871; altura de 775 px. Todas as demais seções editoriais medidas com 775 px. ZIP atualizado: Medrix_100porcento_Completo.zip (inclui áudio corrigido de Rosana).
+
+## Robô cineasta aprovado
+- Usuário aprovou a prévia do robô com câmera e headphones dentro de portal orgânico lilás com profundidade.
+- Arte isolada em camada transparente WebP (1536×1024), sem incorporar texto ou vídeo à imagem.
+- Inserida somente na cena da Rosana; vídeo real e texto HTML preservados, sem interceptar cliques. Mobile reorganiza a arte antes do conteúdo para manter leitura natural.
+- Regra de zoom 100% e áudio centralizado de Rosana preservados.
+
+- Build/TypeScript aprovados. Validação Chromium: cena com 554/672/984 px em viewports de 650/768/1080 px (96 px reservados ao menu); mobile 390 px sem overflow horizontal. Arte decorativa sem pointer events, textos continuam HTML e vídeo continua MP4 real.

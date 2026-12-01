@@ -70,6 +70,7 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
 
   return (
     <article className={`${styles.story} ${index === 1 ? styles.reverse : ''}`} aria-labelledby={heading} data-reveal>
+      {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></div>}
       <figure className={styles.portrait}>
         <div className={styles.glass}>
           <div className={styles.viewfinder} aria-hidden="true">
@@ -220,7 +221,7 @@ export default function CinematicGlass() {
         <Story story={stories[0]} index={0} />
         </div>
         <FilmStrip />
-        <div className={styles.closing}>
+        <div id="rosana-medrix" className={styles.closing}>
         <Story story={stories[1]} index={1} />
         <footer className={styles.closeout} data-reveal>
           <div><p>O padrão Medrix.</p><h3>Estratégia. Qualidade. <span>Impacto.</span></h3></div>

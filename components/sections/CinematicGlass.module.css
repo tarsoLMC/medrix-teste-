@@ -177,3 +177,19 @@
 @media (max-width: 44rem) {
   .opening, .closing { min-width: 0; }
 }
+
+/* Approved filmmaker mascot: a separate transparent layer, never a screenshot. */
+.robotPortal { position: absolute; z-index: 0; left: -3rem; top: -.75rem; width: 70%; height: 100%; pointer-events: none; user-select: none; }
+.robotPortal img { width: 100%; height: 100%; object-fit: contain; object-position: right top; display: block; }
+.reverse .copy { max-width: 28rem; padding-top: clamp(3rem, 8svh, 6rem); }
+.reverse .playLayer { width: clamp(3.5rem, 9svh, 6rem); right: 40%; bottom: -.5rem; opacity: .7; }
+@media (min-width: 44.01rem) and (max-width: 64rem) {
+  .robotPortal { width: 70%; left: -1rem; top: -1rem; }
+  .reverse .copy { max-width: 24rem; }
+}
+@media (max-width: 44rem) {
+  .reverse .robotPortal { position: relative; grid-area: 1 / 1; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; max-width: 25rem; justify-self: center; }
+  .reverse .copy { grid-area: 2 / 1; padding-top: 0; max-width: none; }
+  .reverse .portrait { grid-area: 3 / 1; }
+  .reverse .playLayer { display: none; }
+}
