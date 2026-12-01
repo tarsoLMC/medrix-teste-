@@ -193,3 +193,31 @@
   .reverse .portrait { grid-area: 3 / 1; }
   .reverse .playLayer { display: none; }
 }
+
+/* Projection scene: genuine HTML/video above lightweight decorative assets. */
+.testimonialPortal { position: absolute; z-index: -1; width: 145%; height: 112%; max-width: none; left: -22.5%; top: -5%; pointer-events: none; user-select: none; }
+.firstStory .portrait { isolation: isolate; }
+.projectorSetup { position: relative; pointer-events: none; user-select: none; min-width: 0; z-index: 0; }
+.projectorSetup > img { display: block; width: 100%; height: 100%; object-fit: contain; position: relative; }
+.projectorBeam { position: absolute; z-index: -1; right: 83%; top: 33%; width: 240%; height: 30%; background: linear-gradient(270deg, #c58aff75, #a36ad51c 70%, transparent); clip-path: polygon(100% 43%, 100% 50%, 0 100%, 0 0); filter: blur(5px); opacity: .65; }
+@media (min-width: 44.01rem) {
+  .firstStory { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) minmax(0,.62fr); gap: clamp(1rem,2.5vw,2.5rem); }
+  .firstStory .portrait { grid-column: 1; grid-row: 1; }
+  .firstStory .copy { grid-column: 2; grid-row: 1; }
+  .firstStory .copy h3 { font-size: clamp(1.75rem,min(3vw,4.5svh),3rem); }
+  .firstStory .description { font-size: 1rem; }
+  .projectorSetup { grid-column: 3; grid-row: 1; align-self: start; width: 110%; margin-left: -4%; height: min(calc(100svh - 24rem),34rem); margin-top: -1rem; }
+}
+@media (min-width: 44.01rem) and (max-width: 64rem) {
+  .firstStory { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+  .firstStory .copy { padding-top: 10rem; }
+  .projectorSetup { position: absolute; right: 0; top: -1rem; width: 8rem; height: 11rem; margin: 0; }
+  .firstStory .copy h3 { font-size: 1.75rem; }
+}
+@media (max-width: 44rem) {
+  .firstStory .copy { grid-area: 2 / 1; }
+  .firstStory .portrait { grid-area: 3 / 1; width: min(78%,17rem); margin-block: 1rem; }
+  .projectorSetup { grid-area: 1 / 1; width: min(65%,13rem); height: auto; justify-self: end; }
+  .projectorBeam { width: 130%; opacity: .4; }
+  .testimonialPortal { width: 135%; left: -17.5%; }
+}

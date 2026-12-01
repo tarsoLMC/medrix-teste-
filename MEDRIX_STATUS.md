@@ -133,3 +133,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Acesso direto: https://medrix-original-dpsjnpvph-tarso2.vercel.app/#rosana-medrix
 - ZIP atualizado: Medrix_Robo_Portal_Completo.zip, com todos os arquivos versionados.
 - Próxima ação: revisão visual do usuário; nenhuma implementação pendente neste pedido.
+
+## Robô projetor com boné MEDRIX
+- Prévia aprovada: robô sem fones, boné MEDRIX, projetor, flight case, mixer, receptor e cabos XLR.
+- Arte recortada em WebP transparente; moldura orgânica independente atrás do primeiro player e feixe leve em CSS. Textos e vídeos continuam reais e interativos.
+- Composição desktop em três colunas com reserva para equipamentos; mobile organiza arte, texto e vídeo em fluxo natural. Cena da Rosana e áudio corrigido preservados.
+
+- Validação desta implementação: build Next.js/TypeScript aprovado; Chromium nas larguras 390, 412, 768, 1366, 1920 e 2560 px sem overflow horizontal. Abertura com 554/672/984 px em alturas desktop de 650/768/1080 px, reservando 96 px ao menu. Player real reproduziu após interação com controles nativos e sem erro. Sem teste em aparelhos físicos.

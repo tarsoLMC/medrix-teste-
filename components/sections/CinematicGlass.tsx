@@ -69,9 +69,10 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
   }
 
   return (
-    <article className={`${styles.story} ${index === 1 ? styles.reverse : ''}`} aria-labelledby={heading} data-reveal>
+    <article className={`${styles.story} ${index === 1 ? styles.reverse : styles.firstStory}`} aria-labelledby={heading} data-reveal>
       {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></div>}
       <figure className={styles.portrait}>
+        {index === 0 && <img className={styles.testimonialPortal} src="/cinematic/testimonial-portal.webp" alt="" width={960} height={1440} loading="lazy" decoding="async" aria-hidden="true" />}
         <div className={styles.glass}>
           <div className={styles.viewfinder} aria-hidden="true">
             <span><i className={playing ? styles.recording : ''} />{playing ? 'PLAY' : 'REC'}</span>
@@ -124,9 +125,9 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
         <p className={styles.testimonyLabel}>A experiência de quem viveu a parceria.</p>
       </div>
       {index === 0 ? (
-        <div className={styles.lensLayer} aria-hidden="true">
-          <Ornament name="orbita-lente" className={styles.lensOrbit} />
-          <Ornament name="lente" className={styles.lens} />
+        <div className={styles.projectorSetup} aria-hidden="true">
+          <div className={styles.projectorBeam} />
+          <img src="/cinematic/robot-projector.webp" alt="" width={960} height={1280} loading="lazy" decoding="async" />
         </div>
       ) : (
         <div className={styles.playLayer} aria-hidden="true">
