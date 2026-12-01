@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-7wccwkz9l-tarso2.vercel.app/
-- Deployment novo: dpl_3ppwFuuAXB6mSSh4mdb3CJo3ftCP — READY, target preview/null.
-- Commit da implementação publicada: 82d28fa73b140218aaa58159a140dc93c491cc58.
+- Nova versão verificada: https://medrix-original-g253br67z-tarso2.vercel.app/
+- Deployment novo: dpl_F4cULNEWLHAcex4ewaryPxJS9Zo4 — READY, target preview/null.
+- Commit da implementação publicada: baa3e460757b53a096cdbffab52581b2c903445d.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -158,3 +158,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 
 - Testes: build e TypeScript aprovados. Chromium: telefone 390×844 e 412×915, cenas com 756/827 px úteis e sem overflow horizontal; desktop 1366×650 e 1920×1080 mantém 554/984 px úteis.
 - Picture confirmou uso de robot-camera-mobile.webp no telefone e robot-portal.webp no desktop. Apenas dois players no DOM; iniciar Rosana pausa o primeiro. Ambos reproduziram sem erro. Não houve teste em aparelhos físicos.
+
+## Publicação PC + telefone
+- Commit: baa3e460757b53a096cdbffab52581b2c903445d. Deployment dpl_F4cULNEWLHAcex4ewaryPxJS9Zo4: READY.
+- URL: https://medrix-original-g253br67z-tarso2.vercel.app/#relatos-medrix
+- Conferência pública em iframe 390×844: sem overflow horizontal, abertura com 756 px, texto de 16 px, arte mobile carregada com 640 px; dois depoimentos reproduzidos e pausa automática confirmada.
+- Telefones menores 320/360 px também sem overflow; em alturas pequenas a cena pode crescer para preservar leitura e controles, sem cortar conteúdo.
+- ZIP completo: Medrix_PC_Telefone_Completo.zip. Próxima ação: revisão do usuário no próprio telefone.
