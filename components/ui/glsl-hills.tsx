@@ -24,6 +24,20 @@ const GLSLHills = ({
   useEffect(() => {
     if (!canvasRef.current) return
 
+    // Three.js requires WebGL2. Keep the page usable on devices without it.
+    let context: WebGL2RenderingContext | null = null
+    try {
+      context = canvasRef.current.getContext('webgl2', { antialias: false })
+    } catch {
+      // Some browsers deny GPU contexts instead of returning null.
+    }
+    if (!context) {
+      if (containerRef.current) {
+        containerRef.current.style.background = 'radial-gradient(ellipse at 50% 68%, #62349b24, transparent 65%)'
+      }
+      return
+    }
+
     class Plane {
       uniforms: { time: { type: string; value: number } }
       mesh: THREE.Mesh
@@ -167,6 +181,7 @@ const GLSLHills = ({
 
     const renderer = new THREE.WebGLRenderer({
       canvas: canvasRef.current,
+      context,
       antialias: false,
     })
     const scene = new THREE.Scene()

@@ -41,8 +41,26 @@ Integrar Cinematic Glass V3 — Vidro Lilás imediatamente após Hero e antes de
 
 ## Arquivos modificados e commits
 - Nesta etapa: recuperação dos 22 arquivos divergentes e inclusão deste status e do manifesto de integridade.
-- Commit do backup: consultar o histórico da branch backup/vercel-stable-20261201; registrar no próximo checkpoint.
+- Commit do backup verificado: dd379bd53d5c3fd2ac3d5ee0c7a9ac7218b83d7d.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 
 ## Próxima ação necessária
-Confirmar o push do backup verificado, integrar a seção e executar o build.
+Backup confirmado no GitHub. Seção integrada após Hero. Executar build e validar layout, reprodução e prévia Vercel.
+
+## Implementação em andamento
+- components/sections/CinematicGlass.tsx e .module.css, public/testimonials e public/cinematic.
+- app/page.tsx: apenas import dinâmico e inserção após Hero.
+- Dois MP4 H.264/AAC extraídos do HTML: 23,333 s (705.479 bytes) e 50,133 s (2.624.315 bytes); bytes dos vídeos preservados.
+- Cinco takes derivados dos posters reais de public/works; materiais de vidro e lente reaproveitados do ZIP aprovado.
+- Build da versão original recuperada passou antes da integração.
+
+## Testes locais em 01/12/2026
+- Build Next.js 16.2.3 com Turbopack e TypeScript: aprovado.
+- Dois vídeos iniciaram após clique, com áudio H.264/AAC; durações verificadas em ffprobe e navegador: 23,333197 s e 50,133333 s.
+- Ao iniciar Rosana, o primeiro vídeo ficou pausado. Videos usam preload none e playsinline; controles nativos aparecem na reprodução.
+- Layout via iframe Chromium nas larguras externas 390, 412, 768, 1440 e 2560 px. Larguras úteis medidas: 384, 406, 762, 1434 e 2554 px; scrollWidth igual ao clientWidth em todos os casos.
+- Desktop: primeiro vídeo à esquerda e segundo à direita. Mobile: conteúdo e vídeo em coluna, proporção 9:16 natural.
+- Falha preexistente: GLSLHills inicializava Three.js sem confirmar suporte WebGL2, interrompendo a hidratação no navegador sem GPU. Adicionado teste de contexto e fundo radial estático só quando WebGL2 não está disponível. Efeito original preservado com GPU.
+- Após correção: nenhuma falha de aplicação no console do teste responsivo; mensagens da extensão do navegador excluídas por não pertencerem ao site.
+- Refino final: título de abertura ajustado para evitar quebras excessivas; âncora com margem para o menu fixo.
+- Não houve teste em aparelhos físicos nem em Safari iOS. Validação em Chromium com larguras correspondentes; codecs e playsinline preparados para iOS/Android.

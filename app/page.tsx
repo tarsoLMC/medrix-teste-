@@ -5,6 +5,7 @@ import Hero from '@/components/sections/Hero'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 
 // Lazy load below-fold sections for performance
+const CinematicGlass = dynamic(() => import('@/components/sections/CinematicGlass'))
 const StatsBar = dynamic(() => import('@/components/sections/StatsBar'))
 const About = dynamic(() => import('@/components/sections/About'))
 const Services = dynamic(() => import('@/components/sections/Services'))
@@ -21,6 +22,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <CinematicGlass />
         <StatsBar />
         <About />
         <Services />
