@@ -203,5 +203,5 @@ main > [data-viewport-section] { scroll-margin-top: var(--header-offset); }
   [data-viewport-section="about"] .leading-relaxed { line-height: 1.5; }
 }
 @media (max-width: 704px) {
-  [data-viewport-section="about"] { padding-block: 20px; }
+  main > [data-viewport-section="about"] { padding-block: 20px; }
 }
