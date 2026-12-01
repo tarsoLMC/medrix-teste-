@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-44lpdherw-tarso2.vercel.app/
-- Deployment novo: dpl_EAWcWYbry3MUBBQy7wkqvLeci7wF — READY, target preview/null.
-- Commit da implementação publicada: 5cd5cce7a2dea0bab4fc9331ec64ddf3178e7cc1.
+- Nova versão verificada: https://medrix-original-nf9lfqwlm-tarso2.vercel.app/
+- Deployment novo: dpl_3xS95QErhiT5WqY7rxZF1F8Pp2Rw — READY, target preview/null.
+- Commit da implementação publicada: ece72b701f9919c6361826a30407da21184f0998.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -102,3 +102,5 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Vídeo copiado sem recompressão: hash do bitstream H.264 idêntico.
 - Saída AAC mono confirmada: voz e trilha centralizadas, sem separação entre fones.
 - Arquivo corrigido: public/testimonials/rosana-zain.mp4. Os hashes anteriores neste documento se referem à versão anterior do áudio.
+
+- Correção publicada em https://medrix-original-nf9lfqwlm-tarso2.vercel.app/ (READY). Página e MP4 HTTP 200; SHA-256 remoto idêntico ao arquivo corrigido. O ZIP entregue anteriormente contém o áudio anterior; fonte atualizada no GitHub.
