@@ -102,7 +102,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={styles.header}
       >
-        <div className={`${styles.glass} ${styles.bar}`} data-compact={scrolled}>
+        <div className={`${styles.glass} ${styles.bar}`} data-navbar-bar data-compact={scrolled}>
           {/* Logo */}
           <a
             href="/"

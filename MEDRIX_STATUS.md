@@ -170,3 +170,16 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Ajuste solicitado na captura do iPhone: imagem do robô/projetor ampliada 1,3× apenas no telefone, com deslocamento óptico de -0,35 rem.
 - Mantidos o orçamento de altura da cena, os textos, o player e a versão desktop.
 - Reservada folga de 1,25 rem antes da legenda lateral para manter cabos e texto separados.
+
+## Adaptação por largura e altura útil em todo o site
+- ViewportLayout mede visualViewport sem desfazer pinch zoom e ignora a redução temporária de altura enquanto um campo recebe o teclado. Reage a resize, rotação e altura real do cabeçalho.
+- Orçamento compartilhado: --screen-height, --header-offset, --scene-height e --viewport-unit. Desktop/telefone preservam suas composições; enquadramento considera barras do navegador e safe area do cabeçalho.
+- Seções editoriais passam a dimensionar grades, fotografia, logos, galeria e formulário em telefone/tablet, além do desktop. Foto e citação do fundador lado a lado no mobile. Processo/diferenciais em duas colunas; formulário em grade sem margens antigas de empilhamento.
+- Hero ganha composição para janelas largas e baixas; players de depoimento têm dimensão mínima segura em landscape. Robô projetor continua 30% maior apenas no telefone.
+- Conteúdo extenso pode crescer em telas muito baixas/estreitas: nenhum corte ou redução global de zoom é utilizado para prometer encaixe impossível. Conteúdo completo preservado.
+- Arquivos desta etapa: app/globals.css, app/page.tsx, components/layout/ViewportLayout.tsx, Navbar.tsx, Navbar.module.css, Hero.module.css e CinematicGlass.module.css.
+
+- Matriz Chromium: 320×740, 390×680, 390×844, 412×915, 768×1024, 844×390, 1024×768, 1366×650, 1920×1080, 2560×720 e 3440×1440. Nenhum overflow horizontal; corrigida borda decorativa em 1024 px.
+- Todas as seções/cenas medidas cabem na altura útil em 412×915, 768×1024, 1024×768, 1366×650, 1920×1080, 2560×720 e 3440×1440. Em 390×844, ajuste final de 10 px no padding de Sobre para completar o enquadramento; Contato já cabe após remover margens antigas.
+- Casos estreitos/baixos (320×740, 390×680 e 844×390) expandem seções com conteúdo extenso em fluxo normal, preservando legibilidade em vez de cortar ou escalar o site.
+- Limites: medições feitas em Chromium com iframes; Safari, teclados virtuais e safe area em aparelhos físicos não foram exercitados.

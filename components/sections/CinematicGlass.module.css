@@ -137,24 +137,24 @@
 @media (min-width: 44.01rem) {
   .wrap { padding-block: 0; }
   .opening, .closing {
-    min-height: calc(100svh - 6rem);
+    min-height: var(--scene-height);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(.75rem, 2svh, 1.5rem);
-    padding-block: clamp(.75rem, 2svh, 1.5rem);
+    gap: clamp(.75rem, calc(var(--viewport-unit, 1svh) * 2), 1.5rem);
+    padding-block: clamp(.75rem, calc(var(--viewport-unit, 1svh) * 2), 1.5rem);
     scroll-margin-top: 6rem;
   }
   .intro { padding-bottom: 0; gap: 2rem; }
-  .intro h2 { font-size: clamp(2rem, min(4vw, 6svh), 4rem); text-wrap: initial; }
+  .intro h2 { font-size: clamp(2rem, min(4vw, calc(var(--viewport-unit, 1svh) * 6)), 4rem); text-wrap: initial; }
   .eyebrow { margin-bottom: .65rem; }
-  .lede { font-size: clamp(1rem, 1.8svh, 1.125rem); }
+  .lede { font-size: clamp(1rem, calc(var(--viewport-unit, 1svh) * 1.8), 1.125rem); }
   .story, .reverse { padding-block: 0; gap: clamp(2rem, 5vw, 5rem); }
-  .portrait { width: min(100%, calc((100svh - 23rem) * .5625), 19rem); }
-  .closing .portrait { width: min(100%, calc((100svh - 20rem) * .5625), 21rem); }
+  .portrait { width: min(100%, calc((calc(var(--viewport-unit, 1svh) * 100) - 23rem) * .5625), 19rem); }
+  .closing .portrait { width: min(100%, calc((calc(var(--viewport-unit, 1svh) * 100) - 20rem) * .5625), 21rem); }
   .service { font-size: .875rem; margin-bottom: .75rem; max-width: none; }
-  .copy h3 { font-size: clamp(1.75rem, min(3.8vw, 5svh), 3.4rem); }
-  .description { font-size: clamp(1rem, 1.8svh, 1.125rem); line-height: 1.55; margin-top: .75rem; max-width: 46ch; }
+  .copy h3 { font-size: clamp(1.75rem, min(3.8vw, calc(var(--viewport-unit, 1svh) * 5)), 3.4rem); }
+  .description { font-size: clamp(1rem, calc(var(--viewport-unit, 1svh) * 1.8), 1.125rem); line-height: 1.55; margin-top: .75rem; max-width: 46ch; }
   .skills { margin-top: .85rem; }
   .testimonyLabel { margin-top: 1rem; padding-top: .65rem; }
   .glass { border-radius: 1.5rem; padding: .5rem; }
@@ -167,10 +167,10 @@
   .play strong { font-size: .8rem; }
   .play small { font-size: .7rem; }
   .playIcon { width: 2rem; }
-  .lensLayer { width: clamp(6rem, 16svh, 11rem); height: auto; top: -.5rem; right: -1rem; }
-  .playLayer { width: clamp(4rem, 12svh, 8rem); bottom: 0; }
+  .lensLayer { width: clamp(6rem, calc(var(--viewport-unit, 1svh) * 16), 11rem); height: auto; top: -.5rem; right: -1rem; }
+  .playLayer { width: clamp(4rem, calc(var(--viewport-unit, 1svh) * 12), 8rem); bottom: 0; }
   .closeout { margin-top: 0; padding-top: 1rem; gap: 1rem; flex-direction: row; align-items: center; }
-  .closeout h3 { font-size: clamp(1.2rem, 2.5svh, 1.75rem); }
+  .closeout h3 { font-size: clamp(1.2rem, calc(var(--viewport-unit, 1svh) * 2.5), 1.75rem); }
   .closeout p { margin-bottom: .4rem; }
   .filmSequence { margin-block: 1.5rem; }
 }
@@ -181,8 +181,8 @@
 /* Approved filmmaker mascot: a separate transparent layer, never a screenshot. */
 .robotPortal { position: absolute; z-index: 0; left: -3rem; top: -.75rem; width: 70%; height: 100%; pointer-events: none; user-select: none; }
 .robotPortal img { width: 100%; height: 100%; object-fit: contain; object-position: right top; display: block; }
-.reverse .copy { max-width: 28rem; padding-top: clamp(3rem, 8svh, 6rem); }
-.reverse .playLayer { width: clamp(3.5rem, 9svh, 6rem); right: 40%; bottom: -.5rem; opacity: .7; }
+.reverse .copy { max-width: 28rem; padding-top: clamp(3rem, calc(var(--viewport-unit, 1svh) * 8), 6rem); }
+.reverse .playLayer { width: clamp(3.5rem, calc(var(--viewport-unit, 1svh) * 9), 6rem); right: 40%; bottom: -.5rem; opacity: .7; }
 @media (min-width: 44.01rem) and (max-width: 64rem) {
   .robotPortal { width: 70%; left: -1rem; top: -1rem; }
   .reverse .copy { max-width: 24rem; }
@@ -204,9 +204,9 @@
   .firstStory { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) minmax(0,.62fr); gap: clamp(1rem,2.5vw,2.5rem); }
   .firstStory .portrait { grid-column: 1; grid-row: 1; }
   .firstStory .copy { grid-column: 2; grid-row: 1; }
-  .firstStory .copy h3 { font-size: clamp(1.75rem,min(3vw,4.5svh),3rem); }
+  .firstStory .copy h3 { font-size: clamp(1.75rem,min(3vw,calc(var(--viewport-unit, 1svh) * 4.5)),3rem); }
   .firstStory .description { font-size: 1rem; }
-  .projectorSetup { grid-column: 3; grid-row: 1; align-self: start; width: 110%; margin-left: -4%; height: min(calc(100svh - 24rem),34rem); margin-top: -1rem; }
+  .projectorSetup { grid-column: 3; grid-row: 1; align-self: start; width: 110%; margin-left: -4%; height: min(calc(calc(var(--viewport-unit, 1svh) * 100) - 24rem),34rem); margin-top: -1rem; }
 }
 @media (min-width: 44.01rem) and (max-width: 64rem) {
   .firstStory { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
@@ -228,7 +228,7 @@
 @media (max-width: 44rem) {
   .section { scroll-margin-top: 5.5rem; }
   .wrap { width: min(calc(100% - 2rem),30rem); padding-block: 0; }
-  .opening, .closing { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 5.5rem); gap: 1rem; padding-block: 1.25rem; scroll-margin-top: 5.5rem; }
+  .opening, .closing { display: flex; flex-direction: column; justify-content: center; min-height: var(--scene-height); gap: 1rem; padding-block: 1.25rem; scroll-margin-top: 5.5rem; }
   .intro { gap: .65rem; padding: 0; }
   .eyebrow { font-size: .75rem; margin-bottom: .5rem; }
   .intro h2 { font-size: clamp(1.9rem,8.1vw,2.8rem); letter-spacing: -.055em; }
@@ -238,7 +238,7 @@
   .firstStory .portrait, .reverse .portrait { width: 100%; max-width: 12rem; margin: 0; align-self: center; }
   .firstStory .portrait { grid-area: 1 / 1 / 5 / 2; }
   .reverse .portrait { grid-area: 1 / 2 / 5 / 3; }
-  .projectorSetup { grid-area: 1 / 2 / 2 / 3; width: 100%; height: clamp(8rem,23svh,12rem); max-height: 100%; margin: 0; align-self: center; justify-self: center; }
+  .projectorSetup { grid-area: 1 / 2 / 2 / 3; width: 100%; height: clamp(8rem,calc(var(--viewport-unit, 1svh) * 23),12rem); max-height: 100%; margin: 0; align-self: center; justify-self: center; }
   .projectorSetup > img { object-position: center; }
   .projectorBeam { top: 34%; right: 86%; height: 24%; width: 140%; opacity: .45; }
   .reverse .robotPortal { position: relative; grid-area: 1 / 1 / 2 / 2; width: 115%; max-width: none; height: auto; aspect-ratio: 1; margin-left: -8%; left: auto; top: auto; justify-self: center; }
@@ -283,4 +283,30 @@
 @media (max-width: 44rem) {
   .projectorSetup > img { transform: translateY(-.35rem) scale(1.3); transform-origin: center; }
   .firstStory .service { margin-top: 1.25rem; }
+}
+
+/* Short/wide windows retain usable video and type rather than collapsing to zero. */
+@media (min-width: 44.01rem) {
+  .opening, .closing { scroll-margin-top: var(--header-offset); }
+  .portrait { width: min(100%, max(8rem, calc((var(--screen-height) - 23rem) * .5625)),19rem); }
+  .closing .portrait { width: min(100%, max(8rem, calc((var(--screen-height) - 20rem) * .5625)),21rem); }
+  .projectorSetup { height: clamp(9rem,calc(var(--screen-height) - 24rem),34rem); }
+}
+@media (min-width: 44.01rem) and (max-height: 600px) {
+  .opening, .closing { gap: .75rem; padding-block: 1rem; }
+  .intro h2 { font-size: clamp(1.75rem,3vw,2.5rem); }
+  .firstStory, .reverse { gap: 1.25rem; }
+  .copy h3, .firstStory .copy h3 { font-size: 1.75rem; }
+  .copy .description { line-height: 1.4; }
+  .reverse .copy { padding-top: 1.5rem; }
+  .firstStory .copy { padding-top: 0; }
+  .service { margin-bottom: .5rem; }
+  .skills, .testimonyLabel { margin-top: .6rem; }
+  .closeout { flex-wrap: wrap; }
+}
+@media (min-width: 44.01rem) and (max-width: 64rem) and (max-height: 600px) {
+  .firstStory { grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); }
+  .firstStory .copy { padding-right: 7rem; }
+  .projectorSetup { width: 7rem; height: 9rem; top: .25rem; }
+  .firstStory .copy h3 { font-size: 1.5rem; }
 }

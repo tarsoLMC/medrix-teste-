@@ -1,5 +1,6 @@
 import dynamic from 'next/dynamic'
 import Navbar from '@/components/layout/Navbar'
+import ViewportLayout from '@/components/layout/ViewportLayout'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <ViewportLayout />
       <main>
         <Hero />
         <CinematicGlass />
