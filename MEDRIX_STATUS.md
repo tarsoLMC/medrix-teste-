@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-eyapbrkph-tarso2.vercel.app/
-- Deployment novo: dpl_5sC1eSJk2h8mHFY6NWkgE7Gg6Hkq — READY, target preview/null.
-- Commit da implementação publicada: ed365987f45646c42a3a14bc384cd7db4f4af422.
+- Nova versão verificada: https://medrix-original-2izghfxz0-tarso2.vercel.app/
+- Deployment novo: dpl_64zRRmgxjoUhR7zbf9XFA5UxsYL1 — READY, target preview/null.
+- Commit da implementação publicada: 6a5c004892347289adf64419fc8062e6ccea9d6f.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -201,3 +201,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Validação landscape Chromium: 852×393 (cenas 333 px; vídeo 139×247), 874×402 (342 px; vídeo 144×256), 932×430 (370 px; vídeo 160×284), 740×320 (260 px) e 844×280 (220/220,28 px). Menu reservado: 60 px.
 - Nenhum texto, figura ou footer ultrapassou verticalmente a cena nos testes finais; sem overflow horizontal. Tolerância subpixel inferior a 1 px. Rosana reproduziu sem erro.
 - Regressão: telefone em pé 390×844 mantém cenas de 756 px; desktop 1366×650 mantém 554 px. Não houve teste em Safari físico; correção orientada pelas capturas reais enviadas.
+
+## Publicação da correção horizontal
+- Commit 6a5c004892347289adf64419fc8062e6ccea9d6f. Deployment dpl_64zRRmgxjoUhR7zbf9XFA5UxsYL1: READY.
+- URL verificada: https://medrix-original-2izghfxz0-tarso2.vercel.app/#rosana-medrix
+- Publicação conferida em iframe 874×402: menu 60 px, cena 342 px, dois players de 144×256 px, vídeo da Rosana reproduzindo sem erro e sem overflow horizontal.
+- ZIP completo: Medrix_Horizontal_Corrigido_Completo.zip. Próxima ação: conferência no iPhone real do usuário; não afirmar teste físico em Safari.
