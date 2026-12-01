@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-dpsjnpvph-tarso2.vercel.app/
-- Deployment novo: dpl_HsZ9uVhcxSN7LinYtF2U6RRagLNH — READY, target preview/null.
-- Commit da implementação publicada: 70854561e28eb9dc3e7be652274fe78e39ee5de6.
+- Nova versão verificada: https://medrix-original-7wccwkz9l-tarso2.vercel.app/
+- Deployment novo: dpl_3ppwFuuAXB6mSSh4mdb3CJo3ftCP — READY, target preview/null.
+- Commit da implementação publicada: 82d28fa73b140218aaa58159a140dc93c491cc58.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -140,3 +140,12 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Composição desktop em três colunas com reserva para equipamentos; mobile organiza arte, texto e vídeo em fluxo natural. Cena da Rosana e áudio corrigido preservados.
 
 - Validação desta implementação: build Next.js/TypeScript aprovado; Chromium nas larguras 390, 412, 768, 1366, 1920 e 2560 px sem overflow horizontal. Abertura com 554/672/984 px em alturas desktop de 650/768/1080 px, reservando 96 px ao menu. Player real reproduziu após interação com controles nativos e sem erro. Sem teste em aparelhos físicos.
+
+## Publicação final do projetor
+- Commit publicado: 82d28fa73b140218aaa58159a140dc93c491cc58.
+- Deployment dpl_3ppwFuuAXB6mSSh4mdb3CJo3ftCP: READY, prévia independente.
+- URL verificada: https://medrix-original-7wccwkz9l-tarso2.vercel.app/#relatos-medrix
+- Navegador público: duas novas imagens carregadas, cena começa em y=96 e termina em y=936 no viewport de 936 px; sem overflow horizontal.
+- Duas novas imagens HTTP 200 e bytes idênticos à fonte local; depoimentos e cena da Rosana preservados.
+- Tentativa de publicação por lista de arquivos retornou missing_files; publicação concluída diretamente a partir do commit no GitHub, sem mudar produção.
+- ZIP completo: Medrix_Projetor_Completo.zip. Próxima ação: revisão visual do usuário.
