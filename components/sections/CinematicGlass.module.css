@@ -150,7 +150,7 @@
   .eyebrow { margin-bottom: .65rem; }
   .lede { font-size: clamp(1rem, 1.8svh, 1.125rem); }
   .story, .reverse { padding-block: 0; gap: clamp(2rem, 5vw, 5rem); }
-  .portrait { width: min(100%, calc((100svh - 22rem) * .5625), 19rem); }
+  .portrait { width: min(100%, calc((100svh - 23rem) * .5625), 19rem); }
   .closing .portrait { width: min(100%, calc((100svh - 20rem) * .5625), 21rem); }
   .service { font-size: .875rem; margin-bottom: .75rem; max-width: none; }
   .copy h3 { font-size: clamp(1.75rem, min(3.8vw, 5svh), 3.4rem); }

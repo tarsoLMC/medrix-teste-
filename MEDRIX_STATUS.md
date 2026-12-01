@@ -114,3 +114,5 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Escopo ampliado por confirmação do usuário: todas as seções do site. CSS desktop compartilhado ajusta espaços, títulos, foto/relato do fundador, galeria 3D, logos e formulário em duas colunas; Hero dimensionado pela altura sem o piso fixo anterior de 850 px.
 
 - Validação desta revisão: build e TypeScript aprovados. Chromium/iframe desktop 1366×650, 1366×768 e 1920×1080: Hero com altura do viewport; cada seção editorial e cada cena de depoimento com altura do viewport menos 96 px; nenhum título, parágrafo, campo ou vídeo ultrapassou verticalmente sua cena. Mobile 390 px sem overflow horizontal. A película permanece como transição entre as duas cenas.
+
+- Conferência adicional no Edge conectado em zoom 100%, viewport 1912×871: demais seções com 775 px úteis. Acrescentada folga de 16 px ao orçamento do player da abertura para tolerar diferenças de fonte entre navegadores.
