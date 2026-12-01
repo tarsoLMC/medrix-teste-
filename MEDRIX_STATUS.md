@@ -149,3 +149,12 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Duas novas imagens HTTP 200 e bytes idênticos à fonte local; depoimentos e cena da Rosana preservados.
 - Tentativa de publicação por lista de arquivos retornou missing_files; publicação concluída diretamente a partir do commit no GitHub, sem mudar produção.
 - ZIP completo: Medrix_Projetor_Completo.zip. Próxima ação: revisão visual do usuário.
+
+## Composição própria para telefone
+- Pedido: manter a relação visual do desktop em vez de empilhar robô, texto e vídeo.
+- Phone usa uma grade cinematográfica de duas colunas: vídeo e robô lado a lado, títulos na lateral; direção invertida para Rosana. Parágrafo e metadados ocupam a largura completa com leitura natural.
+- Arte quadrada exclusiva para robô cineasta no telefone, escolhida por picture/source; desktop preserva arte e geometria aprovadas. Textos mobile enxutos sem alterar a mensagem dos relatos.
+- Os mesmos players reais são compartilhados; sem cópia de vídeo, zoom artificial ou escala global.
+
+- Testes: build e TypeScript aprovados. Chromium: telefone 390×844 e 412×915, cenas com 756/827 px úteis e sem overflow horizontal; desktop 1366×650 e 1920×1080 mantém 554/984 px úteis.
+- Picture confirmou uso de robot-camera-mobile.webp no telefone e robot-portal.webp no desktop. Apenas dois players no DOM; iniciar Rosana pausa o primeiro. Ambos reproduziram sem erro. Não houve teste em aparelhos físicos.

@@ -9,6 +9,7 @@ const stories = [
     service: 'Conteúdo que evolui com a marca',
     title: 'Mais que imagens.',
     accent: 'Presença.',
+    mobileCopy: 'Um cliente conta como o conteúdo da Medrix transformou a presença da sua marca nas redes.',
     copy: 'Uma marca ganha presença quando o conteúdo traduz o valor do seu trabalho. Neste relato, um cliente mostra a evolução das suas redes durante a parceria com a Medrix.',
     skills: ['Identidade', 'Conteúdo', 'Consistência'],
     person: 'Cliente Medrix',
@@ -20,6 +21,7 @@ const stories = [
     service: 'Direção que deixa a mensagem natural',
     title: 'Intenção em',
     accent: 'cada frame.',
+    mobileCopy: 'Rosana, da Zaín, conta como a direção da equipe trouxe segurança e naturalidade às gravações.',
     copy: 'Antes da imagem, vem a escuta. Rosana, da Zaín Tricologia Avançada, conta como foi trabalhar com a equipe e receber orientação durante as gravações.',
     skills: ['Planejamento', 'Direção', 'Produção audiovisual'],
     person: 'Rosana · Zaín Tricologia Avançada',
@@ -70,7 +72,7 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
 
   return (
     <article className={`${styles.story} ${index === 1 ? styles.reverse : styles.firstStory}`} aria-labelledby={heading} data-reveal>
-      {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></div>}
+      {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><picture><source media="(max-width: 44rem)" srcSet="/cinematic/robot-camera-mobile.webp" /><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></picture></div>}
       <figure className={styles.portrait}>
         {index === 0 && <img className={styles.testimonialPortal} src="/cinematic/testimonial-portal.webp" alt="" width={960} height={1440} loading="lazy" decoding="async" aria-hidden="true" />}
         <div className={styles.glass}>
@@ -120,7 +122,7 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
         <p className={styles.service}>{story.service}</p>
         <h3 id={heading}>{story.title}<br /><span>{story.accent}</span></h3>
         <svg className={styles.ink} viewBox="0 0 300 28" fill="none" aria-hidden="true"><path d="M4 20C83 3 177 5 294 11M35 24C124 13 216 15 273 18" /></svg>
-        <p className={styles.description}>{story.copy}</p>
+        <p className={styles.description}><span className={styles.desktopCopy}>{story.copy}</span><span className={styles.mobileCopy}>{story.mobileCopy}</span></p>
         <ul className={styles.skills}>{story.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
         <p className={styles.testimonyLabel}>A experiência de quem viveu a parceria.</p>
       </div>
