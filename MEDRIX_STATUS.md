@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-h69wkrmu4-tarso2.vercel.app/
-- Deployment novo: dpl_5ZEftscJnHB63FNFgqm2WbuSHerV — READY, target preview/null.
-- Commit da implementação publicada: 1b226c31d03a07652791bafab2d517f3ca023d31.
+- Nova versão verificada: https://medrix-original-dpsjnpvph-tarso2.vercel.app/
+- Deployment novo: dpl_HsZ9uVhcxSN7LinYtF2U6RRagLNH — READY, target preview/null.
+- Commit da implementação publicada: 70854561e28eb9dc3e7be652274fe78e39ee5de6.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -126,3 +126,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Regra de zoom 100% e áudio centralizado de Rosana preservados.
 
 - Build/TypeScript aprovados. Validação Chromium: cena com 554/672/984 px em viewports de 650/768/1080 px (96 px reservados ao menu); mobile 390 px sem overflow horizontal. Arte decorativa sem pointer events, textos continuam HTML e vídeo continua MP4 real.
+
+## Publicação final do robô
+- Deployment dpl_HsZ9uVhcxSN7LinYtF2U6RRagLNH confirmado READY.
+- Prévia pública aberta no navegador: robô carregado com naturalWidth 1536, cena de 840 px dentro de viewport de 936 px com reserva do menu; sem rolagem horizontal.
+- Acesso direto: https://medrix-original-dpsjnpvph-tarso2.vercel.app/#rosana-medrix
+- ZIP atualizado: Medrix_Robo_Portal_Completo.zip, com todos os arquivos versionados.
+- Próxima ação: revisão visual do usuário; nenhuma implementação pendente neste pedido.
