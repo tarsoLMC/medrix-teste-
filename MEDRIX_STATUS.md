@@ -104,3 +104,13 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Arquivo corrigido: public/testimonials/rosana-zain.mp4. Os hashes anteriores neste documento se referem à versão anterior do áudio.
 
 - Correção publicada em https://medrix-original-nf9lfqwlm-tarso2.vercel.app/ (READY). Página e MP4 HTTP 200; SHA-256 remoto idêntico ao arquivo corrigido. O ZIP entregue anteriormente contém o áudio anterior; fonte atualizada no GitHub.
+
+## Ajuste de enquadramento por seção em zoom 100%
+- Abertura e primeiro relato agrupados em uma cena; Rosana e encerramento em outra.
+- Desktop dimensiona títulos, espaçamentos e players pela altura útil do viewport (svh), descontando 96 px do menu. Sem zoom, scale global ou corte de conteúdo.
+- Mobile mantém fluxo natural e legibilidade; não força textos e vídeo de uma coluna numa única tela.
+- Áudio centralizado de Rosana preservado.
+
+- Escopo ampliado por confirmação do usuário: todas as seções do site. CSS desktop compartilhado ajusta espaços, títulos, foto/relato do fundador, galeria 3D, logos e formulário em duas colunas; Hero dimensionado pela altura sem o piso fixo anterior de 850 px.
+
+- Validação desta revisão: build e TypeScript aprovados. Chromium/iframe desktop 1366×650, 1366×768 e 1920×1080: Hero com altura do viewport; cada seção editorial e cada cena de depoimento com altura do viewport menos 96 px; nenhum título, parágrafo, campo ou vídeo ultrapassou verticalmente sua cena. Mobile 390 px sem overflow horizontal. A película permanece como transição entre as duas cenas.

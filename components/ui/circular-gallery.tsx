@@ -192,6 +192,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             return (
               <div
                 key={`${item.title}-${i}`}
+                data-gallery-card
                 className="absolute w-[260px] h-[360px] pointer-events-none"
                 style={{
                   transform: `rotateY(${itemAngle}deg) translateZ(${effRadius}px)`,

@@ -132,3 +132,48 @@
 @media (prefers-reduced-motion: reduce) {
   .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Each editorial scene fits the usable desktop viewport at browser zoom 100%. */
+@media (min-width: 44.01rem) {
+  .wrap { padding-block: 0; }
+  .opening, .closing {
+    min-height: calc(100svh - 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(.75rem, 2svh, 1.5rem);
+    padding-block: clamp(.75rem, 2svh, 1.5rem);
+    scroll-margin-top: 6rem;
+  }
+  .intro { padding-bottom: 0; gap: 2rem; }
+  .intro h2 { font-size: clamp(2rem, min(4vw, 6svh), 4rem); text-wrap: initial; }
+  .eyebrow { margin-bottom: .65rem; }
+  .lede { font-size: clamp(1rem, 1.8svh, 1.125rem); }
+  .story, .reverse { padding-block: 0; gap: clamp(2rem, 5vw, 5rem); }
+  .portrait { width: min(100%, calc((100svh - 22rem) * .5625), 19rem); }
+  .closing .portrait { width: min(100%, calc((100svh - 20rem) * .5625), 21rem); }
+  .service { font-size: .875rem; margin-bottom: .75rem; max-width: none; }
+  .copy h3 { font-size: clamp(1.75rem, min(3.8vw, 5svh), 3.4rem); }
+  .description { font-size: clamp(1rem, 1.8svh, 1.125rem); line-height: 1.55; margin-top: .75rem; max-width: 46ch; }
+  .skills { margin-top: .85rem; }
+  .testimonyLabel { margin-top: 1rem; padding-top: .65rem; }
+  .glass { border-radius: 1.5rem; padding: .5rem; }
+  .screen { border-radius: 1rem; }
+  .viewfinder { padding-bottom: .35rem; }
+  .timecode { padding-top: .35rem; font-size: .55rem; }
+  .portrait figcaption { margin-top: .4rem; font-size: .8rem; }
+  .timecode span:first-child { max-width: 45%; }
+  .play { min-height: 2.75rem; padding: .4rem; gap: .45rem; inset-inline: .35rem; }
+  .play strong { font-size: .8rem; }
+  .play small { font-size: .7rem; }
+  .playIcon { width: 2rem; }
+  .lensLayer { width: clamp(6rem, 16svh, 11rem); height: auto; top: -.5rem; right: -1rem; }
+  .playLayer { width: clamp(4rem, 12svh, 8rem); bottom: 0; }
+  .closeout { margin-top: 0; padding-top: 1rem; gap: 1rem; flex-direction: row; align-items: center; }
+  .closeout h3 { font-size: clamp(1.2rem, 2.5svh, 1.75rem); }
+  .closeout p { margin-bottom: .4rem; }
+  .filmSequence { margin-block: 1.5rem; }
+}
+@media (max-width: 44rem) {
+  .opening, .closing { min-width: 0; }
+}

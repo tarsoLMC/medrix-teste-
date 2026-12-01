@@ -79,3 +79,35 @@ body {
     box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
   }
 }
+
+/* Desktop editorial sections: height follows the available viewport, never zoom. */
+@media (min-width: 1024px) {
+  main > [data-viewport-section] {
+    min-height: calc(100svh - 96px);
+    padding-block: clamp(20px, 3svh, 40px);
+    scroll-margin-top: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  [data-viewport-section] h2 { font-size: clamp(28px, 4.5svh, 44px); line-height: 1.12; }
+  [data-viewport-section] .mb-14, [data-viewport-section] .mb-16, [data-viewport-section] .mb-12 { margin-bottom: clamp(16px, 3svh, 28px); }
+  [data-viewport-section] .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: clamp(10px, 1.8svh, 20px); }
+  [data-viewport-section] .text-lg { font-size: clamp(16px, 2svh, 18px); }
+  [data-viewport-section="about"] [data-fit-photo] { height: clamp(220px, 43svh, 480px); }
+  [data-viewport-section="about"] [data-fit-quote] { position: relative; inset: auto; transform: none; margin-top: 12px; padding: 16px; }
+  [data-viewport-section="about"] .gap-12 { gap: clamp(24px, 4vw, 64px); }
+  [data-viewport-section="whyMedrix" i] .p-6 { padding: clamp(16px, 2.5svh, 24px); }
+  [data-viewport-section="clients"] .w-40 { width: clamp(100px, 17svh, 176px); height: clamp(100px, 17svh, 176px); }
+  [data-viewport-section="clients"] > .h-72 { height: clamp(80px, 13svh, 140px); margin-top: -24px; }
+  [data-gallery-stage] { height: clamp(250px, calc(100svh - 300px), 520px) !important; margin-top: 20px; }
+  [data-gallery-card] { height: clamp(200px, calc((100svh - 320px) * .78), 360px); width: clamp(144px, calc((100svh - 320px) * .563), 260px); margin-top: calc(clamp(200px, calc((100svh - 320px) * .78), 360px) / -2) !important; margin-left: calc(clamp(144px, calc((100svh - 320px) * .563), 260px) / -2) !important; }
+  [data-viewport-section="contact"] form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 20px; }
+  [data-viewport-section="contact"] form > :not([hidden]) { margin-top: 0; min-width: 0; }
+  [data-viewport-section="contact"] form > :nth-child(n+5) { grid-column: 1 / -1; }
+  [data-viewport-section="contact"] input, [data-viewport-section="contact"] select { min-height: 44px; padding-block: 10px; }
+  [data-viewport-section="contact"] textarea { height: clamp(72px, 12svh, 112px); min-height: 72px; }
+  [data-viewport-section="contact"] form button { min-height: 44px; padding-block: 12px; }
+  [data-viewport-section="contact"] .gap-12 { gap: clamp(24px, 4vw, 64px); }
+  [data-viewport-section="finalcta"] .text-3xl { font-size: clamp(28px, 5.5svh, 56px); }
+}

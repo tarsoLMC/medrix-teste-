@@ -9,7 +9,7 @@ const ctaMessage =
 
 export default function FinalCTA() {
   return (
-    <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+    <section data-viewport-section="finalcta" className="py-20 lg:py-32 bg-background relative overflow-hidden">
       {/* Purple gradient background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-violet-900/10" />

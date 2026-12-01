@@ -391,3 +391,10 @@
     margin-block: 100px 24px;
   }
 }
+
+@media (min-width: 1024px) {
+  .stage {
+    width: min(calc(100% - 64px), 1120px, calc((100svh - 124px) * 1.501));
+    margin-block: 100px 24px;
+  }
+}

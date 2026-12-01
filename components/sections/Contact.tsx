@@ -52,7 +52,7 @@ export default function Contact() {
   const labelClass = 'block text-xs font-heading font-bold tracking-wide text-text-secondary uppercase mb-1.5'
 
   return (
-    <section id="contato" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
+    <section data-viewport-section="contact" id="contato" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
       <InteractiveNeuralVortex />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">

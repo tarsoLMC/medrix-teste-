@@ -8,7 +8,7 @@ import InteractiveNeuralVortex from '@/components/ui/interactive-neural-vortex-b
 
 export default function Process() {
   return (
-    <section id="processo" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
+    <section data-viewport-section="process" id="processo" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
       <InteractiveNeuralVortex />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader

@@ -78,7 +78,7 @@ const WORKS: GalleryItem[] = [
 
 export default function Works() {
   return (
-    <section id="trabalhos" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
+    <section data-viewport-section="works" id="trabalhos" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
       <InteractiveNeuralVortex />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -97,7 +97,7 @@ export default function Works() {
         </motion.div>
       </div>
 
-      <div className="relative z-10 w-full mt-10" style={{ height: '520px' }}>
+      <div data-gallery-stage className="relative z-10 w-full mt-10" style={{ height: '520px' }}>
         <CircularGallery items={WORKS} radius={410} autoRotateSpeed={0.018} className="w-full h-full" />
       </div>
     </section>

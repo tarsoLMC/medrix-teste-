@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import styles from './CinematicGlass.module.css'
 
@@ -212,20 +212,21 @@ export default function CinematicGlass() {
       <div className={styles.beam} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
       <div className={styles.wrap}>
+        <div className={styles.opening}>
         <header className={styles.intro} data-reveal>
           <div><p className={styles.eyebrow}>A identidade ganha movimento.</p><h2 id="cinematic-title">Marcas feitas<br />para <span>marcar.</span></h2></div>
           <p className={styles.lede}>Produção audiovisual com identidade, estratégia e intenção.</p>
         </header>
-        {stories.map((story, index) => (
-          <Fragment key={story.video}>
-            <Story story={story} index={index} />
-            {index === 0 && <FilmStrip />}
-          </Fragment>
-        ))}
+        <Story story={stories[0]} index={0} />
+        </div>
+        <FilmStrip />
+        <div className={styles.closing}>
+        <Story story={stories[1]} index={1} />
         <footer className={styles.closeout} data-reveal>
           <div><p>O padrão Medrix.</p><h3>Estratégia. Qualidade. <span>Impacto.</span></h3></div>
           <a className={styles.cta} href={buildWhatsAppUrl('Olá! Vi os depoimentos no site da Medrix e gostaria de conversar sobre meu projeto.')} target="_blank" rel="noopener noreferrer">Vamos criar sua próxima história</a>
         </footer>
+        </div>
       </div>
     </section>
   )

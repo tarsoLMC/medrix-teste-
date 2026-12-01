@@ -108,7 +108,7 @@ export default function Services() {
   }, [])
 
   return (
-    <section id="servicos" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
+    <section data-viewport-section="services" id="servicos" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
       <InteractiveNeuralVortex />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

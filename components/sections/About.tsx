@@ -7,7 +7,7 @@ import { RAFAEL_INSTAGRAM_URL } from '@/lib/constants'
 
 export default function About() {
   return (
-    <section id="sobre" className="py-20 lg:py-32 lg:pb-64 bg-background max-lg:overflow-x-clip">
+    <section data-viewport-section="about" id="sobre" className="py-20 lg:py-32 lg:pb-64 bg-background max-lg:overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left: Text */}
@@ -84,7 +84,7 @@ export default function About() {
             </div>
 
             {/* Photo */}
-            <div className="relative h-[460px] sm:h-[560px] lg:h-[600px] rounded-2xl overflow-hidden border border-border shadow-2xl shadow-black/40">
+            <div data-fit-photo className="relative h-[460px] sm:h-[560px] lg:h-[600px] rounded-2xl overflow-hidden border border-border shadow-2xl shadow-black/40">
               <Image
                 src="/images/team/rafael.png"
                 alt="Rafael — Founder da Medrix"
@@ -111,7 +111,7 @@ export default function About() {
             </div>
 
             {/* Quote card — in normal flow on mobile, floats below the photo on lg+ */}
-            <div className="relative mt-6 lg:mt-0 lg:absolute lg:bottom-0 lg:left-4 lg:right-4 lg:translate-y-[62%] bg-surface-2/95 backdrop-blur-sm border border-border rounded-2xl p-6 shadow-2xl shadow-black/60">
+            <div data-fit-quote className="relative mt-6 lg:mt-0 lg:absolute lg:bottom-0 lg:left-4 lg:right-4 lg:translate-y-[62%] bg-surface-2/95 backdrop-blur-sm border border-border rounded-2xl p-6 shadow-2xl shadow-black/60">
               <div className="absolute inset-0 rounded-2xl bg-accent/[0.04]" />
               <div className="relative space-y-4">
                 <p className="text-sm font-heading font-semibold text-white/90 leading-relaxed">

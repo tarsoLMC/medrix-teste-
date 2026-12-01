@@ -15,7 +15,7 @@ const CLIENTS = [
 
 export default function Clients() {
   return (
-    <section id="clientes" className="relative py-20 lg:py-28 bg-background overflow-hidden">
+    <section data-viewport-section="clients" id="clientes" className="relative py-20 lg:py-28 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
