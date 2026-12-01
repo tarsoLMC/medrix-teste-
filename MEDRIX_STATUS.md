@@ -1,66 +1,97 @@
-# Medrix — continuidade
+# Medrix — status de continuidade
 
-Atualizado em 01/12/2026.
+Atualizado em 01/12/2026. Implementação e publicação concluídas.
 
-## Objetivo
-Integrar Cinematic Glass V3 — Vidro Lilás imediatamente após Hero e antes de StatsBar, em uma prévia independente na Vercel. Preservar todas as demais seções.
+## Objetivo atual
+Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
-## Versão estável e integridade
-- Original: https://medrix-original-previa.vercel.app/
-- Projeto Vercel: medrix-original / prj_1XRdyw1zENuuGQJcGlbcmuYdY0SR.
-- Implantação: dpl_9YSrXbLWNoriMrV7NkcLFtwHEBmZ.
-- Manifesto da API: 97 arquivos, sem truncamento na listagem.
-- 75 arquivos do GitHub já correspondiam; 22 foram recuperados do ZIP original e conferidos com os SHA-1 da implantação.
-- Resultado: 97/97 arquivos idênticos byte a byte. Manifesto completo: docs/vercel-stable-manifest.json. Prefixo src/ da implantação removido na raiz do projeto, sem alterar os bytes dos arquivos.
-- Backup existente backup/github-original preservado; cópia verificada em backup/vercel-stable-20261201.
-- Nenhuma implantação anterior foi removida; nenhum domínio original será reatribuído.
-
-## Decisões aprovadas
-- Next.js original, componente isolado, rolagem contínua.
-- Fundo escuro, luz lilás, equipamentos e elementos ópticos, vidro, rabiscos, parallax leve e película horizontal com cinco takes reais.
-- Depoimento 01: cliente Medrix (23 s), vídeo à esquerda; depoimento 02: Rosana / Zaín (50 s), vídeo à direita.
-- Textos: Marcas feitas para marcar; Mais que imagens. Presença; Intenção em cada frame; O padrão Medrix. Estratégia. Qualidade. Impacto.
-- Sem métricas ou falas inventadas; reprodução por interação, preload none, MP4 H.264/AAC e reduced motion.
-
-## Concluído
-- Implantação e endereço estável identificados.
-- Fonte original recuperada e integridade verificada.
-- Medrix_Previas_Secao_2.html recuperado; dois vídeos e posters extraídos sem alterar os bytes.
-- ZIP Medrix_Vidro_Lilas.zip recuperado como referência de materiais e do componente anterior.
-
-## Próximas etapas
-1. Salvar este backup integral no GitHub.
-2. Retornar a feature/cinematic-glass-v3 e integrar o componente e os dois relatos na ordem aprovada.
-3. Acrescentar película de cinco takes reais e efeitos leves; preservar Hero e todas as seções existentes.
-4. Build, validação responsiva e reprodução; corrigir problemas encontrados.
-5. Commit e prévia Vercel sem alterar produção ou o alias estável.
-6. Verificar publicação, registrar URLs/commits/testes e entregar ZIP completo.
-
-## Erros encontrados
-- A API de conteúdo Vercel trunca campos Base64 longos. Não usar esses dados parciais. A recuperação foi concluída com o ZIP existente, validado integralmente contra os hashes da implantação.
-
-## Arquivos modificados e commits
-- Nesta etapa: recuperação dos 22 arquivos divergentes e inclusão deste status e do manifesto de integridade.
-- Commit do backup verificado: dd379bd53d5c3fd2ac3d5ee0c7a9ac7218b83d7d.
+## Endereços e versões
+- Nova versão verificada: https://medrix-original-44lpdherw-tarso2.vercel.app/
+- Deployment novo: dpl_EAWcWYbry3MUBBQy7wkqvLeci7wF — READY, target preview/null.
+- Commit da implementação publicada: 5cd5cce7a2dea0bab4fc9331ec64ddf3178e7cc1.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
+- Repositório: https://github.com/tarsoLMC/medrix-teste-
+- Original preservado: https://medrix-original-previa.vercel.app/
+- Deployment original: dpl_9YSrXbLWNoriMrV7NkcLFtwHEBmZ — READY, alias original confirmado após publicação.
+- Projeto Vercel: medrix-original / prj_1XRdyw1zENuuGQJcGlbcmuYdY0SR; time team_Sk0dAkQdOEQ7Xr0m8GpnxnIe.
+- Backup integral verificado: backup/vercel-stable-20261201, commit dd379bd53d5c3fd2ac3d5ee0c7a9ac7218b83d7d.
+- Branch main e backup/github-original não foram modificadas. Nenhuma implantação foi apagada e nenhum domínio original foi reatribuído.
+
+## Integridade da recuperação
+A listagem de fontes da implantação original continha 97 arquivos, sem truncamento. A cópia do GitHub correspondia em 75; 22 arquivos diferentes ou ausentes foram recuperados do ZIP original existente, conferindo seu conteúdo contra os SHA-1 retornados pela Vercel.
+
+Resultado antes de editar: 97/97 arquivos idênticos byte a byte. O manifesto completo está em docs/vercel-stable-manifest.json. O prefixo src/ da implantação corresponde à raiz deste repositório, sem alteração dos bytes.
+
+Após a integração: 95/97 arquivos originais permanecem idênticos. As únicas alterações nesses arquivos são app/page.tsx, para inserir o componente, e components/ui/glsl-hills.tsx, para proteção em dispositivos sem WebGL2. A estrutura e o conteúdo das demais seções foram preservados.
+
+## Decisões aprovadas e implementadas
+- Fundo escuro, iluminação lilás, composição assimétrica, continuidade entre Hero, depoimentos e StatsBar.
+- Elementos ópticos realistas com lente em perspectiva e profundidade CSS; materiais de vidro da prévia aprovada reaproveitados.
+- Interface de cinema com REC, enquadramento e timecode ligado ao tempo real do vídeo.
+- Iluminação cinematográfica, parallax em camadas e ambiente imersivo.
+- Tipografia editorial; grão de película; película horizontal com cinco takes de produções reais.
+- Liquid Glass, rabiscos SVG animados e entradas cinematográficas leves.
+- Autoridade baseada nos dois relatos reais, sem métricas, falas ou resultados inventados.
+- Depoimento 01: cliente Medrix, 23,333197 s, vídeo à esquerda e texto à direita.
+- Depoimento 02: Rosana / Zaín Tricologia Avançada, 50,133333 s, vídeo à direita e texto à esquerda.
+- Mobile: texto e vídeo em coluna, proporção natural, elementos decorativos separados dos players.
+- Textos: Marcas feitas para marcar; Mais que imagens. Presença; Intenção em cada frame; O padrão Medrix. Estratégia. Qualidade. Impacto.
+- Reprodução após clique, preload none, playsinline, pausa dos outros vídeos, controles nativos e fallback de erro com link para o arquivo.
+- Animações da nova seção respeitam prefers-reduced-motion; parallax desligado em pointer coarse. Nenhuma dependência nova.
+
+## Materiais e procedência
+- Fonte dos dois depoimentos: Medrix_Previas_Secao_2.html, file_000000000970820e90646e78cc4ef8f9 / libfile_744007123888819186f7532503c86370.
+- Vídeos Base64 extraídos sem recompressão: H.264 + AAC, 360 × 640.
+- Cliente: 705479 bytes; SHA-1 746b11419d9ec978fac4fc80e699eea31142e16a.
+- Rosana: 2624315 bytes; SHA-1 63cc2719f90b917f35d2db7045afcaffc46fe853.
+- Posters convertidos em WebP; takes derivados dos posters reais de public/works.
+- Elementos visuais reaproveitados de Medrix_Vidro_Lilas.zip.
+
+## Arquivos modificados ou adicionados
+- app/page.tsx: import dinâmico e uma inserção após Hero.
+- components/sections/CinematicGlass.tsx.
+- components/sections/CinematicGlass.module.css.
+- components/ui/glsl-hills.tsx: teste de WebGL2 antes da inicialização do renderer.
+- public/testimonials/: dois MP4 e dois posters WebP.
+- public/cinematic/: lente, vidro, feixe, rabiscos e cinco takes.
+- MEDRIX_README.md: execução, build, retorno e limites da validação.
+- MEDRIX_STATUS.md e docs/vercel-stable-manifest.json.
+
+## Etapas concluídas
+- [x] Recuperar e verificar fonte original.
+- [x] Salvar backup integral no GitHub.
+- [x] Recuperar dois depoimentos reais.
+- [x] Implementar componente, película e integração ao site.
+- [x] Build e TypeScript locais aprovados.
+- [x] Verificar reprodução e pausa entre vídeos.
+- [x] Validar cinco larguras de tela.
+- [x] Commit no GitHub e build Vercel aprovados.
+- [x] Publicar prévia independente.
+- [x] Abrir publicação no navegador e reproduzir vídeos.
+- [x] Verificar HTTP e integridade dos arquivos publicados.
+- [x] Gerar ZIP completo e verificar CRC.
+
+## Testes e resultados
+- Build Next.js 16.2.3 / Turbopack e TypeScript aprovados localmente e na Vercel.
+- Chromium com iframe nas larguras externas 390, 412, 768, 1440 e 2560 px; larguras úteis 384, 406, 762, 1434 e 2554 px. scrollWidth igual a clientWidth em todos os casos.
+- Desktop intercalado confirmado por posição dos players e títulos. Mobile em coluna.
+- Dois vídeos reproduzidos por interação, localmente e na publicação. Rosana alcançou mais de 7 s de reprodução no teste público; iniciar o segundo pausou o primeiro.
+- Página nova, dois MP4, lente e quinto take responderam HTTP 200. Hashes dos dois MP4 publicados idênticos aos extraídos.
+- Original respondeu HTTP 200, sem o novo componente, e seu alias continuou ligado ao deployment original.
+- Nenhum erro de aplicação após a correção de WebGL; erros da extensão de automação não pertencem ao site.
+- Artefato ZIP da fonte completa: Medrix_Cinematic_Glass_V3_Completo.zip. Exclui dependências npm e build gerado; contém lockfile, imagens, vídeos e instruções para executar.
+
+## Erros encontrados e soluções
+1. API Vercel de conteúdo truncava campos Base64 longos: não usar os dados parciais. Recuperação concluída com ZIP existente validado pelos hashes dos 97 arquivos.
+2. Git push local sem autenticação: commits e atualização de branches realizados pelo conector autenticado do GitHub. Fonte local sincronizada e árvore conferida com o commit remoto.
+3. Preview gerenciado passava flags incompatíveis ao next dev: validação feita com a saída estática real do build em diretório temporário separado, sem mudar scripts ou framework do site.
+4. GLSLHills original gerava exceção quando o navegador não oferecia WebGL2: acrescentada verificação de contexto e fundo radial estático nesse caso. Efeito original mantido nos dispositivos compatíveis.
+
+## Limitações reais
+- Não houve teste em iPhone/Samsung físicos, Safari iOS ou Android nativo; responsividade validada em Chromium nas larguras correspondentes.
+- Os vídeos incorporados no HTML têm resolução original de 360 × 640; preservados para evitar nova perda de qualidade.
+- Comportamento do renderer com GPU não foi exercitado no navegador de validação, que não oferece WebGL; o fallback foi validado e o caminho compatível preserva o renderer original.
+- Nenhum serviço pago foi contratado.
 
 ## Próxima ação necessária
-Backup confirmado no GitHub. Seção integrada após Hero. Executar build e validar layout, reprodução e prévia Vercel.
-
-## Implementação em andamento
-- components/sections/CinematicGlass.tsx e .module.css, public/testimonials e public/cinematic.
-- app/page.tsx: apenas import dinâmico e inserção após Hero.
-- Dois MP4 H.264/AAC extraídos do HTML: 23,333 s (705.479 bytes) e 50,133 s (2.624.315 bytes); bytes dos vídeos preservados.
-- Cinco takes derivados dos posters reais de public/works; materiais de vidro e lente reaproveitados do ZIP aprovado.
-- Build da versão original recuperada passou antes da integração.
-
-## Testes locais em 01/12/2026
-- Build Next.js 16.2.3 com Turbopack e TypeScript: aprovado.
-- Dois vídeos iniciaram após clique, com áudio H.264/AAC; durações verificadas em ffprobe e navegador: 23,333197 s e 50,133333 s.
-- Ao iniciar Rosana, o primeiro vídeo ficou pausado. Videos usam preload none e playsinline; controles nativos aparecem na reprodução.
-- Layout via iframe Chromium nas larguras externas 390, 412, 768, 1440 e 2560 px. Larguras úteis medidas: 384, 406, 762, 1434 e 2554 px; scrollWidth igual ao clientWidth em todos os casos.
-- Desktop: primeiro vídeo à esquerda e segundo à direita. Mobile: conteúdo e vídeo em coluna, proporção 9:16 natural.
-- Falha preexistente: GLSLHills inicializava Three.js sem confirmar suporte WebGL2, interrompendo a hidratação no navegador sem GPU. Adicionado teste de contexto e fundo radial estático só quando WebGL2 não está disponível. Efeito original preservado com GPU.
-- Após correção: nenhuma falha de aplicação no console do teste responsivo; mensagens da extensão do navegador excluídas por não pertencerem ao site.
-- Refino final: título de abertura ajustado para evitar quebras excessivas; âncora com margem para o menu fixo.
-- Não houve teste em aparelhos físicos nem em Safari iOS. Validação em Chromium com larguras correspondentes; codecs e playsinline preparados para iOS/Android.
+A etapa solicitada está concluída. A próxima alteração deve partir da branch feature/cinematic-glass-v3 e da revisão visual da prévia publicada. Manter o endereço original e a branch de backup intactos. Não promover a prévia para produção sem uma instrução posterior do usuário.
