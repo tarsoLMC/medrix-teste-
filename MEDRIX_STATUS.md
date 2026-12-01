@@ -6,9 +6,9 @@ Atualizado em 01/12/2026. Implementação e publicação concluídas.
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
 
 ## Endereços e versões
-- Nova versão verificada: https://medrix-original-g253br67z-tarso2.vercel.app/
-- Deployment novo: dpl_F4cULNEWLHAcex4ewaryPxJS9Zo4 — READY, target preview/null.
-- Commit da implementação publicada: baa3e460757b53a096cdbffab52581b2c903445d.
+- Nova versão verificada: https://medrix-original-eyapbrkph-tarso2.vercel.app/
+- Deployment novo: dpl_5sC1eSJk2h8mHFY6NWkgE7Gg6Hkq — READY, target preview/null.
+- Commit da implementação publicada: ed365987f45646c42a3a14bc384cd7db4f4af422.
 - Branch de desenvolvimento: feature/cinematic-glass-v3.
 - Repositório: https://github.com/tarsoLMC/medrix-teste-
 - Original preservado: https://medrix-original-previa.vercel.app/
@@ -183,3 +183,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Todas as seções/cenas medidas cabem na altura útil em 412×915, 768×1024, 1024×768, 1366×650, 1920×1080, 2560×720 e 3440×1440. Em 390×844, ajuste final de 10 px no padding de Sobre para completar o enquadramento; Contato já cabe após remover margens antigas.
 - Casos estreitos/baixos (320×740, 390×680 e 844×390) expandem seções com conteúdo extenso em fluxo normal, preservando legibilidade em vez de cortar ou escalar o site.
 - Limites: medições feitas em Chromium com iframes; Safari, teclados virtuais e safe area em aparelhos físicos não foram exercitados.
+
+## Publicação adaptativa final
+- Commit ed365987f45646c42a3a14bc384cd7db4f4af422; deployment dpl_5sC1eSJk2h8mHFY6NWkgE7Gg6Hkq, READY.
+- URL pública verificada: https://medrix-original-eyapbrkph-tarso2.vercel.app/#relatos-medrix
+- Teste final 390×844: todas as dez seções/cenas editoriais medidas com 756 px úteis; Sobre e Contato confirmados após correções finais.
+- Rotação sem recarregar confirmada: 390×844 → 844×390 → 390×844 atualizou altura medida de 844 → 390 → 844 px e menu de 88 → 96 → 88 px, sem overflow horizontal.
+- Publicação em 1363×936: oito seções editoriais de 840 px, altura medida do navegador 936 px, menu 96 px, scrollWidth/clientWidth 1357 px. Build local e Vercel aprovados.
+- ZIP completo: Medrix_Adaptativo_Completo.zip. Original preservado. Próxima ação: revisão em aparelhos reais; ajustes pontuais podem ser feitos a partir desta branch.
