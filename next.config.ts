@@ -1,7 +1,8 @@
 import type { NextConfig } from 'next'
 
-// GitHub Pages project URL; set MEDRIX_BASE_PATH='' for a custom domain.
-const basePath = process.env.MEDRIX_BASE_PATH ?? '/medrix-teste-'
+// Served from the apex custom domain (agenciamedrix.com.br) at the root,
+// so no basePath. The github.io/medrix-site URL auto-redirects to the domain.
+const basePath = ''
 
 const nextConfig: NextConfig = {
   output: 'export',

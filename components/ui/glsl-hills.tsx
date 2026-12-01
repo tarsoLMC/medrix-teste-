@@ -165,20 +165,10 @@ const GLSLHills = ({
       }
     }
 
-    let renderer: THREE.WebGLRenderer
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas: canvasRef.current,
-        antialias: false,
-      })
-    } catch (error) {
-      // WebGL is optional: do not crash the entire page on unsupported GPUs.
-      console.warn('Medrix: WebGL unavailable; using static background.', error)
-      if (containerRef.current) {
-        containerRef.current.style.background = 'radial-gradient(ellipse at 50% 75%, rgba(139, 92, 246, 0.19), transparent 65%)'
-      }
-      return
-    }
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvasRef.current,
+      antialias: false,
+    })
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -217,10 +207,6 @@ const GLSLHills = ({
     return () => {
       window.removeEventListener('resize', resize)
       cancelAnimationFrame(animFrameId)
-      plane.mesh.geometry.dispose()
-      const material = plane.mesh.material
-      if (Array.isArray(material)) material.forEach((m) => m.dispose())
-      else material.dispose()
       renderer.dispose()
     }
   }, [cameraZ, planeSize, speed])

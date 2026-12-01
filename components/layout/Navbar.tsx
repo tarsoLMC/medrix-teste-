@@ -1,23 +1,85 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { NAV_LINKS, buildWhatsAppUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/lib/constants'
+import styles from './Navbar.module.css'
+
+const pillTransition = { type: 'spring', stiffness: 340, damping: 25, mass: 0.65 } as const
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState<string>()
+  const [hoveredHref, setHoveredHref] = useState<string>()
+  const [focusedHref, setFocusedHref] = useState<string>()
+  const [pillBounds, setPillBounds] = useState({ x: 0, width: 0 })
+  const headerRef = useRef<HTMLElement>(null)
+  const desktopNavRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const highlightedHref = hoveredHref ?? focusedHref ?? activeHref
+  const reduceMotion = useReducedMotion()
+
+  useLayoutEffect(() => {
+    const nav = desktopNavRef.current
+    const link = nav?.querySelector<HTMLAnchorElement>(`a[href="${highlightedHref}"]`)
+    if (!nav || !link) return
+
+    const measurePill = () => {
+      setPillBounds({ x: link.offsetLeft, width: link.offsetWidth })
+    }
+    measurePill()
+    const observer = new ResizeObserver(measurePill)
+    observer.observe(nav)
+    observer.observe(link)
+    return () => observer.disconnect()
+  }, [highlightedHref])
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const sections = Array.from(document.querySelectorAll(NAV_LINKS.map(({ href }) => href).join(','))).reverse()
+    const updateNavigation = () => {
+      setScrolled(window.scrollY > 20)
+      const sectionThreshold = Math.max(headerRef.current?.offsetHeight ?? 0, window.innerHeight / 3)
+      const activeSection = sections.find((section) => section.getBoundingClientRect().top <= sectionThreshold)
+      setActiveHref(activeSection ? `#${activeSection.id}` : undefined)
+    }
+    updateNavigation()
+    window.addEventListener('scroll', updateNavigation, { passive: true })
+    window.addEventListener('resize', updateNavigation)
+    return () => {
+      window.removeEventListener('scroll', updateNavigation)
+      window.removeEventListener('resize', updateNavigation)
+    }
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (!menuOpen) {
+      setHoveredHref(undefined)
+      setFocusedHref(undefined)
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false) }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    desktop.addEventListener('change', closeOnDesktop)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      desktop.removeEventListener('change', closeOnDesktop)
+      window.removeEventListener('keydown', closeOnEscape)
+    }
   }, [menuOpen])
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -25,90 +87,98 @@ export default function Navbar() {
     setMenuOpen(false)
     const el = document.querySelector(href)
     if (el) {
-      const navbarHeight = window.innerWidth >= 768 ? 80 : 64
-      const top = el.getBoundingClientRect().top + window.scrollY - navbarHeight
-      window.scrollTo({ top, behavior: 'smooth' })
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0
+      const top = el.getBoundingClientRect().top + window.scrollY - headerBottom - 12
+      window.scrollTo({ top, behavior: 'auto' })
     }
   }
 
   return (
     <>
       <motion.header
+        ref={headerRef}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-background/90 backdrop-blur-md border-b border-border'
-            : 'bg-transparent'
-        }`}
+        className={styles.header}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
+        <div className={`${styles.glass} ${styles.bar}`} data-compact={scrolled}>
+          {/* Logo */}
+          <a
+            href="/"
+            onClick={(e) => { e.preventDefault(); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }) }}
+            aria-label="Medrix — página inicial"
+            className="inline-flex shrink-0 items-center justify-self-start rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+          >
+            <Image
+              src="/images/logo/logo-navbar.png"
+              alt=""
+              width={270}
+              height={195}
+              className="h-auto w-[54px] lg:w-[58px]"
+              priority
+            />
+          </a>
+
+          {/* Desktop Nav */}
+          <nav ref={desktopNavRef} aria-label="Navegação principal" className="relative isolate hidden md:flex items-center gap-1 lg:gap-2" onPointerLeave={() => setHoveredHref(undefined)}>
+            <motion.span
+              aria-hidden="true"
+              className={`${styles.pill} ${styles.desktopPill}`}
+              initial={false}
+              animate={{ ...pillBounds, opacity: highlightedHref ? 1 : 0 }}
+              transition={reduceMotion ? { duration: 0 } : { ...pillTransition, opacity: { duration: 0.15 } }}
+            />
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                onPointerEnter={(event) => { if (event.pointerType !== 'touch') setHoveredHref(link.href) }}
+                onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocusedHref(link.href) }}
+                onBlur={() => setFocusedHref(undefined)}
+                aria-current={activeHref === link.href ? 'location' : undefined}
+                className={styles.navLink}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* CTA + Hamburger */}
+          <div className="flex items-center justify-self-end">
             <a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}\/`}
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-              aria-label="Medrix — página inicial"
+              href={buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden md:inline-flex ${styles.contactButton}`}
             >
-              <Image
-                src="/images/logo/logo-transparente.png"
-                alt="Medrix"
-                width={56}
-                height={56}
-                className="h-12 w-12 object-contain"
-                priority
-              />
+              Falar com a Medrix
             </a>
 
-            {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-sm text-text-secondary hover:text-white transition-colors duration-200 font-body tracking-wide focus:outline-none focus-visible:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* CTA + Hamburger */}
-            <div className="flex items-center gap-4">
-              <motion.a
-                href={buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE)}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="hidden md:inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white text-sm font-heading font-bold px-5 py-2.5 rounded-lg transition-colors duration-200"
-              >
-                Falar com a Medrix
-              </motion.a>
-
-              {/* Hamburger */}
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden flex flex-col gap-1.5 w-6 p-1 -m-1 cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-                aria-expanded={menuOpen}
-              >
-                <motion.span
-                  animate={menuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-                  className="block h-px w-full bg-white origin-center transition-all"
-                />
-                <motion.span
-                  animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-                  className="block h-px w-full bg-white"
-                />
-                <motion.span
-                  animate={menuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-                  className="block h-px w-full bg-white origin-center transition-all"
-                />
-              </button>
-            </div>
+            {/* Hamburger */}
+            <button
+              type="button"
+              ref={menuButtonRef}
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-light md:hidden"
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? 'medrix-mobile-nav' : undefined}
+            >
+              <motion.span
+                animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+                className="block h-px w-5 origin-center bg-white"
+              />
+              <motion.span
+                animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
+                className="block h-px w-5 bg-white"
+              />
+              <motion.span
+                animate={menuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+                className="block h-px w-5 origin-center bg-white"
+              />
+            </button>
           </div>
         </div>
       </motion.header>
@@ -121,9 +191,15 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 bg-background/98 backdrop-blur-xl flex flex-col items-center justify-center md:hidden"
+            className="fixed inset-0 z-30 bg-black/55 md:hidden"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                setMenuOpen(false)
+                menuButtonRef.current?.focus()
+              }
+            }}
           >
-            <nav className="flex flex-col items-center gap-8">
+            <nav id="medrix-mobile-nav" aria-label="Navegação móvel" className={`${styles.glass} ${styles.mobilePanel}`}>
               {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
@@ -132,8 +208,14 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.07 }}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-2xl font-heading font-bold text-white hover:text-accent-light transition-colors focus:outline-none focus-visible:text-accent-light"
+                  onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocusedHref(link.href) }}
+                  onBlur={() => setFocusedHref(undefined)}
+                  aria-current={activeHref === link.href ? 'location' : undefined}
+                  className={`${styles.navLink} ${styles.pillLink}`}
                 >
+                  {highlightedHref === link.href && (
+                    <motion.span layoutId="medrix-mobile-pill" transition={pillTransition} className={styles.pill} aria-hidden="true" />
+                  )}
                   {link.label}
                 </motion.a>
               ))}
@@ -144,7 +226,7 @@ export default function Navbar() {
                 href={buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 bg-accent text-white font-heading font-bold px-8 py-4 rounded-lg text-lg"
+                className={`mt-2 inline-flex ${styles.contactButton}`}
               >
                 Falar com a Medrix
               </motion.a>

@@ -36,9 +36,7 @@ export function Sparkles({
   useEffect(() => {
     initParticlesEngine(async (engine) => {
       await loadSlim(engine)
-    }).then(() => setIsReady(true)).catch((error) => {
-      console.warn('Medrix: optional particles unavailable.', error)
-    })
+    }).then(() => setIsReady(true))
   }, [])
 
   const id = useId()

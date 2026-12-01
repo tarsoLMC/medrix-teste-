@@ -1,0 +1,395 @@
+{
+  "deployment": "dpl_9YSrXbLWNoriMrV7NkcLFtwHEBmZ",
+  "sourcePrefix": "src/",
+  "files": [
+    {
+      "path": "src/.gitignore",
+      "uid": "5a84c70e31fa505adc9bb3bd622b97abe0ec2b7f"
+    },
+    {
+      "path": "src/CNAME",
+      "uid": "584d21b097474dc34fd3b3379e8290d28db11eee"
+    },
+    {
+      "path": "src/PRODUCT.md",
+      "uid": "e87ef1b3e56e7c3165f82f1d6d0b5080ade1ac4a"
+    },
+    {
+      "path": "src/app/apple-icon.png",
+      "uid": "166b9aeac853a57cd03a5e935078a7214cda0213"
+    },
+    {
+      "path": "src/app/globals.css",
+      "uid": "ceaf27d5e82011b74f06edadc797a4ee6d70a417"
+    },
+    {
+      "path": "src/app/icon.png",
+      "uid": "4f72af7b4166e1d0c8337db1e20b882e29e1efa8"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "uid": "6031144b6200f1ce50890713c0d8a00888ed1e2d"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "uid": "d066e30e3a630c6b38a6065279df126088c6d1f8"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "uid": "a07281945ebb1c6eab66d0a83c7e81873e490153"
+    },
+    {
+      "path": "src/components/layout/Footer.tsx",
+      "uid": "6b4095a81f24a83207dd13000702671ae2614798"
+    },
+    {
+      "path": "src/components/layout/Navbar.module.css",
+      "uid": "3b56f9860101166d1f329f57fb4aa6cabc2ca57f"
+    },
+    {
+      "path": "src/components/layout/Navbar.tsx",
+      "uid": "eae48c1d94e1860683dc671229ca7a1fc135aa98"
+    },
+    {
+      "path": "src/components/providers/MotionProvider.tsx",
+      "uid": "06643f265bc97b71cfd1418bc486d4ffa71c403b"
+    },
+    {
+      "path": "src/components/sections/About.tsx",
+      "uid": "db96edd6c7c5b8e7f1ffc60e18944a1de7fd8c54"
+    },
+    {
+      "path": "src/components/sections/Clients.tsx",
+      "uid": "5eeb63bfd3da4951d54711ec3dc7193361c9de63"
+    },
+    {
+      "path": "src/components/sections/Contact.tsx",
+      "uid": "f0bf6711098fb1ccc964a0cfc49c43b595f8b55b"
+    },
+    {
+      "path": "src/components/sections/FinalCTA.tsx",
+      "uid": "7ae04ca83aaffe866d84332f196cd64eb50900b9"
+    },
+    {
+      "path": "src/components/sections/Hero.module.css",
+      "uid": "24c31330b1134aab774bf5904f8bd76b04ea2149"
+    },
+    {
+      "path": "src/components/sections/Hero.tsx",
+      "uid": "442fd55f7d1bd98615c7d490217718839b098779"
+    },
+    {
+      "path": "src/components/sections/Process.tsx",
+      "uid": "ebfd25e115cdadf1c59fcc0ded4a89fd75dae6f6"
+    },
+    {
+      "path": "src/components/sections/Services.tsx",
+      "uid": "ba3e29bf8f1524412d9f2e98657f806a48170498"
+    },
+    {
+      "path": "src/components/sections/StatsBar.tsx",
+      "uid": "e832a4b24a5859bcf34dfec5481ccf3414531805"
+    },
+    {
+      "path": "src/components/sections/WhyMedrix.tsx",
+      "uid": "279fc44ce794b3b20aca00114d92418314229616"
+    },
+    {
+      "path": "src/components/sections/Works.tsx",
+      "uid": "1308688ad79a6f91ece0b6e8bb76fe3a42b9abcd"
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "uid": "6c8f8be109250304da3e8c6c7111ed26b7cd1f45"
+    },
+    {
+      "path": "src/components/ui/SectionHeader.tsx",
+      "uid": "10c0892ec996b75f34091c6e9016e18199ecb27a"
+    },
+    {
+      "path": "src/components/ui/WhatsAppButton.tsx",
+      "uid": "66f244dba94b61a6c19f917922af7c2299a5362c"
+    },
+    {
+      "path": "src/components/ui/WhatsAppIcon.tsx",
+      "uid": "23254d770ef4a50f6dfe30c91c85d2cf66a1cb48"
+    },
+    {
+      "path": "src/components/ui/circular-gallery.tsx",
+      "uid": "9e2a81961185143fdfedde761ac97e91c3c0c450"
+    },
+    {
+      "path": "src/components/ui/glsl-hills.tsx",
+      "uid": "494df7432dccfd4f07bc3570f41b201b455f2904"
+    },
+    {
+      "path": "src/components/ui/interactive-neural-vortex-background.tsx",
+      "uid": "4f4c6b82c01462e0abb76c5443892f0e97ab7c2f"
+    },
+    {
+      "path": "src/components/ui/sparkles.tsx",
+      "uid": "e7ddeb36c54058ef6ec4470441b070c17a2f9045"
+    },
+    {
+      "path": "src/components/ui/spotlight-card.tsx",
+      "uid": "f6f2eb5f5807600b173bb8c2450c3709be36d6e2"
+    },
+    {
+      "path": "src/imageLoader.ts",
+      "uid": "f89d5462c10fe7861ff18984c537a0653cc0983e"
+    },
+    {
+      "path": "src/lib/animations.ts",
+      "uid": "315f55f2094d665e0dd859b090b716c2c3af7539"
+    },
+    {
+      "path": "src/lib/constants.ts",
+      "uid": "3e3f8278898a488f4568d35762f54324c084ca29"
+    },
+    {
+      "path": "src/next-env.d.ts",
+      "uid": "9bfff799abb9a4d30186f7a8b68f91ac35157611"
+    },
+    {
+      "path": "src/next.config.ts",
+      "uid": "879f7ca0b49c30ed636a8e107e0fdf774d655be3"
+    },
+    {
+      "path": "src/package-lock.json",
+      "uid": "cf9a795e819ab8aa7878303512b1e2668e6d018b"
+    },
+    {
+      "path": "src/package.json",
+      "uid": "0b79f9e99879aeaf59b402b7876bcca10376ed3c"
+    },
+    {
+      "path": "src/postcss.config.mjs",
+      "uid": "6572e9cd2f54b7d06177b52d5fad2f8f6a9fecef"
+    },
+    {
+      "path": "src/public/CNAME",
+      "uid": "5ce9f594954d73ebff3b0161eae0cce1535f5503"
+    },
+    {
+      "path": "src/public/images/clients/amstel.jpg",
+      "uid": "437b4e50817dcb395fbb952aead1b87a1f121898"
+    },
+    {
+      "path": "src/public/images/clients/assistencia.png",
+      "uid": "733155a19171b5bcf24ef2de6cd65171d4ce7ee7"
+    },
+    {
+      "path": "src/public/images/clients/dr-eric-aguiar.png",
+      "uid": "1aae36598560117bdb6c6659fd083df27bd73d3d"
+    },
+    {
+      "path": "src/public/images/clients/stocks.png",
+      "uid": "e3fb502e4e680489467443b854536c04614334b9"
+    },
+    {
+      "path": "src/public/images/clients/zain.jpeg",
+      "uid": "99c5cf2a64d633c54f792d2dbeb8ca265ad6d260"
+    },
+    {
+      "path": "src/public/images/hero/antes-e-depois.jpg",
+      "uid": "b6a2cec9ae3ca1056923e0da0f471d3ce4b65aa2"
+    },
+    {
+      "path": "src/public/images/hero/audiovisual-de-marca.jpg",
+      "uid": "998755a3fbf6ec8d0c2b1be8ddc93d101b1c7e33"
+    },
+    {
+      "path": "src/public/images/hero/filme-institucional.jpg",
+      "uid": "d1fa57b9df203e6fffd77520c82d9fec056da57f"
+    },
+    {
+      "path": "src/public/images/hero/rafael.webp",
+      "uid": "182dd7d94cad52389e1c05a4a3d597d4730bf428"
+    },
+    {
+      "path": "src/public/images/hero/serie-educativa.jpg",
+      "uid": "229d7fac68f6a8c9aa2ffeb248ca3b707756c58a"
+    },
+    {
+      "path": "src/public/images/hero/transformacao-capilar.jpg",
+      "uid": "5e34818a62ffdcb1ff309aea39dc38c1ff2a74e9"
+    },
+    {
+      "path": "src/public/images/icons/alvo.png",
+      "uid": "18e2cde542d9eff53298b3813a5b52bc09fdac18"
+    },
+    {
+      "path": "src/public/images/icons/camera.png",
+      "uid": "9a2a71198ae6e9f476453298dcd803e0edc031ed"
+    },
+    {
+      "path": "src/public/images/icons/cerebro.png",
+      "uid": "487413d0a43974b9e9109823a8684ee51575cf76"
+    },
+    {
+      "path": "src/public/images/icons/conex\u00f5es.png",
+      "uid": "a0da5c54edec0f15965d7057e34fceb3a247550f"
+    },
+    {
+      "path": "src/public/images/icons/engrenagem.png",
+      "uid": "f5502f0adc7b43fe534a6abc5b7e2f43fdb0643e"
+    },
+    {
+      "path": "src/public/images/icons/foguete.png",
+      "uid": "f5e5f42b9225742c1b984038a61d2ec56f0420d1"
+    },
+    {
+      "path": "src/public/images/icons/megafone.png",
+      "uid": "e12547235bdf005ff8c69c6c2c46517d2d32c44f"
+    },
+    {
+      "path": "src/public/images/icons/play.png",
+      "uid": "e21d7c784dae99ad4d536213be9d230a26df7ec7"
+    },
+    {
+      "path": "src/public/images/icons/trafego.png",
+      "uid": "34cc1d6ba4aa69e15159a8ffcdf7fe5fe93e0307"
+    },
+    {
+      "path": "src/public/images/icons/up.png",
+      "uid": "3a0496438b116cf045283dadabc2f83dd10b6a17"
+    },
+    {
+      "path": "src/public/images/icons/xadrex.png",
+      "uid": "7e75f19382d60fc7b866d27446a12484871d17a5"
+    },
+    {
+      "path": "src/public/images/logo/logo-desenhada.png",
+      "uid": "530f6b51ee4b684a2d4882606681973151c3c41c"
+    },
+    {
+      "path": "src/public/images/logo/logo-mockup-sticker.png",
+      "uid": "532040cfc9b919ecfd8b366d29ab387561bafe3c"
+    },
+    {
+      "path": "src/public/images/logo/logo-navbar.png",
+      "uid": "1a7fe8259eca59542ba0c7d402c02fbf2f33b1d0"
+    },
+    {
+      "path": "src/public/images/logo/logo-simples.png",
+      "uid": "91090a7e9d57550a453ae906bab3f97247991ad8"
+    },
+    {
+      "path": "src/public/images/logo/logo-transparente.png",
+      "uid": "7eaf176d131e12bdd9fa13b8cd205750fd4574f3"
+    },
+    {
+      "path": "src/public/images/logo/paleta-cores.png",
+      "uid": "cd53f0c4df5efe2ab6558c1cdab8d6401e4aff2c"
+    },
+    {
+      "path": "src/public/images/team/rafael.png",
+      "uid": "069a15fd05538666817fbff0985d130537530378"
+    },
+    {
+      "path": "src/public/og-image.png",
+      "uid": "bb692bec07b050fe6f9c7a833ce5acb9e4acb8be"
+    },
+    {
+      "path": "src/public/robots.txt",
+      "uid": "cc4c677bdb560cb7ae46f4bd669218b02a0479f2"
+    },
+    {
+      "path": "src/public/works/DN1c9R_YqCU.jpg",
+      "uid": "77c7c1811b26b0d404fff032c36a7e61d5fb81ca"
+    },
+    {
+      "path": "src/public/works/DN1c9R_YqCU.mp4",
+      "uid": "c2b82b68119fc888d032a6c6571c2f6b5ba7b413"
+    },
+    {
+      "path": "src/public/works/DS7sOKXkh5L.jpg",
+      "uid": "a94d0109e22abff0ea3c31e92e2354dba3559fc5"
+    },
+    {
+      "path": "src/public/works/DS7sOKXkh5L.mp4",
+      "uid": "a0982d38ecc3a8ad1b299b89fa9d91fb17547936"
+    },
+    {
+      "path": "src/public/works/DW1v8R9DY5z.jpg",
+      "uid": "51b4507059ee9b8d0dd4242270d8519b549707a0"
+    },
+    {
+      "path": "src/public/works/DW1v8R9DY5z.mp4",
+      "uid": "6bba72cea390b9aac2d1bd01cc0d26577979722c"
+    },
+    {
+      "path": "src/public/works/DW4bm1Rj3yl.jpg",
+      "uid": "bf7af564d39a93cc9f878a40ad8c6bff85c27fff"
+    },
+    {
+      "path": "src/public/works/DW4bm1Rj3yl.mp4",
+      "uid": "799371bf8dfa5b7237ccd8444d0c752bc4750eed"
+    },
+    {
+      "path": "src/public/works/DWXelx9DV1m.jpg",
+      "uid": "698172fb1de2f0768332087c1fa94eabe7db7fa5"
+    },
+    {
+      "path": "src/public/works/DWXelx9DV1m.mp4",
+      "uid": "efb7173cf516e2a463151a52f1b799666414ca17"
+    },
+    {
+      "path": "src/public/works/DY4ys-9IkXW.jpg",
+      "uid": "8842eee395b1947ef7b10964838333f51dd5afcb"
+    },
+    {
+      "path": "src/public/works/DY4ys-9IkXW.mp4",
+      "uid": "f7023a08496cb0f723252270719a73a5381295ba"
+    },
+    {
+      "path": "src/public/works/DZ-5pvUJy11.jpg",
+      "uid": "217d42444577c75d75c5a74260360917f1ac089d"
+    },
+    {
+      "path": "src/public/works/DZ-5pvUJy11.mp4",
+      "uid": "53a0746196f59d005294da22e24788262ae13c47"
+    },
+    {
+      "path": "src/public/works/DZ5rycxJgJN.jpg",
+      "uid": "e9ef86aebcfcb8b302b5fb01a8be5a4a69692586"
+    },
+    {
+      "path": "src/public/works/DZ5rycxJgJN.mp4",
+      "uid": "8a9e718abfc12e413809b4c2a8aa87a165e3b348"
+    },
+    {
+      "path": "src/public/works/DZLDAouNVJL.jpg",
+      "uid": "7e527b633baf98f92892ada25748c386fc96084a"
+    },
+    {
+      "path": "src/public/works/DZLDAouNVJL.mp4",
+      "uid": "714c93b7801aab525d7fc0b69e857df126dfe992"
+    },
+    {
+      "path": "src/public/works/DZU421KorT7.jpg",
+      "uid": "c909d72c2d0a826ac8149e16e33263f9eb2530ed"
+    },
+    {
+      "path": "src/public/works/DZU421KorT7.mp4",
+      "uid": "54082480f0b44c2aba77b71fe8616f3d129a929d"
+    },
+    {
+      "path": "src/public/works/DZlRgXLRm_3.jpg",
+      "uid": "7e73d710e51d1c2b0cf075ef7f5cb89274cfc45d"
+    },
+    {
+      "path": "src/public/works/DZlRgXLRm_3.mp4",
+      "uid": "b50b0873554abc1307c10611c412cd593ee1c60a"
+    },
+    {
+      "path": "src/tailwind.config.ts",
+      "uid": "1f89f044fba1d3cde5cb87d1b9185f05f2861a15"
+    },
+    {
+      "path": "src/tsconfig.json",
+      "uid": "865634569fe46f9cb4d9cb1a306d728538568571"
+    }
+  ],
+  "verifiedFiles": 97
+}

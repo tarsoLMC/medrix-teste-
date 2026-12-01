@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { buildWhatsAppUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/lib/constants'
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
 
@@ -18,6 +19,23 @@ export default function WhatsAppButton({
   label = 'Falar no WhatsApp',
 }: WhatsAppButtonProps) {
   const url = buildWhatsAppUrl(message)
+  const [hideOverHero, setHideOverHero] = useState(true)
+
+  useEffect(() => {
+    if (!floating) return
+
+    const hero = document.getElementById('inicio')
+    if (!hero) {
+      setHideOverHero(false)
+      return
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setHideOverHero(entry.isIntersecting)
+    }, { rootMargin: '-72px 0px 0px' })
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [floating])
 
   if (floating) {
     return (
@@ -31,7 +49,7 @@ export default function WhatsAppButton({
         transition={{ delay: 2, duration: 0.4, type: 'spring' }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-shadow duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-shadow duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background ${hideOverHero ? 'max-md:invisible' : ''}`}
       >
         {/* Pulse ring */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping-slow opacity-30" />

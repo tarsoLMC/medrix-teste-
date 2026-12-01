@@ -208,8 +208,8 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                     ref={(el) => {
                       videoRefs.current[i] = el
                     }}
-                    src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${item.video}`}
-                    poster={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${item.poster}`}
+                    src={item.video}
+                    poster={item.poster}
                     muted
                     loop
                     playsInline
