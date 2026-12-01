@@ -155,3 +155,11 @@
 }
 
 .header { padding-top: max(12px, env(safe-area-inset-top)); }
+
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  .header { padding: 6px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .bar { min-height: 44px; padding: 0 6px 0 12px; border-radius: 16px; }
+  .bar > a:first-child img { width: 38px; }
+  .contactButton { min-height: 38px; border-radius: 12px; padding-inline: 12px; font-size: 12px; }
+  .navLink { font-size: 12px; padding: 8px; }
+}

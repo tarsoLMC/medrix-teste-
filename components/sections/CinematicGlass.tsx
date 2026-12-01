@@ -72,7 +72,7 @@ function Story({ story, index }: { story: (typeof stories)[number]; index: numbe
 
   return (
     <article className={`${styles.story} ${index === 1 ? styles.reverse : styles.firstStory}`} aria-labelledby={heading} data-reveal>
-      {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><picture><source media="(max-width: 44rem)" srcSet="/cinematic/robot-camera-mobile.webp" /><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></picture></div>}
+      {index === 1 && <div className={styles.robotPortal} aria-hidden="true"><picture><source media="(max-width: 44rem), (orientation: landscape) and (max-height: 600px) and (max-width: 1100px)" srcSet="/cinematic/robot-camera-mobile.webp" /><img src="/cinematic/robot-portal.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" /></picture></div>}
       <figure className={styles.portrait}>
         {index === 0 && <img className={styles.testimonialPortal} src="/cinematic/testimonial-portal.webp" alt="" width={960} height={1440} loading="lazy" decoding="async" aria-hidden="true" />}
         <div className={styles.glass}>

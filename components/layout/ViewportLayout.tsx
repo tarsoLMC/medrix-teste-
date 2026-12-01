@@ -19,7 +19,11 @@ export default function ViewportLayout() {
       const height = Math.round(viewport?.height ?? window.innerHeight)
       const typing = document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')
       if (typing && Math.abs(width - previousWidth) < 10 && height < previousHeight - 120) return
-      const header = Math.max(width <= 704 ? 88 : 96, (bar?.parentElement?.offsetHeight ?? 74) + 12)
+      const landscape = width > height && height <= 600 && width <= 1100
+      const header = Math.max(landscape ? 60 : width <= 704 ? 88 : 96, (bar?.parentElement?.offsetHeight ?? 74) + (landscape ? 8 : 12))
+      const playerWidth = Math.round(Math.max(96, Math.min(200, (height - header - 64) * 9 / 16)))
+      root.style.setProperty('--landscape-video-width', `${playerWidth}px`)
+      root.style.setProperty('--landscape-video-height', `${(playerWidth - 12) * 16 / 9}px`)
       root.style.setProperty('--screen-height', `${height}px`)
       root.style.setProperty('--viewport-unit', `${height / 100}px`)
       root.style.setProperty('--header-offset', `${header}px`)

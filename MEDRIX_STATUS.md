@@ -191,3 +191,13 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Rotação sem recarregar confirmada: 390×844 → 844×390 → 390×844 atualizou altura medida de 844 → 390 → 844 px e menu de 88 → 96 → 88 px, sem overflow horizontal.
 - Publicação em 1363×936: oito seções editoriais de 840 px, altura medida do navegador 936 px, menu 96 px, scrollWidth/clientWidth 1357 px. Build local e Vercel aprovados.
 - ZIP completo: Medrix_Adaptativo_Completo.zip. Original preservado. Próxima ação: revisão em aparelhos reais; ajustes pontuais podem ser feitos a partir desta branch.
+
+## Correção de iPhone horizontal — prioridade ao vídeo
+- Capturas do aparelho mostraram player reduzido a uma faixa e tipografia desproporcional.
+- Composição landscape independente em três colunas; player recebe largura/altura explícitas em pixels medidas do espaço útil, sem depender da porcentagem da coluna.
+- Menu compacto, texto auxiliar e títulos menores, arte quadrada da Rosana em landscape, footer integrado à cena. Safari text-size-adjust 100% evita inflação de texto após rotação.
+- Desktop e telefone em pé preservados; botão flutuante duplicado de WhatsApp sai da área dos players em landscape.
+
+- Validação landscape Chromium: 852×393 (cenas 333 px; vídeo 139×247), 874×402 (342 px; vídeo 144×256), 932×430 (370 px; vídeo 160×284), 740×320 (260 px) e 844×280 (220/220,28 px). Menu reservado: 60 px.
+- Nenhum texto, figura ou footer ultrapassou verticalmente a cena nos testes finais; sem overflow horizontal. Tolerância subpixel inferior a 1 px. Rosana reproduziu sem erro.
+- Regressão: telefone em pé 390×844 mantém cenas de 756 px; desktop 1366×650 mantém 554 px. Não houve teste em Safari físico; correção orientada pelas capturas reais enviadas.

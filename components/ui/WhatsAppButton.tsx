@@ -44,6 +44,7 @@ export default function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar com a Medrix no WhatsApp"
+        data-floating-whatsapp
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2, duration: 0.4, type: 'spring' }}

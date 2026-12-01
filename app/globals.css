@@ -205,3 +205,10 @@ main > [data-viewport-section] { scroll-margin-top: var(--header-offset); }
 @media (max-width: 704px) {
   main > [data-viewport-section="about"] { padding-block: 20px; }
 }
+
+/* Prevent Safari's automatic text inflation after rotating the phone. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  :root { --scene-height: max(160px,calc(var(--screen-height) - var(--header-offset))); --header-offset: 60px; --landscape-video-width: 140px; --landscape-video-height: 227.56px; }
+  [data-floating-whatsapp] { display: none; }
+}
