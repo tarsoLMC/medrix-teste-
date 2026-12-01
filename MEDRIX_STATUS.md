@@ -95,3 +95,10 @@ Após a integração: 95/97 arquivos originais permanecem idênticos. As únicas
 
 ## Próxima ação necessária
 A etapa solicitada está concluída. A próxima alteração deve partir da branch feature/cinematic-glass-v3 e da revisão visual da prévia publicada. Manter o endereço original e a branch de backup intactos. Não promover a prévia para produção sem uma instrução posterior do usuário.
+
+## Correção do áudio de Rosana
+- Solicitação: voz presente apenas no canal direito; música/ambiente no esquerdo.
+- Áudio dos dois canais combinado em mono centralizado (reprodução nos dois fones), preservando voz e trilha. Ganho fixo ajustado para pico de -1,5 dB antes da codificação AAC.
+- Vídeo copiado sem recompressão: hash do bitstream H.264 idêntico.
+- Saída AAC mono confirmada: voz e trilha centralizadas, sem separação entre fones.
+- Arquivo corrigido: public/testimonials/rosana-zain.mp4. Os hashes anteriores neste documento se referem à versão anterior do áudio.
