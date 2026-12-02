@@ -361,3 +361,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Deployment dpl_BLQA9okJbK2VcAsBrupKPKYe4yJi: READY. Build/TypeScript locais aprovados.
 - Conferência pública confirmou: Services → FinalCTA → WhyMedrix, somente uma instância de FinalCTA e URL WhatsApp preservada. PC 1366×768 e telefone 390×844 sem overflow horizontal; console capturado sem erros.
 - Captura: Medrix_Proximo_Passo_Publicado.jpg. ZIP: Medrix_Proximo_Passo_Completo.zip. Original e outras versões preservados. Próxima ação: revisão do usuário.
+
+## CTA cinematográfico — implementação da prévia aprovada
+- Referência aprovada: títulos em arco, palavras-chave lilás com brilho seletivo, fundo preto/lilás com profundidade, botão verde-lima sólido e texto/ícone pretos. Não usar imagem da seção como implementação.
+- FinalCTA.tsx reconstruído: texto nativo em SVG textPath, título HTML acessível equivalente, parágrafos e link WhatsApp reais. Composição mobile em três arcos; composição compacta de paisagem em duas colunas.
+- FinalCTA.module.css cria o ambiente inteiro: volumes de luz, arcos ópticos, rastros SVG, piso em perspectiva e 22 partículas leves. Animações pausam fora da tela/aba oculta; prefers-reduced-motion mantém fundo estático.
+- Botão #B5F36A sem neon ou reflexo verde, rótulo Quero crescer com a Medrix, mensagem WhatsApp atualizada; mesma posição após Serviços. Outras seções preservadas.
+- Build Next.js, TypeScript e git diff --check aprovados. HTML exportado confirma instância única após Serviços, cinco textPaths e ausência de img/canvas/video no bloco; WhatsApp correto.
+- Limitação de QA: navegador conectado indisponível (requer contexto do navegador de origem); nenhuma outra superfície CUA disponível. Não afirmar validação visual ou ausência de overflow em navegador nesta etapa. Próxima ação: publicar prévia independente e verificar resposta pública; revisar visualmente quando o navegador estiver disponível.
