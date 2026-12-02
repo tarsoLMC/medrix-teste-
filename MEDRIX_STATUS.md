@@ -255,3 +255,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Conferência pública final em 874×402: data-renderer=webgl, sem overflow horizontal, sem erros capturados no console, texto separado da fita.
 - Versões intermediárias 390×844 e 1366×650 também confirmaram WebGL no mesmo navegador. Safari físico não exercitado.
 - Build local e Vercel aprovados. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário no aparelho.
+
+## Correção de interpretação — arte aprovada estática
+- Usuário esclareceu: NÃO pediu movimento nem alteração da fita. Quer exatamente a composição enviada, incorporada a fundo com aspecto de profundidade.
+- About agora usa o arquivo aprovado sem repintar/redesenhar a fita; enquadramentos desktop/telefone selecionados por CSS, removendo a prancha e rótulos externos. Textos visuais fazem parte da arte aprovada; conteúdo equivalente em HTML fica disponível aos leitores de tela.
+- Fundo preto com volumes de luz, sombras e piso em perspectiva estáticos. Bordas suavizadas e composição em screen integram o preto ao ambiente. Nenhum canvas, Three.js, animação, parallax ou partículas nesta seção. AboutRibbon3D.tsx fica preservado no histórico/projeto, sem importação ou execução.
+- Sem CTA e sem foto de Rafael neste bloco. Restante do site preservado. Enquadramento considera --scene-height, sem zoom artificial do navegador.
+- Build/TypeScript aprovados; conferência inicial desktop 1366×650 e telefone 390×844 comparou a composição com a referência original. Próxima ação: conferência final e publicação independente.
