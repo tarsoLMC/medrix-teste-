@@ -106,3 +106,9 @@
 @media (prefers-reduced-motion: reduce) { .starfield i { animation: none; } }
 
 .section[data-scene-motion="paused"] .starfield i { animation-play-state: paused; }
+/* Keep the moving geometry clear of copy in the short landscape composition. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .ribbon { inset: 40% 30% 16% 16%; }
+  .videos { left: 78%; top: 40%; width: 21%; }
+}
+@media (min-width: 1024px) and (min-height: 601px) { .videos { top: 32%; } }
