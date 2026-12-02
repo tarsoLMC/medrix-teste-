@@ -484,3 +484,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Código107ac28fcd759c78c81d0b3d9edbd783c1d45fb3. Prévia:https://medrix-original-p1qlib0ct-tarso2.vercel.app/#sobre
 - Deployment dpl_2J2JFxXJbpb6edBa4T2YDKvPQD8q READY. Chrome público confirmou active true, transform da luz variando de matrix1.07487 para0.983269 e dashoffset de-621.167 para-27.1042; fita transform none. Visual e leitura conferidos.
 - ZIP completo:Medrix_Quem_Somos_Luzes_Continuas_Completo.zip. Original e prévias anteriores preservados. Próxima ação:revisão visual do usuário.
+
+## Correção — reutilizar exatamente o fundo de Serviços
+- Usuário informou que o efeito anterior não correspondia à referência. AboutEnergy agora retorna diretamente InteractiveNeuralVortex, o mesmo componente, opacidade0.9 e montagem direta na seção usados em Serviços. Removidos wrappers/máscaras, auroras, caminhosSVG e controle específico da tentativa anterior; CSS AboutEnergy.module.css removido. Fita e composição preservadas.
+- Causa adicional confirmada no teste: WebGL indisponível deixava canvas300×150 sem frames. Componente compartilhado agora desenha o mesmo campo procedural por canvas2D quando getContextWebGL falha, com ponteiro central fixo, cerca de16mil pixels e limite12FPS; mantém WebGL como primeira opção. Pausa fora da viewport/aba e movimento reduzido preservados nos dois caminhos.
+- Teste real local confirmou renderer software, rendering active e frame avançando de3332.7 para30993.3. Serviços e Quem somos usam o mesmo caminho de renderização. Nenhuma alegação de que CSS transform ou strokeDashoffset equivale à animação do campo.
+- scripts/verify-motion.cjs ampliado para testar desenho2D, entrada/saída, pausa e orçamento de pixels; aprovado junto com build/TypeScript. QA390×680: altura592px, sem overflow, fita transform none; layout desktop conferido.
+- Próxima ação:commit, publicar e confirmar frames no endereço público.

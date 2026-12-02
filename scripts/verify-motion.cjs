@@ -50,4 +50,15 @@ service.doc.hidden=true;service.visibility();assert.equal(service.frames.size,0)
 service.doc.hidden=false;service.visibility();assert.equal(service.frames.size,1)
 service.media.matches=true;service.preference();assert.equal(service.frames.size,0)
 service.enter(false);service.cleanup();assert.equal(service.frames.size,0)
+let softwareDraws=0
+const softwareContext={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData:()=>softwareDraws++}
+const softwareCanvas={parentElement:{clientWidth:960,clientHeight:540},dataset:{},getContext:type=>type==='2d'?softwareContext:null}
+const software=fixture('components/ui/interactive-neural-vortex-background.tsx',[softwareCanvas])
+assert.equal(softwareCanvas.dataset.renderer,'software')
+assert.equal(software.frames.size,0);software.enter(true);software.frame();assert.equal(softwareDraws,1)
+assert.ok(softwareCanvas.width*softwareCanvas.height<18000)
+software.doc.hidden=true;software.visibility();assert.equal(software.frames.size,0)
+software.doc.hidden=false;software.visibility();assert.equal(software.frames.size,1)
+software.enter(false);assert.equal(software.frames.size,0);software.cleanup()
+console.log('PASS: software fallback renders actual field, respects visibility and pixel budget')
 console.log('PASS: GPU viewport/visibility/reduced-motion/manual override/pixel cap/cleanup/fallback; safe reveal; services viewport/visibility/reduced-motion')

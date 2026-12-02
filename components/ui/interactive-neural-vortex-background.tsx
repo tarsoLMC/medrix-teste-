@@ -2,6 +2,94 @@
 
 import { useEffect, useRef } from 'react'
 
+/** Low-resolution rendering of the same field when a GPU context is unavailable. */
+function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boolean) {
+  let ctx: CanvasRenderingContext2D | null = null
+  try { ctx = canvas.getContext('2d', { alpha: true }) } catch { return }
+  if (!ctx) return
+  const context = ctx
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false
+  let frame = 0
+  let lastDraw = -Infinity
+  let disposed = false
+  const cosine = Math.cos(1), sine = Math.sin(1)
+  let image: ImageData
+  const resize = () => {
+    const parent = canvas.parentElement
+    const ratio = Math.max(.25, (parent?.clientWidth || innerWidth) / Math.max(1, parent?.clientHeight || innerHeight))
+    // Roughly 16,000 software pixels; the browser smoothly scales the field.
+    canvas.width = Math.max(40, Math.min(240, Math.round(Math.sqrt(16000 * ratio))))
+    canvas.height = Math.max(24, Math.round(canvas.width / ratio))
+    image = context.createImageData(canvas.width, canvas.height)
+    lastDraw = -Infinity
+  }
+  const draw = (now: number) => {
+    const w = canvas.width, h = canvas.height, ratio = w / h
+    const scroll = window.pageYOffset / (2 * window.innerHeight)
+    const mix = .32 + .16 * Math.sin(2 * scroll + 1.2)
+    const red = .42 + .13 * mix + .20 * Math.sin(2 * scroll + 1.5)
+    const green = .18 + .04 * mix
+    const blue = .82 + .14 * mix + .55 * Math.sin(2 * scroll + 1.5)
+    const time = now * .001
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const vx = (x + .5) / w, vy = 1 - (y + .5) / h
+      let ux = .5 * vx * ratio, uy = .5 * vy
+      const distance = Math.min(1, Math.hypot((vx - .5) * ratio, vy - .5))
+      const pointer = .5 * (1 - distance) ** 2
+      let ax = 0, ay = 0, rx = 0, ry = 0, scale = 8
+      for (let j = 0; j < 15; j++) {
+        // GLSL column-major mat2(cos,sin,-sin,cos).
+        const nextUx = cosine * ux - sine * uy
+        uy = sine * ux + cosine * uy; ux = nextUx
+        const nextAx = cosine * ax - sine * ay
+        ay = sine * ax + cosine * ay; ax = nextAx
+        const lx = ux * scale + j + ax - time, ly = uy * scale + j + ay - time
+        ax += Math.sin(lx) + 2.4 * pointer; ay += Math.sin(ly) + 2.4 * pointer
+        rx += (.5 + .5 * Math.cos(lx)) / scale; ry += (.5 + .5 * Math.cos(ly)) / scale
+        scale *= 1.2
+      }
+      let noise = 1.2 * (rx + ry) ** 3
+      noise += noise ** 10
+      noise = Math.max(0, noise - .5) * (1 - Math.hypot(vx - .5, vy - .5))
+      const i = (y * w + x) * 4
+      image.data[i] = Math.min(255, red * noise * 255)
+      image.data[i + 1] = Math.min(255, green * noise * 255)
+      image.data[i + 2] = Math.min(255, blue * noise * 255)
+      image.data[i + 3] = Math.min(255, noise * .85 * 255)
+    }
+    context.putImageData(image, 0, 0)
+    canvas.dataset.frame = String(now)
+  }
+  const running = () => visible && !document.hidden && !(respectReducedMotion && preference.matches)
+  const tick = (now: number) => {
+    frame = 0
+    if (disposed || !running()) return
+    if (now - lastDraw >= 1000 / 12) { draw(now); lastDraw = now }
+    frame = requestAnimationFrame(tick)
+  }
+  const update = () => {
+    cancelAnimationFrame(frame); frame = 0
+    canvas.dataset.rendering = running() ? 'active' : 'paused'
+    if (running()) frame = requestAnimationFrame(tick)
+    else if (visible && !document.hidden) draw(performance.now())
+  }
+  const onResize = () => { resize(); update() }
+  resize()
+  canvas.dataset.renderer = 'software'
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update() })
+  observer.observe(canvas)
+  window.addEventListener('resize', onResize)
+  document.addEventListener('visibilitychange', update)
+  preference.addEventListener('change', update)
+  return () => {
+    disposed = true; observer.disconnect(); cancelAnimationFrame(frame)
+    window.removeEventListener('resize', onResize)
+    document.removeEventListener('visibilitychange', update)
+    preference.removeEventListener('change', update)
+  }
+}
+
 const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion = true }: { pixelRatioLimit?: number; respectReducedMotion?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 })
@@ -17,7 +105,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     } catch {
       // Keep the static CSS light field when GPU contexts are unavailable.
     }
-    if (!gl) return
+    if (!gl) return startSoftwareField(canvasEl, respectReducedMotion)
 
     const vsSource = `
       precision mediump float;
@@ -133,6 +221,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
       gl.uniform1f(uRatio, canvasEl.width / canvasEl.height)
     }
 
+    canvasEl.dataset.renderer = 'webgl'
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas)
 
@@ -152,6 +241,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
       )
       gl.uniform1f(uScrollProgress, window.pageYOffset / (2 * window.innerHeight))
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      canvasEl.dataset.frame = String(performance.now())
       animationRef.current = requestAnimationFrame(render)
     }
 
