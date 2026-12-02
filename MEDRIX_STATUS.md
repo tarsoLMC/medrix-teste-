@@ -491,3 +491,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Teste real local confirmou renderer software, rendering active e frame avançando de3332.7 para30993.3. Serviços e Quem somos usam o mesmo caminho de renderização. Nenhuma alegação de que CSS transform ou strokeDashoffset equivale à animação do campo.
 - scripts/verify-motion.cjs ampliado para testar desenho2D, entrada/saída, pausa e orçamento de pixels; aprovado junto com build/TypeScript. QA390×680: altura592px, sem overflow, fita transform none; layout desktop conferido.
 - Próxima ação:commit, publicar e confirmar frames no endereço público.
+
+## Entrega — mesmo campo animado de Serviços
+- Código:db8e9539f6c8265414721fd6b947954c23299812. Prévia:https://medrix-original-c92yzfeon-tarso2.vercel.app/#sobre
+- Deployment dpl_BiA35iPCFjGVdgNjMcRHBQLbjRKz READY. Chrome público confirmou renderer software ativo, canvas161×100, frame6459.5 avançando a14557.7. Duas capturas mostraram o campo luminoso em posições diferentes. Fita transform none, contadores+50,+200,∞,3, sem overflow horizontal.
+- WebGL e fallback2D usam o componente compartilhado com Serviços; fallback de menor resolução pode parecer mais suave. Não declarar teste em aparelho físico.
+- ZIP:Medrix_Fundo_Servicos_Compartilhado_Completo.zip. Próxima ação:revisão visual do usuário na nova prévia. Histórico e original preservados.
