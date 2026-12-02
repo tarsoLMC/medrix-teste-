@@ -399,3 +399,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Mesmos tempos nos arcos SVG desktop/mobile e no texto HTML; tspan/span alteram só opacidade, preservando espaço, proporções e posições. Botão, legenda e sobrancelha ficam disponíveis desde o início.
 - Sequência inicia uma vez quando 40% da seção entra na tela. Palavras permanecem visíveis e não reiniciam ao voltar. Sem JS/IntersectionObserver e com prefers-reduced-motion, conteúdo permanece completo e legível. Leitores de tela recebem o texto completo, sem anúncios por palavra.
 - Cronograma validado: 31 palavras, tempos crescentes e término exato em 7000 ms. Próxima ação: build, publicação e confirmação de entrega HTTP. Limitação visual do navegador conectado permanece.
+
+## Publicação — leitura em sete segundos
+- Código: d6f6977563baa687e84f62b44f67e200ec16c3f7. Prévia: https://medrix-original-nkhirllii-tarso2.vercel.app/#proximo-passo
+- Deployment dpl_CRCxvMzEsgJQAXL13VDCsMiAmCj3: READY. Build/TypeScript/diff --check aprovados.
+- Página e CSS publicados HTTP 200; 40 nós de palavras (incluem os nove duplicados entre arcos desktop/mobile), maior atraso 6760 ms + fade 240 ms = 7000 ms. Botão fora da revelação e fundo raySweep preservado.
+- Cronograma: primeira frase 0–637 ms; pergunta 796–2029 ms; apoio 2188–4613 ms; primeira frase final 4772–6005 ms; Faça parte da Medrix 6164–7000 ms.
+- Navegador conectado não disponível nesta sessão: tempos verificados pelo cronograma e HTML/CSS entregues, sem confirmação visual ou de console em aparelho real. Com movimento reduzido texto permanece integralmente visível, como fallback acessível.
+- ZIP completo: Medrix_CTA_Leitura_7_Segundos_Completo.zip. Próxima ação: revisão da prévia no aparelho, mantendo sequência de 7 segundos e botão sempre acessível.
