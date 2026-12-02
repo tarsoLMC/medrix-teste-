@@ -212,4 +212,7 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Ajuste restrito a Hero.module.css: película em linha própria no celular, identificação menor à esquerda, monitor secundário mais alto e máscara suave apenas no fim da foto.
 - Landscape de telefone reserva 84 px para a película, deixando câmera/estabilizador livres. Desktop preservado. Sem novos assets ou dependências.
 - Build de produção e TypeScript aprovados. Chromium: 320×740, 390×680, 390×844, 412×915, 874×402 e 1366×650 sem overflow horizontal; CTA completo nos casos medidos. Câmera confirmada visualmente em pé e deitado. Safari físico não testado.
-- Próxima ação: publicar prévia independente e confirmar URL pública.
+- Commit: 4ff38038275b702dd79595ac8449a827d86692aa.
+- Prévia: https://medrix-original-2u27689si-tarso2.vercel.app/ — dpl_6yb6iX7T87Y2DJoHSxVNpJk5dEpM, READY.
+- Conferência pública em 390×844: câmera visível, foto carregada, sem overflow horizontal e sem erros no console capturado.
+- ZIP: Medrix_Rafael_Mobile_Completo.zip. Próxima ação: usuário revisar no iPhone físico.
