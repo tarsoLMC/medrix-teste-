@@ -6,15 +6,15 @@
 .composition {position:relative;container-type:inline-size;width:min(1440px,100%);height:clamp(480px,calc(var(--scene-height,800px) - 48px),820px)}
 .heading {position:absolute;z-index:2;top:3%;left:45%;width:54%}
 .eyebrow {margin:0 0 12px;color:#d8b8ff;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
-.heading h2 {margin:0;font-family:var(--font-syne),sans-serif;font-size:clamp(28px,3.05cqw,44px);font-weight:750;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
-.heading h2 span {color:#d8b8ff}.heading h2 strong {color:var(--green);font-weight:inherit}
+.heading h2 {margin:0;font-family:var(--font-inter),sans-serif;font-size:clamp(28px,2.8cqw,40px);font-weight:750;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.heading h2 span {display:block;color:#d8b8ff}.heading h2 strong {color:var(--green);font-weight:inherit}
 .description {position:absolute;z-index:2;top:25%;left:45%;width:54%;margin:0;font-size:clamp(14px,1.3cqw,18px);line-height:1.45}
 .stage {position:absolute;inset:0}
-.ribbon {position:absolute;inset:19% 1% 10%;display:block;pointer-events:none}
+.ribbon {position:absolute;inset:9% 8% 4% -8%;display:block;pointer-events:none}
 .ribbon img {display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 25px #1f082a55)}
 .metrics {margin:0}
 .metric {position:absolute;z-index:3;width:18%;display:flex;flex-direction:column;color:var(--green);text-shadow:0 2px 12px #08050e;}
-.metric dd {order:-1;margin:0;font-family:var(--font-syne),sans-serif;font-size:clamp(48px,5.4cqw,78px);font-weight:750;line-height:1;letter-spacing:-.055em}
+.metric dd {order:-1;white-space:nowrap;margin:0;font-family:var(--font-inter),sans-serif;font-size:clamp(48px,5.4cqw,78px);font-weight:750;line-height:1;letter-spacing:-.055em}
 .metric dt {margin-top:5px;max-width:16ch;text-transform:uppercase;font-size:clamp(11px,1.05cqw,15px);line-height:1.3;letter-spacing:.14em}
 .clients {left:12%;top:5%}.videos {left:72%;top:38%}.niches {left:14%;top:69%}.years {left:83%;top:69%;width:17%}
 .niches dd {font-family:Arial,sans-serif;font-size:clamp(64px,6.8cqw,96px);line-height:.75}
