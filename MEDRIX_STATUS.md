@@ -407,3 +407,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Cronograma: primeira frase 0–637 ms; pergunta 796–2029 ms; apoio 2188–4613 ms; primeira frase final 4772–6005 ms; Faça parte da Medrix 6164–7000 ms.
 - Navegador conectado não disponível nesta sessão: tempos verificados pelo cronograma e HTML/CSS entregues, sem confirmação visual ou de console em aparelho real. Com movimento reduzido texto permanece integralmente visível, como fallback acessível.
 - ZIP completo: Medrix_CTA_Leitura_7_Segundos_Completo.zip. Próxima ação: revisão da prévia no aparelho, mantendo sequência de 7 segundos e botão sempre acessível.
+
+## Remoções solicitadas — Amstel e formulário final
+- Amstel removida do array renderizado em Clients.tsx; quatro marcas restantes se redistribuem no flex centralizado existente.
+- Contact removido de app/page.tsx (importação dinâmica e renderização). Nenhum conteúdo/placeholder colocado no lugar; Process passa diretamente ao rodapé existente.
+- Âncora #contato transferida para o bloco de contatos do rodapé, preservando os links do menu sem levar ao formulário removido.
+- Componentes/arquivos originais mantidos no histórico e no projeto para recuperação; não apagar mídias nem versões anteriores. Restante do site, CTA e leitura em sete segundos preservados.
+- Próxima ação: build, publicar prévia e verificar quatro marcas/ausência de formulário.

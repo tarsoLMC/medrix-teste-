@@ -14,7 +14,6 @@ const Works = dynamic(() => import('@/components/sections/Works'))
 const Clients = dynamic(() => import('@/components/sections/Clients'))
 const Process = dynamic(() => import('@/components/sections/Process'))
 const FinalCTA = dynamic(() => import('@/components/sections/FinalCTA'))
-const Contact = dynamic(() => import('@/components/sections/Contact'))
 
 export default function Home() {
   return (
@@ -31,7 +30,6 @@ export default function Home() {
         <Works />
         <Clients />
         <Process />
-        <Contact />
       </main>
       <Footer />
       <WhatsAppButton floating />

@@ -44,7 +44,7 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div id="contato" style={{ scrollMarginTop: 'var(--header-offset, 96px)' }}>
             <p className="text-xs font-heading font-bold tracking-[0.15em] text-text-muted uppercase mb-4">
               Contato
             </p>

@@ -10,7 +10,6 @@ const CLIENTS = [
   { src: '/images/clients/zain.jpeg', alt: 'Zaín Tricologia Avançada' },
   { src: '/images/clients/assistencia.png', alt: 'World Pax — Assistência Familiar & Bem-Estar' },
   { src: '/images/clients/dr-eric-aguiar.png', alt: 'Dr. Éric Aguiar — Tricologia Médica e Transplante Capilar' },
-  { src: '/images/clients/amstel.jpg', alt: 'Amstel' },
 ]
 
 export default function Clients() {
