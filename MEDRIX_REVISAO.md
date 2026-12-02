@@ -24,3 +24,8 @@
 - Nesta rodada o Chrome cloud não forneceu renderização WebGL: os canvas de GPU ficaram no tamanho padrão. Aparência sem GPU e funcionamento do conteúdo conferidos; caminhos de renderização/pausa exercitados em testes controlados. Aparência final dos shaders em hardware físico depende de revisão no aparelho.
 - Logs locais anteriores continham apenas falhas de metadata da extensão Chrome; conferir também a prévia pública após publicação.
 - Nenhuma alteração da versão original preservada nem exclusão de implantações.
+
+## Publicação verificada
+- Código f54420d551e64c9e0534238319421b374186a11d; deployment dpl_4bHMyZ1Sh8MeGV8HDi1Uua9cAByh READY.
+- Prévia:https://medrix-original-7bjou4pmc-tarso2.vercel.app/
+- Chrome público: menu Processo levou à seção; cinco elementos de entrada marcados como revelados, títulos opacity1/filter none, sem overflow horizontal. Logs capturados somente com falha de metadata da extensão Chrome, sem erro da aplicação observado.

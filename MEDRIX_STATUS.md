@@ -466,3 +466,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Build/TypeScript/diff aprovados; scripts/verify-motion.cjs passou. QA de rolagem em390×680/1366×650 e final320×740/874×402 sem títulos invisíveis/blur/overflow horizontal. Depoimentos iniciam/pausam, menu Escape funciona, âncoras válidas,80 caminhos locais existentes.
 - GPU não renderizou nesta rodada cloud: não alegar QA físico, nota Lighthouse ou ganho medido de FPS. Ver relatório.
 - Próxima ação: commit, publicar e verificar prévia pública; disponibilizar ZIP completo.
+
+## Entrega — revisão funcional e de animações
+- Código:f54420d551e64c9e0534238319421b374186a11d. Prévia:https://medrix-original-7bjou4pmc-tarso2.vercel.app/
+- Deployment dpl_4bHMyZ1Sh8MeGV8HDi1Uua9cAByh READY. Navegação Processo publicada confirmada; cinco revelações ao chegar, títulos legíveis sem filtros/opacity0 e sem overflow. Logs públicos sem erro da aplicação observado, apenas metadata da extensão.
+- Relatório completo MEDRIX_REVISAO.md inclui QA, correções e limites reais. ZIP:Medrix_Revisao_Funcional_Completo.zip.
+- Próxima ação:revisão no aparelho físico do usuário, especialmente aparência WebGL; não há pendência de build ou publicação desta etapa. Original e histórico preservados.
