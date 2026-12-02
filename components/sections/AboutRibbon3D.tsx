@@ -73,9 +73,9 @@ export default function AboutRibbon3D() {
         texture.colorSpace = THREE.SRGBColorSpace
         texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4)
         const material = new THREE.MeshPhysicalMaterial({
-          map: texture, color: 0xe9ccff, metalness: .28, roughness: .3,
-          clearcoat: 1, clearcoatRoughness: .12, side: THREE.DoubleSide,
-          alphaTest: .45, envMapIntensity: .8,
+          map: texture, color: 0xe9ccff, metalness: .45, roughness: .34,
+          clearcoat: .25, clearcoatRoughness: .25, side: THREE.DoubleSide,
+          alphaTest: .45, envMapIntensity: .25,
         })
         const edgeMaterial = new THREE.LineBasicMaterial({ color: 0xd4a3ff, transparent: true, opacity: .75 })
         const group = new THREE.Group(); scene.add(group)
@@ -121,6 +121,7 @@ export default function AboutRibbon3D() {
           const box=new THREE.Box3().setFromObject(group), center=box.getCenter(new THREE.Vector3())
           group.position.copy(center.multiplyScalar(-1))
           if (!mobile) group.position.y -= .25
+          else group.position.x -= .2
         }
         build()
         let frame=0, visible=false, lost=false, last=0, elapsed=0
