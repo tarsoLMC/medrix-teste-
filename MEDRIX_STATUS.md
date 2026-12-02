@@ -421,3 +421,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - QA estático: quatro logos, sem Amstel, zero form/textarea e nenhum placeholder; #contato existente no rodapé.
 - QA real no Chrome cloud, disponível novamente: seção mostra Stocks, Zaín, World Pax e Dr. Éric; DOM confirma zero formulários e main termina em Processo; navegação Contato leva ao rodapé. Capturas reais Medrix_Marcas_Sem_Amstel.jpg e Medrix_Sem_Formulario.jpg. Logs capturados mostram apenas falhas de metadata da extensão do navegador, não erros da aplicação. Não declarar teste em aparelhos físicos.
 - ZIP completo: Medrix_Sem_Amstel_Sem_Formulario_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão do usuário e definição futura do conteúdo que substituirá o formulário.
+
+## Como trabalhamos — tipografia com proporções naturais
+- Pedido: textos das etapas pareciam achatados. Process.module.css passa a usar Inter no título da seção, títulos das etapas e números, removendo a aparência expandida da Syne somente neste bloco.
+- Desktop: títulos 19 px/1.35, descrições 16 px/1.65 com contraste maior e padding 24 px. Textos originais desktop preservados. No celular/paisagem descrições equivalentes mais curtas para manter respiro e enquadramento, sem promessas novas.
+- Layout de quatro etapas, animações e fundo WebGL preservados. CSS isolado para não mudar as outras seções. WhatsApp flutuante oculto enquanto Processo estiver na tela, corrigindo sobreposição observada sobre o último texto no telefone.
+- Build inicial aprovado. QA em Chrome cloud via iframe de proporções: 1366×650, 390×680, 320×740, 874×402 e 768×1024 sem overflow horizontal ou texto fora da seção; conferência visual PC e telefone aprovou fonte e entrelinha. Próxima ação: build final, confirmar botão oculto e publicar prévia independente.
