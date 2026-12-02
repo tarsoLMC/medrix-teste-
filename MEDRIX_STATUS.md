@@ -393,3 +393,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Build e testes controlados de estado aprovados; renderização WebGL e aparência não observadas em navegador nesta sessão por indisponibilidade do contexto conectado. Não afirmar QA de GPU/aparelho físico ou console visual.
 - Controle circular no canto superior direito: play habilita movimento explicitamente se o aparelho usa Reduzir Movimento; pause desliga WebGL e traços. Sem mexer na tipografia, proporções e botão aprovados.
 - ZIP: Medrix_CTA_Raios_Animados_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário ou QA com navegador conectado disponível.
+
+## Revelação palavra por palavra — sete segundos
+- Usuário reduziu a duração desejada para sete segundos. Cronograma único em lib/cta-reading.ts: 31 palavras em cinco frases; última palavra começa em 6760 ms e termina em 7000 ms, com fade de 240 ms.
+- Mesmos tempos nos arcos SVG desktop/mobile e no texto HTML; tspan/span alteram só opacidade, preservando espaço, proporções e posições. Botão, legenda e sobrancelha ficam disponíveis desde o início.
+- Sequência inicia uma vez quando 40% da seção entra na tela. Palavras permanecem visíveis e não reiniciam ao voltar. Sem JS/IntersectionObserver e com prefers-reduced-motion, conteúdo permanece completo e legível. Leitores de tela recebem o texto completo, sem anúncios por palavra.
+- Cronograma validado: 31 palavras, tempos crescentes e término exato em 7000 ms. Próxima ação: build, publicação e confirmação de entrega HTTP. Limitação visual do navegador conectado permanece.

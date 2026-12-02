@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
 import InteractiveNeuralVortex from '@/components/ui/interactive-neural-vortex-background'
+import { CTA_READING_GROUPS, CTA_WORD_FADE_MS } from '@/lib/cta-reading'
 import styles from './FinalCTA.module.css'
 
 const message = 'Olá! Vim pelo site da Medrix e quero uma estratégia para minha marca. Gostaria de conversar sobre audiovisual, posicionamento e tráfego.'
@@ -12,11 +13,46 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
   '--delay': `${-i * 1.7}s`, '--duration': `${9 + i % 7}s`,
 }))
 
+function readingWords(group: number, curved = false, start = 0, end = CTA_READING_GROUPS[group].length) {
+  return CTA_READING_GROUPS[group].slice(start, end).map((word, index) => {
+    const props = {
+      className: `${styles.revealWord} ${word.highlight ? styles.keyword : ''}`,
+      style: { '--word-delay': `${word.delay}ms`, '--word-fade': `${CTA_WORD_FADE_MS}ms` } as CSSProperties,
+      'data-reading-word': word.text,
+    }
+    const text = word.text + (index < end - start - 1 ? ' ' : '')
+    const key = `${group}-${start + index}`
+    return curved ? <tspan key={key} {...props}>{text}</tspan> : <span key={key} {...props}>{text}</span>
+  })
+}
+
 export default function FinalCTA() {
   const section = useRef<HTMLElement>(null)
   const [motionOn, setMotionOn] = useState(false)
   const [inView, setInView] = useState(false)
   const manualMotion = useRef(false)
+
+  useEffect(() => {
+    const element = section.current
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!element || preference.matches || !('IntersectionObserver' in window)) return
+    element.dataset.reading = 'pending'
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      element.dataset.reading = 'running'
+      observer.disconnect()
+    }, { threshold: .4 })
+    const finish = () => {
+      if (preference.matches) { element.dataset.reading = 'complete'; observer.disconnect() }
+    }
+    observer.observe(element)
+    preference.addEventListener('change', finish)
+    return () => {
+      observer.disconnect()
+      preference.removeEventListener('change', finish)
+      element.dataset.reading = 'complete'
+    }
+  }, [])
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -80,8 +116,8 @@ export default function FinalCTA() {
               <path id="cta-first-arc" d="M200 112 Q640 -5 1080 112"/>
               <path id="cta-second-arc" d="M28 248 Q640 18 1252 248"/>
             </defs>
-            <text className={styles.arcFirst}><textPath href="#cta-first-arc" startOffset="50%" textAnchor="middle">SUA MARCA APARECE.</textPath></text>
-            <text className={styles.arcQuestion}><textPath href="#cta-second-arc" startOffset="50%" textAnchor="middle">MAS FAZ O CLIENTE <tspan className={styles.keyword}>ESCOLHER</tspan> VOCÊ?</textPath></text>
+            <text className={styles.arcFirst}><textPath href="#cta-first-arc" startOffset="50%" textAnchor="middle">{readingWords(0, true)}</textPath></text>
+            <text className={styles.arcQuestion}><textPath href="#cta-second-arc" startOffset="50%" textAnchor="middle">{readingWords(1, true)}</textPath></text>
           </svg>
           <svg className={styles.arcMobile} viewBox="0 0 420 240" aria-hidden="true">
             <defs>
@@ -89,13 +125,13 @@ export default function FinalCTA() {
               <path id="cta-mobile-second" d="M12 146 Q210 80 408 146"/>
               <path id="cta-mobile-third" d="M12 220 Q210 148 408 220"/>
             </defs>
-            <text className={styles.mobileFirst}><textPath href="#cta-mobile-first" startOffset="50%" textAnchor="middle">SUA MARCA APARECE.</textPath></text>
-            <text className={styles.mobileSecond}><textPath href="#cta-mobile-second" startOffset="50%" textAnchor="middle">MAS FAZ O CLIENTE</textPath></text>
-            <text className={styles.mobileThird}><textPath href="#cta-mobile-third" startOffset="50%" textAnchor="middle"><tspan className={styles.keyword}>ESCOLHER</tspan> VOCÊ?</textPath></text>
+            <text className={styles.mobileFirst}><textPath href="#cta-mobile-first" startOffset="50%" textAnchor="middle">{readingWords(0, true)}</textPath></text>
+            <text className={styles.mobileSecond}><textPath href="#cta-mobile-second" startOffset="50%" textAnchor="middle">{readingWords(1, true, 0, 4)}</textPath></text>
+            <text className={styles.mobileThird}><textPath href="#cta-mobile-third" startOffset="50%" textAnchor="middle">{readingWords(1, true, 4)}</textPath></text>
           </svg>
         </h2>
-        <p className={styles.description}>Audiovisual, posicionamento e tráfego para transformar <strong>atenção</strong> em <strong>interesse</strong> pelo seu negócio.</p>
-        <p className={styles.closing}>Sua marca pode ser a próxima. <strong>Faça parte da Medrix.</strong></p>
+        <p className={styles.description}>{readingWords(2)}</p>
+        <p className={styles.closing}>{readingWords(3)}{' '}<strong>{readingWords(4)}</strong></p>
         <a className={styles.button} href={buildWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon width={28} height={28} />
           <span>Quero crescer com a Medrix</span>
