@@ -46,3 +46,16 @@
  .services {left:20%;width:60%;gap:12px}.services li {padding:5px;font-size:12px}
 }
 @media(orientation:landscape) and (max-height:340px) {.heading h2{font-size:20px}.description{font-size:12px;top:34%}.metric dd{font-size:30px}.metric dt{font-size:9px}.niches dd{font-size:40px}}
+
+/* Reveal changes only opacity/transform; dimensions and approved layout stay fixed. */
+.section [data-about-reveal] {transition:opacity 650ms ease var(--reveal-delay,0ms),transform 650ms cubic-bezier(.22,.68,0,1) var(--reveal-delay,0ms)}
+.section [data-about-reveal='pending'] {opacity:0;transform:translateY(12px)}
+.section [data-about-reveal='visible'] {opacity:1;transform:none}
+.section .ribbon[data-about-reveal] {transform:none;--reveal-delay:100ms}
+.description {--reveal-delay:120ms}
+.clients {--reveal-delay:180ms}.videos {--reveal-delay:280ms}.niches {--reveal-delay:380ms}.years {--reveal-delay:480ms}
+.metric dd {font-variant-numeric:tabular-nums}
+.services li:nth-child(1) {--reveal-delay:400ms}.services li:nth-child(2) {--reveal-delay:480ms}.services li:nth-child(3) {--reveal-delay:560ms}.services li:nth-child(4) {--reveal-delay:640ms}
+@media(prefers-reduced-motion:reduce) {
+ .section [data-about-reveal] {transition:none!important;opacity:1!important;transform:none!important}
+}

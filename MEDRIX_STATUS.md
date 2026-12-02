@@ -333,3 +333,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Original preservado: https://medrix-original-previa.vercel.app/
 - Próxima ação: revisão visual do usuário; manter elementos HTML/CSS independentes, fundo de toda a seção e fita estática. Não voltar a usar screenshot da seção como implementação.
 
+
+## Entradas e contadores — implementação
+- Pedido: entrada suave dos elementos da seção e números crescendo até os valores definidos.
+- AboutMotion.tsx aplica IntersectionObserver por elemento e executa uma única vez por visita. Contadores +50, +200 e 3 em requestAnimationFrame com desaceleração; infinito entra suavemente sem contagem.
+- Título, descrição, métricas e etiquetas aparecem em sequência. Fita apenas ganha opacidade na entrada, sem deslocamento/loop. Fundo e proporções preservados; etiquetas continuam sem clique.
+- HTML inicial conserva valores finais; sem JavaScript o conteúdo permanece visível. Leitores de tela recebem valores finais, sem anunciar cada quadro. prefers-reduced-motion apresenta tudo diretamente e cancela contagens em andamento. Observadores e frames são limpos ao desmontar.
+- Build Next.js e TypeScript aprovados. Próxima ação: validar estados inicial/final no navegador e publicar prévia independente.

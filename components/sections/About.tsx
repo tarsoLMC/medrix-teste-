@@ -1,4 +1,5 @@
 import styles from './About.module.css'
+import AboutMotion from './AboutMotion'
 
 const metrics = [
   { value: '+50', label: 'Clientes atendidos', position: 'clients' },
@@ -18,26 +19,27 @@ export default function About() {
         <path d="M-100 485 C240 85 360 55 680 465 S1200 105 1700 445" fill="none" stroke="url(#about-tail)" strokeWidth="2" />
       </svg>
       <div className={styles.composition}>
-        <header className={styles.heading}>
+        <header className={styles.heading} data-about-reveal>
           <p className={styles.eyebrow}>Quem somos</p>
           <h2 id="about-title">Não somos só uma agência. <span>Somos sua <strong>direção estratégica.</strong></span></h2>
         </header>
         <div className={styles.stage}>
-          <picture className={styles.ribbon}>
+          <picture className={styles.ribbon} data-about-reveal>
             <source media="(max-width: 1023px) and (orientation: portrait)" srcSet="/cinematic/about-ribbon-mobile.webp" width="1086" height="1448" />
             {/* Only the isolated film is an image. All copy and indicators are real layout elements. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/cinematic/about-ribbon-desktop.webp" width="1774" height="887" alt="Película de vidro lilás com a frase Medrix — Isso é marketing" loading="lazy" decoding="async" />
           </picture>
           <dl className={styles.metrics} aria-label="Medrix em números">
-            {metrics.map(({ value, label, position }) => <div key={position} className={`${styles.metric} ${styles[position]}`}><dt>{label}</dt><dd>{value}</dd><span className={styles.connector} aria-hidden="true"><i /></span></div>)}
+            {metrics.map(({ value, label, position }) => <div key={position} className={`${styles.metric} ${styles[position]}`} data-about-reveal><dt>{label}</dt><dd aria-label={value}><span aria-hidden="true" data-about-count={value === '∞' ? undefined : value.replace('+', '')} data-count-prefix={value.startsWith('+') ? '+' : ''}>{value}</span></dd><span className={styles.connector} aria-hidden="true"><i /></span></div>)}
           </dl>
         </div>
-        <p className={styles.description}>Audiovisual, estratégia e posicionamento em uma só direção.</p>
+        <p className={styles.description} data-about-reveal>Audiovisual, estratégia e posicionamento em uma só direção.</p>
         <ul className={styles.services} aria-label="Especialidades da Medrix">
-          {['Audiovisual', 'Tráfego Pago', 'Branding', 'Performance'].map(service => <li key={service}>{service}</li>)}
+          {['Audiovisual', 'Tráfego Pago', 'Branding', 'Performance'].map(service => <li key={service} data-about-reveal>{service}</li>)}
         </ul>
       </div>
+      <AboutMotion />
     </section>
   )
 }
