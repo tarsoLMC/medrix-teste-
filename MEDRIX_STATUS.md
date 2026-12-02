@@ -414,3 +414,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Âncora #contato transferida para o bloco de contatos do rodapé, preservando os links do menu sem levar ao formulário removido.
 - Componentes/arquivos originais mantidos no histórico e no projeto para recuperação; não apagar mídias nem versões anteriores. Restante do site, CTA e leitura em sete segundos preservados.
 - Próxima ação: build, publicar prévia e verificar quatro marcas/ausência de formulário.
+
+## Publicação — quatro marcas e final sem formulário
+- Código: 5197252fc99009662d07a240ea1fab171b8afad2. Prévia: https://medrix-original-97xy0tsai-tarso2.vercel.app/#clientes
+- Deployment dpl_4Y6LruWYDXTTu1M7ANMLQJwJjLAh: READY. Build/TypeScript/diff --check aprovados.
+- QA estático: quatro logos, sem Amstel, zero form/textarea e nenhum placeholder; #contato existente no rodapé.
+- QA real no Chrome cloud, disponível novamente: seção mostra Stocks, Zaín, World Pax e Dr. Éric; DOM confirma zero formulários e main termina em Processo; navegação Contato leva ao rodapé. Capturas reais Medrix_Marcas_Sem_Amstel.jpg e Medrix_Sem_Formulario.jpg. Logs capturados mostram apenas falhas de metadata da extensão do navegador, não erros da aplicação. Não declarar teste em aparelhos físicos.
+- ZIP completo: Medrix_Sem_Amstel_Sem_Formulario_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão do usuário e definição futura do conteúdo que substituirá o formulário.
