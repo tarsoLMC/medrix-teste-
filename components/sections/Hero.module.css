@@ -239,7 +239,7 @@
   .stage {
     --mobile-reel-card-height: clamp(58px, 19cqw, 80px);
     display: grid;
-    grid-template-areas: 'eyebrow' 'title' 'scene' 'intro';
+    grid-template-areas: 'eyebrow' 'title' 'scene' 'portfolio' 'intro';
     width: min(calc(100% - 32px), 500px);
     margin-block: 94px 32px;
     text-align: center;
@@ -272,10 +272,13 @@
   .plane { inset: 16% 20% 9%; transform: rotate(-10deg); }
   .portrait { inset: 0 0 0; z-index: 2; }
   .cutout { filter: drop-shadow(0 0 9px #9768ff82); }
+  .cutout img { mask-image: linear-gradient(#000 0 96%, transparent); }
+  .founder span { font-size: 9px; }
   .founder {
-    bottom: calc(var(--mobile-reel-card-height) + 9px);
-    left: 50%;
+    bottom: 12%;
+    left: 29%;
     padding: 6px 10px;
+    font-size: 11px;
     transform: translateX(-50%);
   }
 
@@ -295,7 +298,7 @@
     transform: rotate(-10deg);
   }
 
-  .monitorFront { top: 30%; right: 2%; transform: rotate(9deg); }
+  .monitorFront { top: 19%; right: 2%; transform: rotate(9deg); }
 
   .intro {
     grid-area: intro;
@@ -308,7 +311,7 @@
   .cta { width: 100%; }
 
   .portfolio {
-    grid-area: scene;
+    grid-area: portfolio;
     z-index: 2;
     align-self: end;
     min-width: 0;
@@ -415,6 +418,17 @@
 }
 @media (max-width: 767px) {
   .stage { margin-top: calc(var(--header-offset) + 8px); margin-bottom: 20px; }
-  .scene { height: clamp(180px,min(84cqw,calc(var(--scene-height) - 240px)),350px); }
+  .scene { height: clamp(180px,min(84cqw,calc(var(--scene-height) - 360px)),350px); }
   .intro p { font-size: 16px; }
+}
+
+/* Reserve the reel's space so the camera remains visible on a rotated phone. */
+@media (min-width: 768px) and (max-width: 1100px) and (max-height: 600px) {
+  .portrait { inset: 0 12% 84px 0; width: auto; height: auto; }
+  .cutout img { mask-image: linear-gradient(#000 0 96%, transparent); }
+  .founder { left: 2%; bottom: 12%; padding: 5px 8px; font-size: 11px; }
+  .founder span { font-size: 9px; }
+  .monitorRear, .monitorFront { width: 28%; height: 25%; }
+  .monitorRear { top: 4%; }
+  .monitorFront { top: 30%; }
 }

@@ -207,3 +207,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - URL verificada: https://medrix-original-2izghfxz0-tarso2.vercel.app/#rosana-medrix
 - Publicação conferida em iframe 874×402: menu 60 px, cena 342 px, dois players de 144×256 px, vídeo da Rosana reproduzindo sem erro e sem overflow horizontal.
 - ZIP completo: Medrix_Horizontal_Corrigido_Completo.zip. Próxima ação: conferência no iPhone real do usuário; não afirmar teste físico em Safari.
+
+## Rafael e câmera visíveis no telefone
+- Ajuste restrito a Hero.module.css: película em linha própria no celular, identificação menor à esquerda, monitor secundário mais alto e máscara suave apenas no fim da foto.
+- Landscape de telefone reserva 84 px para a película, deixando câmera/estabilizador livres. Desktop preservado. Sem novos assets ou dependências.
+- Build de produção e TypeScript aprovados. Chromium: 320×740, 390×680, 390×844, 412×915, 874×402 e 1366×650 sem overflow horizontal; CTA completo nos casos medidos. Câmera confirmada visualmente em pé e deitado. Safari físico não testado.
+- Próxima ação: publicar prévia independente e confirmar URL pública.
