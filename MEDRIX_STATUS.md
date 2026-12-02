@@ -2,6 +2,15 @@
 
 ## Versão atual para revisão • 02/12/2026
 
+- Prévia publicada e verificada no Edge em https://medrix-original-gdwdjga9o-tarso2.vercel.app/#sobre
+- Código 4210c8bd7e21bc3e2379274c2f83d745c51d9a33, branch feature/cinematic-glass-v3. Deployment de prévia dpl_BbENrqaCFByvS9kKjGNXxjsvwuzf, estado READY.
+- Cabeçalho e seção Próximo passo sem controle público de animação. A página ignora a antiga pausa salva e inicia a iluminação automaticamente ao entrar na seção. A preferência do aparelho reduz a velocidade da luz e preserva o modo de leitura com movimento reduzido. Depoimentos mantêm seus controles próprios.
+- Foram alterados Navbar, FinalCTA e seus estilos, AboutMotion, fundos do Hero e das seções, lib/site-motion.ts e scripts/verify-motion.cjs.
+- Validação concluída. Build com TypeScript e testes automáticos passaram. Na primeira visita ao novo endereço no Edge com movimento reduzido, a luz mudou visivelmente de posição. Os números passaram por +49, +199 e 2 antes dos valores finais +50, +200 e 3. Nenhum botão de animação presente na página, nenhum erro observado no console.
+- Próxima ação opcional: revisão visual no aparelho de preferência. Original preservado em https://medrix-original-previa.vercel.app/
+
+## Versão anterior com controle manual • 02/12/2026
+
 - Prévia verificada no Edge conectado em https://medrix-original-1zdul2tbm-tarso2.vercel.app/#sobre
 - Commit de código 083493506a491b47d755f10732d3899546eeccdd na branch feature/cinematic-glass-v3. Deployment de prévia dpl_6CTHxs4yc3rBRdFnzPAi1So9BHfg, estado READY.
 - Diagnóstico da versão anterior no Edge. A aba estava visível, com WebGL disponível, fundo de Quem somos pausado e duração de animação CSS de 0,001 ms. A preferência de movimento reduzido do navegador era aplicada independentemente em cada componente. O botão existente só atuava no fundo de uma seção.
