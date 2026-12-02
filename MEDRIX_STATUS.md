@@ -276,3 +276,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Desktop usa a nova arte aprovada em 2004×785, otimizada em WebP de 149316 bytes; picture mantém o enquadramento do telefone aprovado anteriormente.
 - Fundo CSS estende os volumes de luz e o reflexo inferior por toda a largura da seção. Proporção desktop mais larga ocupa o espaço disponível com encaixe pela altura útil.
 - Arquivos: About.tsx, About.module.css, public/cinematic/about-integrated-desktop.webp e MEDRIX_STATUS.md. Restante do site preservado. Próxima ação: validar build, proporções e publicação independente.
+
+## Publicação do fundo integrado aprovado
+- Commit: 42d8ab7de83b4c591f64e747b687aa721c75fd51.
+- URL: https://medrix-original-r9d06z56i-tarso2.vercel.app/#sobre
+- Deployment dpl_AME89gdNsSLa454DwSGNnnditdSs: READY.
+- Build e TypeScript aprovados. Proporções 1366×650, 390×844, 390×680, 412×915, 768×1024, 874×402 e 2560×720 sem overflow horizontal ou recorte da composição; sem canvas ou animação no bloco.
+- Conferência pública em PC e telefone: artes corretas por orientação, carregadas, sem erros no console capturado. Composição de telefone preservada. Safari físico não testado.
+- ZIP: Medrix_Fundo_Integrado_Completo.zip. Próxima ação: revisão visual do usuário. Original e prévias anteriores preservados.
