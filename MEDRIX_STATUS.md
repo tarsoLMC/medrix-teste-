@@ -289,3 +289,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Correção solicitada: o fundo geral permanecia preto e apenas a região da arte recebia luz roxa. Agora a própria section #sobre tem gradiente roxo escuro opaco de ponta a ponta, com volumes de luz em toda a largura/altura, inclusive mobile.
 - Fita e composições aprovadas preservadas; sem animação, CTA ou WebGL nesta seção. Alteração restrita a About.module.css e este registro.
 - Próxima ação: build, conferência visual do fundo geral e publicação da prévia.
+
+## Publicação do fundo roxo geral
+- Commit: 4b2bef8fc8149f65dcc8f16dea82e57ae1e7b275.
+- URL: https://medrix-original-5m42wjscz-tarso2.vercel.app/#sobre
+- Deployment dpl_3749tmZnVdkFfMpwwF3LrZij2KRk: READY.
+- Conferência local em 1366×650 e 390×844: gradiente roxo na própria section, ocupando toda a largura e a altura. Sem overflow horizontal; composição e proporções preservadas.
+- Conferência pública: fundo computado linear-gradient com cores #1d0c31, #2a1243 e #190c2d, visível até as bordas. Sem erros no console capturado. Build/TypeScript aprovados.
+- ZIP: Medrix_Fundo_Roxo_Secao_Completo.zip. Próxima ação: revisão do usuário; Safari físico não testado. Original preservado.
