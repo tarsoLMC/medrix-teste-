@@ -284,3 +284,8 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Build e TypeScript aprovados. Proporções 1366×650, 390×844, 390×680, 412×915, 768×1024, 874×402 e 2560×720 sem overflow horizontal ou recorte da composição; sem canvas ou animação no bloco.
 - Conferência pública em PC e telefone: artes corretas por orientação, carregadas, sem erros no console capturado. Composição de telefone preservada. Safari físico não testado.
 - ZIP: Medrix_Fundo_Integrado_Completo.zip. Próxima ação: revisão visual do usuário. Original e prévias anteriores preservados.
+
+## Fundo roxo em toda a seção
+- Correção solicitada: o fundo geral permanecia preto e apenas a região da arte recebia luz roxa. Agora a própria section #sobre tem gradiente roxo escuro opaco de ponta a ponta, com volumes de luz em toda a largura/altura, inclusive mobile.
+- Fita e composições aprovadas preservadas; sem animação, CTA ou WebGL nesta seção. Alteração restrita a About.module.css e este registro.
+- Próxima ação: build, conferência visual do fundo geral e publicação da prévia.

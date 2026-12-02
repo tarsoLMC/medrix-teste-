@@ -6,17 +6,17 @@
   min-height: var(--scene-height, calc(100svh - 96px));
   padding: 24px;
   overflow: clip;
-  background: #030205;
+  background: linear-gradient(125deg, #1d0c31 0%, #2a1243 48%, #190c2d 100%);
   color: #f5f2fa;
   scroll-margin-top: var(--header-offset, 96px);
 }
 .anchor { position: absolute; top: 0; scroll-margin-top: var(--header-offset, 96px); }
 .ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 10% 54%, #54206e38, transparent 53%), radial-gradient(ellipse at 91% 51%, #44205730, transparent 49%), radial-gradient(ellipse at 61% 4%, #5b227c28, transparent 42%), radial-gradient(ellipse at 50% 93%, #56217624, transparent 58%);
+  background: radial-gradient(ellipse at 0% 52%, #7737a35c, transparent 62%), radial-gradient(ellipse at 100% 47%, #6f329d52, transparent 60%), radial-gradient(ellipse at 58% 0%, #a35cd12b, transparent 58%), radial-gradient(ellipse at 50% 100%, #833fba38, transparent 65%);
 }
-/* Static light volumes and a recessed floor integrate the art into the black stage. */
-.ambient::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 20%, #5218670c 38%, transparent 61%), radial-gradient(ellipse at 49% 100%, #8544ac1c, transparent 65%); }
-.ambient::after { content: ''; position: absolute; width: 110%; height: 25%; left: -5%; bottom: -5%; border-radius: 50%; background: radial-gradient(ellipse at 28% 50%, #8844b033, transparent 32%), radial-gradient(ellipse at 70% 50%, #8741b02a, transparent 33%); transform: perspective(650px) rotateX(65deg); filter: blur(15px); }
+/* Static light volumes and a recessed floor integrate the art into the purple stage. */
+.ambient::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 20%, #8848b21c 38%, transparent 61%), radial-gradient(ellipse at 49% 100%, #aa68d02b, transparent 65%); }
+.ambient::after { content: ''; position: absolute; width: 110%; height: 25%; left: -5%; bottom: -5%; border-radius: 50%; background: radial-gradient(ellipse at 28% 50%, #b26cda42, transparent 32%), radial-gradient(ellipse at 70% 50%, #9c55ce38, transparent 33%); transform: perspective(650px) rotateX(65deg); filter: blur(15px); }
 .art {
   position: relative;
   width: min(100%, 1600px, calc((var(--scene-height, 800px) - 48px) * 2.552866));
@@ -33,7 +33,7 @@
   .art { width: min(100%, 460px, calc((var(--scene-height, 750px) - 32px) * .528497)); aspect-ratio: 408 / 772; }
   .art img { width: 434.803922%; left: -325.980392%; top: -8.937824%; }
   .art::after { box-shadow: inset 0 0 9px 3px #030305; }
-  .ambient { background: radial-gradient(ellipse at 7% 46%, #56207026, transparent 52%), radial-gradient(ellipse at 96% 66%, #5c2a7020, transparent 48%); }
+  .ambient { background: radial-gradient(ellipse at 0% 44%, #7838a44d, transparent 63%), radial-gradient(ellipse at 100% 65%, #713b9d42, transparent 62%); }
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .section { padding: 12px 20px; }
