@@ -340,3 +340,12 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Título, descrição, métricas e etiquetas aparecem em sequência. Fita apenas ganha opacidade na entrada, sem deslocamento/loop. Fundo e proporções preservados; etiquetas continuam sem clique.
 - HTML inicial conserva valores finais; sem JavaScript o conteúdo permanece visível. Leitores de tela recebem valores finais, sem anunciar cada quadro. prefers-reduced-motion apresenta tudo diretamente e cancela contagens em andamento. Observadores e frames são limpos ao desmontar.
 - Build Next.js e TypeScript aprovados. Próxima ação: validar estados inicial/final no navegador e publicar prévia independente.
+
+## Publicação — entradas em sequência e contadores
+- Commit de código: 2f24f8cdc1c928f7c7e3a7155c3fa08cbef5ee24.
+- Prévia: https://medrix-original-22v2is053-tarso2.vercel.app/#sobre
+- Deployment dpl_5n35ZRpeVBsf1DcR5VMBQeKVwaTT: READY. Primeira tentativa dpl_6uq78q3T5Ea6UKjLP7ZKYEXmRW2k falhou no processamento Syne do next/font/Turbopack. Repetição do mesmo commit sem cache concluiu; nenhum ajuste visual ou de fonte foi necessário.
+- Build local e TypeScript aprovados. Navegador público em 1366×650, 390×844 e 874×402 confirmou layout sem overflow horizontal, valores finais e fita sem deslocamento; zero erros no console capturado.
+- Navegador de conferência usa reduzir movimento: confirmou transições desativadas e valores finais diretos. Fluxo normal validado executando o efeito real transpilado com observador, relógio e frames controlados: +0/+0/0 → +36/+147/2 → +50/+200/3; observação encerrada após entrada, sem frames pendentes. Testes adicionais de preferência reduzida inicial, alteração durante contagem e desmontagem aprovados. Animação normal não observada visualmente em Safari físico.
+- Captura: Medrix_Contadores_Publicado.jpg. ZIP completo atualizado: Medrix_Contadores_Completo.zip.
+- Original e prévias anteriores preservados. Próxima ação: revisão do usuário. No aparelho com Reduzir Movimento ligado os números aparecem diretamente, por acessibilidade.
