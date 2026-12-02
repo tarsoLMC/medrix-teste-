@@ -74,3 +74,22 @@
 @media(prefers-reduced-motion:reduce) {
  .section .environment * {animation:none!important}.button{transition:none}.button:hover{transform:none}
 }
+
+/* Same live WebGL field used in Services; animated light heads travel the optical arcs. */
+.vortex {position:absolute;inset:0;opacity:.58;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at 50% 42%,#0003 12%,#000a 63%,#000 100%)}
+.ray {stroke-dasharray:110 890;stroke-dashoffset:1100;animation:raySweep 5.4s linear infinite}
+.rayBloom {filter:blur(8px);opacity:.8}
+.rayCore {filter:drop-shadow(0 0 5px #d18dff)}
+.raySecond {animation-delay:-2.7s;animation-duration:6.8s;stroke-dasharray:75 925;filter:drop-shadow(0 0 6px #c783ff)}
+@keyframes raySweep {0%{stroke-dashoffset:1100;opacity:0}8%{opacity:1}78%{opacity:1}100%{stroke-dashoffset:-120;opacity:0}}
+.section[data-motion='off'] .environment * {animation-play-state:paused!important}
+.motionControl {position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid #c995ff55;border-radius:50%;background:#110a1d9c;color:#d9b8ef;cursor:pointer}
+.motionControl:hover {background:#2c163c;border-color:#d6a4ff}
+.motionControl:focus-visible {outline:2px solid #e7d4ff;outline-offset:3px}
+@media(max-width:704px) and (orientation:portrait) {.eyebrow{padding-inline:28px}.vortex{opacity:.48}}
+@media(prefers-reduced-motion:reduce) {
+ /* Only a deliberate press of the play control enables motion in this mode. */
+ .section[data-motion='on'] .environment .ray {animation:raySweep 5.4s linear infinite!important}
+ .section[data-motion='on'] .environment .raySecond {animation-delay:-2.7s!important;animation-duration:6.8s!important}
+}
+.section[data-active='false'] .environment .ray {animation-play-state:paused!important}

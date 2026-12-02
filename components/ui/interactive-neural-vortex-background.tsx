@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const InteractiveNeuralVortex = () => {
+const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: number }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 })
   const animationRef = useRef<number>(0)
@@ -119,7 +119,7 @@ const InteractiveNeuralVortex = () => {
     const parent = canvasEl.parentElement
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio, 2)
+      const dpr = Math.min(window.devicePixelRatio, pixelRatioLimit)
       const w = parent ? parent.clientWidth : window.innerWidth
       const h = parent ? parent.clientHeight : window.innerHeight
       canvasEl.width = w * dpr
@@ -185,7 +185,7 @@ const InteractiveNeuralVortex = () => {
       gl.deleteShader(vertexShader)
       gl.deleteShader(fragmentShader)
     }
-  }, [])
+  }, [pixelRatioLimit])
 
   return (
     <canvas

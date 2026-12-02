@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
+import InteractiveNeuralVortex from '@/components/ui/interactive-neural-vortex-background'
 import styles from './FinalCTA.module.css'
 
 const message = 'Olá! Vim pelo site da Medrix e quero uma estratégia para minha marca. Gostaria de conversar sobre audiovisual, posicionamento e tráfego.'
@@ -13,12 +14,27 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 export default function FinalCTA() {
   const section = useRef<HTMLElement>(null)
+  const [motionOn, setMotionOn] = useState(false)
+  const [inView, setInView] = useState(false)
+  const manualMotion = useRef(false)
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => { if (!manualMotion.current) setMotionOn(!preference.matches) }
+    update()
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     const element = section.current
     if (!element || !('IntersectionObserver' in window)) return
     let visible = false
-    const update = () => { element.dataset.active = String(visible && !document.hidden) }
+    const update = () => {
+      const active = visible && !document.hidden
+      element.dataset.active = String(active)
+      setInView(active)
+    }
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update() }, { threshold: .05 })
     observer.observe(element)
     document.addEventListener('visibilitychange', update)
@@ -26,9 +42,10 @@ export default function FinalCTA() {
   }, [])
 
   return (
-    <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" className={styles.section} aria-labelledby="next-step-title">
+    <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" data-motion={motionOn ? 'on' : 'off'} className={styles.section} aria-labelledby="next-step-title">
       <div className={styles.environment} aria-hidden="true">
         <div className={styles.haze} />
+        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} />}</div>
         <div className={`${styles.optic} ${styles.opticLeft}`} />
         <div className={`${styles.optic} ${styles.opticRight}`} />
         <svg className={styles.trails} viewBox="0 0 1600 900" preserveAspectRatio="none">
@@ -40,10 +57,20 @@ export default function FinalCTA() {
             <path d="M-80 110 C130 730 150 590 420 650 S1300 860 1680 390" strokeWidth="1.3"/>
             <path d="M-60 640 C260 460 280 820 610 700 M1070 690 C1370 590 1490 460 1670 170" strokeWidth="1" opacity=".65"/>
           </g>
+          <g fill="none" strokeLinecap="round">
+            <path className={`${styles.ray} ${styles.rayBloom}`} pathLength="1000" d="M-80 110 C130 730 150 590 420 650 S1300 860 1680 390" stroke="#b36bff" strokeWidth="14" />
+            <path className={`${styles.ray} ${styles.rayCore}`} pathLength="1000" d="M-80 110 C130 730 150 590 420 650 S1300 860 1680 390" stroke="#f1d9ff" strokeWidth="2" />
+            <path className={`${styles.ray} ${styles.raySecond}`} pathLength="1000" d="M-60 640 C260 460 280 820 610 700 M1070 690 C1370 590 1490 460 1670 170" stroke="#ce91ff" strokeWidth="2" />
+          </g>
         </svg>
         <div className={styles.floor} />
         <div className={styles.dust}>{particles.map((style, i) => <i key={i} style={style as CSSProperties} />)}</div>
       </div>
+      <button type="button" className={styles.motionControl} aria-label={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} title={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} aria-pressed={motionOn} onClick={() => { manualMotion.current = true; setMotionOn(value => !value) }}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          {motionOn ? <path d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path d="M4 2.5v11L13 8z" />}
+        </svg>
+      </button>
       <div className={styles.content}>
         <p className={styles.eyebrow}>O próximo passo é seu</p>
         <h2 id="next-step-title" className={styles.title}>

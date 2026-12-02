@@ -378,3 +378,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Espaçamento e altura dos arcos refinados para janelas baixas; no celular os arcos têm composição própria. Não declarar que qualquer proporção foi validada visualmente: navegador de origem indisponível nesta sessão e sem CUA alternativo disponível; não foi possível fazer screenshot real nem verificar overflow/console no navegador.
 - ZIP completo: Medrix_CTA_Cinematico_Nativo_Completo.zip. Imagem aprovada usada só como referência, não incorporada ao site. Original e prévias anteriores preservados.
 - Próxima ação: revisar esta prévia visualmente em desktop/mobile quando o navegador estiver disponível; manter fundo CSS/SVG em toda a seção e elementos nativos separados.
+
+## Fundo com raio lilás — correção de movimento perceptível
+- Usuário relatou que o ambiente parecia estático e pediu inspiração no raio roxo das outras seções.
+- Identificado InteractiveNeuralVortex, usado em Services, Process, Works e Contact. CTA agora reutiliza esse mesmo WebGL, com máscara suave para proteger a leitura e limite de pixel ratio 1.25. Demais seções conservam o padrão original de 2.
+- Três traços SVG com núcleo claro e halo lilás percorrem os arcos em ciclos de 5.4/6.8 segundos; fluxo de luz perceptível em vez de apenas deslocamento de 1%. Fundo CSS, texto curvado e botão lime preservados.
+- Controle discreto play/pause no canto superior direito. Se prefers-reduced-motion estiver ativo, inicia estático e permite ativação manual explícita; WebGL não monta até usuário ativar. Pausa com aba oculta ou seção fora de vista. Fallback de traços SVG continua disponível sem WebGL.
+- Build/TypeScript/diff --check aprovados. Efeito real transpilado validado com hooks/observador controlados: autoplay normal, pause manual, ativação com preferência reduzida, cap de pixels e desmontagem ao ocultar aba passaram. Isso não substitui QA visual de GPU real.
+- Navegador conectado ainda indisponível (contexto de origem ausente); sem confirmação visual desta etapa. Próxima ação: publicar e verificar entrega HTTP dos novos estilos/controle.
