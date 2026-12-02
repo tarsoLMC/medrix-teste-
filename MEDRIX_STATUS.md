@@ -479,3 +479,8 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Arquivos modificados:AboutEnergy.tsx,AboutEnergy.module.css,About.module.css. Build/TypeScript/diff --check e scripts/verify-motion.cjs aprovados.
 - Chrome cloud observou transform da luz e strokeDashoffset mudando, fita transform none; pausa marcou ambas animações paused. QA1366×650,390×680,874×402 sem overflow, alturas úteis554/592/342px; contadores finais+50,+200,∞,3. Logs observados só da extensão, sem erro da aplicação. Não alegar aparelho físico.
 - Próxima ação:commit, publicar prévia independente e verificar movimento público.
+
+## Entrega — fundo de Quem somos com luz em movimento
+- Código107ac28fcd759c78c81d0b3d9edbd783c1d45fb3. Prévia:https://medrix-original-p1qlib0ct-tarso2.vercel.app/#sobre
+- Deployment dpl_2J2JFxXJbpb6edBa4T2YDKvPQD8q READY. Chrome público confirmou active true, transform da luz variando de matrix1.07487 para0.983269 e dashoffset de-621.167 para-27.1042; fita transform none. Visual e leitura conferidos.
+- ZIP completo:Medrix_Quem_Somos_Luzes_Continuas_Completo.zip. Original e prévias anteriores preservados. Próxima ação:revisão visual do usuário.
