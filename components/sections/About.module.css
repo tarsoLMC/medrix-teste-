@@ -6,37 +6,38 @@
   min-height: var(--scene-height, calc(100svh - 96px));
   padding: 24px;
   overflow: clip;
-  background: #030305;
+  background: #030205;
   color: #f5f2fa;
   scroll-margin-top: var(--header-offset, 96px);
 }
 .anchor { position: absolute; top: 0; scroll-margin-top: var(--header-offset, 96px); }
 .ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 18% 48%, #47145e32, transparent 52%), radial-gradient(ellipse at 83% 57%, #41205226, transparent 45%), radial-gradient(ellipse at 50% 110%, #200b352e, transparent 50%);
+  background: radial-gradient(ellipse at 10% 54%, #54206e38, transparent 53%), radial-gradient(ellipse at 91% 51%, #44205730, transparent 49%), radial-gradient(ellipse at 61% 4%, #5b227c28, transparent 42%), radial-gradient(ellipse at 50% 93%, #56217624, transparent 58%);
 }
 /* Static light volumes and a recessed floor integrate the art into the black stage. */
-.ambient::before { content: ''; position: absolute; inset: 7% 6% 10%; border-radius: 50%; background: radial-gradient(ellipse at center, transparent 45%, #030305b3 73%); filter: blur(18px); }
-.ambient::after { content: ''; position: absolute; width: 76%; height: 26%; left: 12%; bottom: -9%; border-radius: 50%; background: radial-gradient(ellipse, #9b5de52b, #45265b0f 45%, transparent 70%); transform: perspective(650px) rotateX(65deg); filter: blur(12px); }
+.ambient::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 20%, #5218670c 38%, transparent 61%), radial-gradient(ellipse at 49% 100%, #8544ac1c, transparent 65%); }
+.ambient::after { content: ''; position: absolute; width: 110%; height: 25%; left: -5%; bottom: -5%; border-radius: 50%; background: radial-gradient(ellipse at 28% 50%, #8844b033, transparent 32%), radial-gradient(ellipse at 70% 50%, #8741b02a, transparent 33%); transform: perspective(650px) rotateX(65deg); filter: blur(15px); }
 .art {
   position: relative;
-  width: min(100%, 1360px, calc((var(--scene-height, 800px) - 48px) * 1.62565));
-  aspect-ratio: 1255 / 772;
+  width: min(100%, 1600px, calc((var(--scene-height, 800px) - 48px) * 2.552866));
+  aspect-ratio: 2004 / 785;
   overflow: hidden;
   /* Artwork, typography and ribbon geometry are the exact approved pixels. */
 }
-.art img { display: block; position: absolute; width: 141.354582%; max-width: none; height: auto; left: -2.868526%; top: -8.937824%; }
+.art picture { display: block; }
+.art img { display: block; position: absolute; width: 100%; max-width: none; height: auto; left: 0; top: 0; }
 .art::after { content: ''; position: absolute; inset: -1px; pointer-events: none; box-shadow: inset 0 0 12px 5px #030305; }
 .accessibleContent { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 1023px) and (orientation: portrait) {
   .section { padding: 16px; }
   .art { width: min(100%, 460px, calc((var(--scene-height, 750px) - 32px) * .528497)); aspect-ratio: 408 / 772; }
-  .art img { width: 434.803922%; left: -325.980392%; }
+  .art img { width: 434.803922%; left: -325.980392%; top: -8.937824%; }
   .art::after { box-shadow: inset 0 0 9px 3px #030305; }
   .ambient { background: radial-gradient(ellipse at 7% 46%, #56207026, transparent 52%), radial-gradient(ellipse at 96% 66%, #5c2a7020, transparent 48%); }
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .section { padding: 12px 20px; }
-  .art { width: min(100%, 1100px, calc((var(--scene-height, 340px) - 24px) * 1.62565)); }
+  .art { width: min(100%, 1100px, calc((var(--scene-height, 340px) - 24px) * 2.552866)); }
 }
 /* Black becomes part of the surrounding scene; feathered edges remove the photo boundary. */
 .art {

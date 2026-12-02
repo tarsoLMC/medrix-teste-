@@ -270,3 +270,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Chromium: 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402 e 1366×650: arte inteira dentro da seção, sem overflow horizontal, zero canvas e zero animações neste bloco.
 - Público 390×844: arte carregada, sem erros no console capturado; composição do telefone conferida com a referência aprovada. Safari físico não testado.
 - ZIP: Medrix_Arte_Aprovada_Estatica_Completo.zip. Próxima ação: revisão visual do usuário. Não voltar a redesenhar ou animar a fita.
+
+## Integração de ambiente aprovada em imagem
+- Usuário aprovou “Fita roxa em atmosfera cinematográfica”: composição desktop sem limites retangulares, extremidades da fita recuando no ambiente e luz roxa estendida ao fundo todo. Fita estática, sem redesenhar em WebGL.
+- Desktop usa a nova arte aprovada em 2004×785, otimizada em WebP de 149316 bytes; picture mantém o enquadramento do telefone aprovado anteriormente.
+- Fundo CSS estende os volumes de luz e o reflexo inferior por toda a largura da seção. Proporção desktop mais larga ocupa o espaço disponível com encaixe pela altura útil.
+- Arquivos: About.tsx, About.module.css, public/cinematic/about-integrated-desktop.webp e MEDRIX_STATUS.md. Restante do site preservado. Próxima ação: validar build, proporções e publicação independente.

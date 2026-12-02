@@ -1,15 +1,17 @@
 import styles from './About.module.css'
 
-/** The approved artwork stays unchanged. Only its surrounding light adds depth. */
+/** Static approved artwork with a seamless, full-width cinematic environment. */
 export default function About() {
   return (
     <section id="sobre" className={styles.section} aria-labelledby="about-title" data-about-section>
       <span id="stats" className={styles.anchor} aria-hidden="true" />
       <div className={styles.ambient} aria-hidden="true" />
       <div className={styles.art} aria-hidden="true">
-        {/* Crop the approved desktop/phone compositions in CSS, without repainting the artwork. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/cinematic/about-approved.webp" width="1774" height="887" alt="" loading="lazy" decoding="async" />
+        <picture>
+          <source media="(max-width: 1023px) and (orientation: portrait)" srcSet="/cinematic/about-approved.webp" width="1774" height="887" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/cinematic/about-integrated-desktop.webp" width="2004" height="785" alt="" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <div className={styles.accessibleContent}>
         <p>Quem somos</p>
