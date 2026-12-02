@@ -1,5 +1,6 @@
 import styles from './About.module.css'
 import AboutMotion from './AboutMotion'
+import AboutEnergy from './AboutEnergy'
 
 const metrics = [
   { value: '+50', label: 'Clientes atendidos', position: 'clients' },
@@ -18,6 +19,7 @@ export default function About() {
         <path d="M-100 530 C240 130 360 100 680 510 S1200 150 1700 490" fill="none" stroke="url(#about-tail)" strokeWidth="80" />
         <path d="M-100 485 C240 85 360 55 680 465 S1200 105 1700 445" fill="none" stroke="url(#about-tail)" strokeWidth="2" />
       </svg>
+      <AboutEnergy />
       <div className={styles.composition}>
         <header className={styles.heading} data-about-reveal>
           <p className={styles.eyebrow}>Quem somos</p>

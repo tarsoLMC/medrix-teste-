@@ -8,6 +8,7 @@
 .eyebrow {margin:0 0 12px;color:#d8b8ff;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
 .heading h2 {margin:0;font-family:var(--font-inter),sans-serif;font-size:clamp(28px,2.8cqw,40px);font-weight:750;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
 .heading h2 span {display:block;color:#d8b8ff}.heading h2 strong {color:var(--green);font-weight:inherit}
+.heading h2,.description {text-shadow:0 2px 12px #08050e}
 .description {position:absolute;z-index:2;top:25%;left:45%;width:54%;margin:0;font-size:clamp(14px,1.3cqw,18px);line-height:1.45}
 .stage {position:absolute;inset:0}
 .ribbon {position:absolute;inset:9% 8% 4% -8%;display:block;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 88%,transparent)}

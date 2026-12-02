@@ -434,3 +434,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Chrome cloud público confirmou Inter no título, títulos das etapas 19 px, corpo 16 px e entrelinha 26.4 px; sem overflow horizontal. Captura real Medrix_Etapas_Desktop.jpg.
 - Chrome cloud local/iframe: 1366×650, 390×680, 320×740, 874×402 e 768×1024 sem texto fora da seção ou overflow horizontal. Após ajuste final, 390×680 confirmou WhatsApp flutuante oculto e seção com 592 px de altura útil; captura Medrix_Etapas_Celular.jpg sem sobreposição. Não alegar teste em iPhone físico.
 - ZIP completo: Medrix_Etapas_Tipografia_Completo.zip. Quatro etapas, conteúdo original desktop e fundo WebGL preservados. Próxima ação: revisão visual do usuário. Original e demais prévias preservados.
+
+## Quem somos — fundo de energia integrado
+- Fundo WebGL reutilizado das seções existentes, com intensidade reduzida, feixes SVG lilás e camada absoluta abaixo da composição. Fita estática, textos, posições, métricas e contadores preservados.
+- Novos AboutEnergy.tsx e AboutEnergy.module.css; integração isolada em About.tsx e sombra de leitura em About.module.css. Controle acessível de pausar/ativar; movimento reduzido respeitado, renderização suspensa fora da tela/aba oculta e resolução limitada a 1.25.
+- Build Next.js/TypeScript e git diff --check aprovados. Chrome cloud confirmou WebGL ativo (um canvas), pause remove canvas e pausa feixes, retomada não reinicia contadores (+50,+200,∞,3); fita sem transformação/animação.
+- QA responsivo por iframe: 1366×650,390×680,320×740,874×402,768×1024 e2560×720 sem overflow horizontal; alturas úteis 554,592,652,342,928 e624 px respectivamente. Visual desktop e telefone conferido. Não constitui teste em aparelho físico.
+- Próxima ação: commit, prévia independente Vercel e conferência pública.
