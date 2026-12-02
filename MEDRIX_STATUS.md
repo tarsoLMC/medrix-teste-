@@ -441,3 +441,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Build Next.js/TypeScript e git diff --check aprovados. Chrome cloud confirmou WebGL ativo (um canvas), pause remove canvas e pausa feixes, retomada não reinicia contadores (+50,+200,∞,3); fita sem transformação/animação.
 - QA responsivo por iframe: 1366×650,390×680,320×740,874×402,768×1024 e2560×720 sem overflow horizontal; alturas úteis 554,592,652,342,928 e624 px respectivamente. Visual desktop e telefone conferido. Não constitui teste em aparelho físico.
 - Próxima ação: commit, prévia independente Vercel e conferência pública.
+
+## Entrega — fundo animado de Quem somos
+- Código: 913242f93cd603f4ff57cc398639d9bb9d84acf8. Prévia: https://medrix-original-6jmeworng-tarso2.vercel.app/#sobre
+- Deployment dpl_2KwFSRUazLDgNKfmMjGQwc7BA14K: READY. Chrome cloud público confirmou um canvas ativo, contadores finais corretos, fita sem animação e nenhum overflow horizontal. Logs capturados apenas com falha de metadata da extensão, sem erro da aplicação observado.
+- Capturas reais: Medrix_Quem_Somos_Fundo_Desktop.jpg (publicado), Medrix_Quem_Somos_Fundo_Celular.jpg (build local equivalente, iframe390×680). Feixes em movimento confirmados por strokeDashoffset variando de889.689 para549.982 sem mudar a fita.
+- ZIP completo: Medrix_Quem_Somos_Fundo_Animado_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário; nenhuma alteração adicional necessária para esta solicitação.
