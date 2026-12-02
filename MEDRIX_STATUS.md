@@ -303,3 +303,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Removidos gradiente opaco roxo, volumes CSS extras e mix-blend-mode screen que lavava a arte. Desktop sem padding nem limite de 1600 px: composição ocupa toda a seção na proporção aprovada, respeitando a altura útil.
 - Arte estática e composição do telefone preservadas, sem refazer fita nem animar. Em janelas ultralargas e baixas o encaixe mantém toda a composição visível.
 - Arquivos alterados: About.module.css e este registro. Próxima ação: build, comparação visual e publicação independente.
+
+## Publicação fiel à referência escura
+- Commit af13e95a17fcb09df52197b0a92eb90375d998fb.
+- URL: https://medrix-original-bxehdf3bp-tarso2.vercel.app/#sobre
+- Deployment dpl_3brBL7hjrRmhEYwHgw6WKVnr1N3N: READY.
+- Build/TypeScript aprovados. Comparação em 1366×650 reproduziu contraste escuro e composição de ponta a ponta; 390×844, 874×402 e 2560×720 sem overflow horizontal, sem canvas e mistura de cores normal.
+- Conferência pública: sem erros no console capturado. Captura real Medrix_Referencia_Publicada.jpg gerada para comparação. Safari físico não testado.
+- ZIP: Medrix_Referencia_Fiel_Completo.zip. Próxima ação: revisão visual do usuário. Não aplicar banho roxo nem animar a fita.
