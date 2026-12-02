@@ -40,8 +40,8 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
     const [frontIndex, setFrontIndex] = useState(0)
     const lastFrontRef = useRef(-1)
-    const [inView, setInView] = useState(true)
-    const reduceMotion = useRef(false)
+    const [inView, setInView] = useState(false)
+    const [reduceMotion, setReduceMotion] = useState(false)
 
     // Drag sensitivity (deg per px). Higher = lighter / easier to spin.
     const DRAG = 0.26
@@ -69,26 +69,32 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           : Math.max(radius, radiusForGap(56))
 
     useEffect(() => {
-      reduceMotion.current =
-        typeof window !== 'undefined' &&
-        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+      const update = () => setReduceMotion(preference.matches)
+      update()
+      preference.addEventListener('change', update)
+      return () => preference.removeEventListener('change', update)
     }, [])
 
     // Pause everything when the gallery scrolls out of view.
     useEffect(() => {
       const el = containerRef.current
       if (!el || typeof IntersectionObserver === 'undefined') return
+      let visible = false
+      const update = () => setInView(visible && !document.hidden)
       const io = new IntersectionObserver(
-        ([entry]) => setInView(entry.isIntersecting),
+        ([entry]) => { visible = entry.isIntersecting; update() },
         { threshold: 0.1 }
       )
       io.observe(el)
-      return () => io.disconnect()
+      document.addEventListener('visibilitychange', update)
+      return () => { io.disconnect(); document.removeEventListener('visibilitychange', update) }
     }, [])
 
     const anglePerItem = 360 / items.length
 
     useEffect(() => {
+      if (!inView || reduceMotion) return
       const tick = () => {
         if (!isDragging.current) {
           if (Math.abs(velocityRef.current) > 0.01) {
@@ -116,7 +122,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       return () => {
         if (rafRef.current) cancelAnimationFrame(rafRef.current)
       }
-    }, [autoRotateSpeed, anglePerItem, items.length])
+    }, [autoRotateSpeed, anglePerItem, items.length, inView, reduceMotion])
 
     // Play the front card + its two neighbours; pause the rest.
     useEffect(() => {
@@ -128,7 +134,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       ])
       videoRefs.current.forEach((v, i) => {
         if (!v) return
-        if (inView && !reduceMotion.current && active.has(i)) {
+        if (inView && !reduceMotion && active.has(i)) {
           v.muted = true
           const p = v.play()
           if (p && typeof p.catch === 'function') p.catch(() => {})
@@ -136,7 +142,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           v.pause()
         }
       })
-    }, [frontIndex, inView, items.length])
+    }, [frontIndex, inView, items.length, reduceMotion])
 
     const onPointerDown = (e: React.PointerEvent) => {
       isDragging.current = true
@@ -157,6 +163,9 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       lastDragX.current = e.clientX
       lastDragTime.current = now
       rotationRef.current += dx * DRAG
+      setRotation(rotationRef.current)
+      const n = items.length
+      setFrontIndex(((Math.round(-rotationRef.current / anglePerItem) % n) + n) % n)
     }
 
     const onPointerUp = () => {
@@ -171,6 +180,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           else if (ref) ref.current = node
         }}
         className={cn('relative w-full h-full flex items-center justify-center select-none', className)}
+        data-gallery-motion={inView && !reduceMotion ? 'active' : 'paused'}
         style={{ perspective: '2800px', cursor: isDragging.current ? 'grabbing' : 'grab', touchAction: 'pan-y' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

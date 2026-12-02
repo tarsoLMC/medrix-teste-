@@ -459,3 +459,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Código:234c03f3c93ff994365ffc671adac733995f68d0. Prévia:https://medrix-original-kpao512tn-tarso2.vercel.app/#diagnostico-final
 - Deployment dpl_rE7JmniitfdKCfMuRxMiYYmWyKfB READY. Navegador público confirmou última seção do main, título e botão corretos, textura entregue, zero ícones dentro do bloco, animation none e URL WhatsApp com mensagem de diagnóstico. Visual publicado conferido; único log de erro observado pertence à extensão do Chrome, não à aplicação.
 - ZIP completo:Medrix_Encerramento_Diagnostico_Completo.zip. Original e prévias anteriores preservados. Próxima ação:revisão visual do usuário.
+
+## Revisão geral — visibilidade e desempenho
+- Detalhes e limites em MEDRIX_REVISAO.md. Entradas seguras sem blur e sem depender de opacity0 nos títulos/cards; contadores preservados, CTA7s preservado e encerramento sem animação.
+- Pausa por viewport/aba/movimento reduzido em carrossel, galeria, Hero e fundos; galeria sem carregar vídeos antes de chegar. Limite de pixels WebGL e partículas mais leves. Fallback GPU e limpeza de recursos.
+- Build/TypeScript/diff aprovados; scripts/verify-motion.cjs passou. QA de rolagem em390×680/1366×650 e final320×740/874×402 sem títulos invisíveis/blur/overflow horizontal. Depoimentos iniciam/pausam, menu Escape funciona, âncoras válidas,80 caminhos locais existentes.
+- GPU não renderizou nesta rodada cloud: não alegar QA físico, nota Lighthouse ou ganho medido de FPS. Ver relatório.
+- Próxima ação: commit, publicar e verificar prévia pública; disponibilizar ZIP completo.

@@ -44,7 +44,10 @@ export function Sparkles({
   const options = {
     background: { color: { value: background } },
     fullScreen: { enable: false, zIndex: 1 },
-    fpsLimit: 120,
+    fpsLimit: 30,
+    pauseOnBlur: true,
+    pauseOnOutsideViewport: true,
+    motion: { reduce: { value: true, factor: 4 }, disable: true },
     particles: {
       color: { value: color },
       move: {
@@ -60,7 +63,7 @@ export function Sparkles({
       },
       size: { value: { min: minSize ?? size / 2.5, max: size } },
     },
-    detectRetina: true,
+    detectRetina: false,
   }
 
   if (!isReady) return null

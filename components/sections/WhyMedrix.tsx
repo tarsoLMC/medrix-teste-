@@ -1,8 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { staggerContainer, fadeInUp } from '@/lib/animations'
+import Reveal from '@/components/ui/Reveal'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { DIFFERENTIALS } from '@/lib/constants'
 
@@ -24,17 +23,12 @@ export default function WhyMedrix() {
           className="mb-14"
         />
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
+        <div
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {DIFFERENTIALS.map((item) => (
-            <motion.div
+            <Reveal
               key={item.title}
-              variants={fadeInUp}
               className="group flex gap-5 items-start bg-surface border border-border hover:border-accent/50 rounded-xl p-6 transition-all duration-300 hover:shadow-lg hover:shadow-accent/10"
             >
               {/* Naked icon with glow halo */}
@@ -58,9 +52,9 @@ export default function WhyMedrix() {
                   {item.description}
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

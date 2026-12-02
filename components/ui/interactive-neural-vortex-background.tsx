@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: number }) => {
+const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion = true }: { pixelRatioLimit?: number; respectReducedMotion?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 })
   const animationRef = useRef<number>(0)
@@ -11,8 +11,12 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: nu
     const canvasEl = canvasRef.current
     if (!canvasEl) return
 
-    const gl = (canvasEl.getContext('webgl') ||
-      canvasEl.getContext('experimental-webgl')) as WebGLRenderingContext | null
+    let gl: WebGLRenderingContext | null = null
+    try {
+      gl = (canvasEl.getContext('webgl') || canvasEl.getContext('experimental-webgl')) as WebGLRenderingContext | null
+    } catch {
+      // Keep the static CSS light field when GPU contexts are unavailable.
+    }
     if (!gl) return
 
     const vsSource = `
@@ -122,8 +126,9 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: nu
       const dpr = Math.min(window.devicePixelRatio, pixelRatioLimit)
       const w = parent ? parent.clientWidth : window.innerWidth
       const h = parent ? parent.clientHeight : window.innerHeight
-      canvasEl.width = w * dpr
-      canvasEl.height = h * dpr
+      const scale = Math.min(dpr, Math.sqrt(1400000 / Math.max(1, w * h)))
+      canvasEl.width = Math.max(1, Math.round(w * scale))
+      canvasEl.height = Math.max(1, Math.round(h * scale))
       gl.viewport(0, 0, canvasEl.width, canvasEl.height)
       gl.uniform1f(uRatio, canvasEl.width / canvasEl.height)
     }
@@ -131,7 +136,11 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: nu
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas)
 
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
     const render = () => {
+      animationRef.current = 0
+      if (!visible || document.hidden || (respectReducedMotion && preference.matches)) return
       pointer.current.x += (pointer.current.tX - pointer.current.x) * 0.2
       pointer.current.y += (pointer.current.tY - pointer.current.y) * 0.2
 
@@ -147,19 +156,25 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: nu
     }
 
     const startRender = () => {
-      if (!animationRef.current) animationRef.current = requestAnimationFrame(render)
+      if (!animationRef.current && visible && !document.hidden && !(respectReducedMotion && preference.matches)) animationRef.current = requestAnimationFrame(render)
     }
     const stopRender = () => {
       cancelAnimationFrame(animationRef.current)
       animationRef.current = 0
     }
 
+    const updateActivity = () => {
+      const active = visible && !document.hidden && !(respectReducedMotion && preference.matches)
+      canvasEl.dataset.rendering = active ? 'active' : 'paused'
+      active ? startRender() : stopRender()
+    }
     const observer = new IntersectionObserver(
-      ([entry]) => { entry.isIntersecting ? startRender() : stopRender() },
+      ([entry]) => { visible = entry.isIntersecting; updateActivity() },
       { threshold: 0 }
     )
     observer.observe(canvasEl)
-    startRender()
+    document.addEventListener('visibilitychange', updateActivity)
+    preference.addEventListener('change', updateActivity)
 
     const handlePointerMove = (e: PointerEvent) => {
       pointer.current.tX = e.clientX
@@ -173,25 +188,29 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 2 }: { pixelRatioLimit?: nu
     }
 
     window.addEventListener('pointermove', handlePointerMove)
-    window.addEventListener('touchmove', handleTouchMove)
+    window.addEventListener('touchmove', handleTouchMove, { passive: true })
 
     return () => {
       observer.disconnect()
+      document.removeEventListener('visibilitychange', updateActivity)
+      preference.removeEventListener('change', updateActivity)
       window.removeEventListener('resize', resizeCanvas)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('touchmove', handleTouchMove)
       cancelAnimationFrame(animationRef.current)
+      gl.deleteBuffer(vertexBuffer)
       gl.deleteProgram(program)
       gl.deleteShader(vertexShader)
       gl.deleteShader(fragmentShader)
     }
-  }, [pixelRatioLimit])
+  }, [pixelRatioLimit, respectReducedMotion])
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full pointer-events-none z-0"
-      style={{ opacity: 0.9 }}
+      style={{ opacity: 0.9, background: 'radial-gradient(ellipse at 50% 65%, #6735a022, transparent 70%)' }}
     />
   )
 }

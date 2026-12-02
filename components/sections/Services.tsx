@@ -32,6 +32,9 @@ export default function Services() {
     if (!track) return
 
     const SPEED = 0.5
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    const active = () => visible && !document.hidden && !preference.matches
 
     const getSingleSetWidth = () => {
       return (track.scrollWidth / DUPLICATED.length) * SERVICES.length
@@ -45,6 +48,8 @@ export default function Services() {
     }
 
     const step = () => {
+      rafRef.current = 0
+      if (!active()) return
       if (!isDragging.current) {
         // apply momentum after drag
         if (Math.abs(velocityRef.current) > 0.1) {
@@ -60,7 +65,18 @@ export default function Services() {
       rafRef.current = requestAnimationFrame(step)
     }
 
-    rafRef.current = requestAnimationFrame(step)
+    const updateActivity = () => {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = active() ? requestAnimationFrame(step) : 0
+      track.dataset.autoMotion = active() ? 'active' : 'paused'
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      updateActivity()
+    }, { threshold: .01 })
+    observer.observe(track.closest('section') ?? track)
+    preference.addEventListener('change', updateActivity)
+    document.addEventListener('visibilitychange', updateActivity)
 
     // --- Pointer drag ---
     const onPointerDown = (e: PointerEvent) => {
@@ -100,6 +116,9 @@ export default function Services() {
 
     return () => {
       cancelAnimationFrame(rafRef.current)
+      observer.disconnect()
+      preference.removeEventListener('change', updateActivity)
+      document.removeEventListener('visibilitychange', updateActivity)
       track.removeEventListener('pointerdown', onPointerDown)
       track.removeEventListener('pointermove', onPointerMove)
       track.removeEventListener('pointerup', onPointerUp)

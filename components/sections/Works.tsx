@@ -1,7 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { fadeInUp } from '@/lib/animations'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { CircularGallery, GalleryItem } from '@/components/ui/circular-gallery'
 import InteractiveNeuralVortex from '@/components/ui/interactive-neural-vortex-background'
@@ -81,12 +79,6 @@ export default function Works() {
     <section data-viewport-section="works" id="trabalhos" className="relative py-20 lg:py-32 bg-surface overflow-hidden">
       <InteractiveNeuralVortex />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
           <SectionHeader
             eyebrow="Cases em Destaque"
             title="Conteúdo com propósito,"
@@ -94,7 +86,6 @@ export default function Works() {
             subtitle="Arraste para girar a galeria. Produções reais dos nossos projetos."
             className="mb-0"
           />
-        </motion.div>
       </div>
 
       <div data-gallery-stage className="relative z-10 w-full mt-10" style={{ height: '520px' }}>

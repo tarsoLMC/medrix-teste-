@@ -41,7 +41,7 @@ export default function FinalCTA() {
       if (!entries.some(entry => entry.isIntersecting)) return
       element.dataset.reading = 'running'
       observer.disconnect()
-    }, { threshold: .4 })
+    }, { threshold: .12 })
     const finish = () => {
       if (preference.matches) { element.dataset.reading = 'complete'; observer.disconnect() }
     }
@@ -81,7 +81,7 @@ export default function FinalCTA() {
     <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" data-motion={motionOn ? 'on' : 'off'} className={styles.section} aria-labelledby="next-step-title">
       <div className={styles.environment} aria-hidden="true">
         <div className={styles.haze} />
-        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} />}</div>
+        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} respectReducedMotion={false} />}</div>
         <div className={`${styles.optic} ${styles.opticLeft}`} />
         <div className={`${styles.optic} ${styles.opticRight}`} />
         <svg className={styles.trails} viewBox="0 0 1600 900" preserveAspectRatio="none">

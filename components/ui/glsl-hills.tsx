@@ -192,7 +192,9 @@ const GLSLHills = ({
       10000
     )
     const plane = new Plane()
-    let animFrameId: number
+    let animFrameId = 0
+    let visible = false
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let lastTime = performance.now()
 
     const resize = () => {
@@ -203,6 +205,8 @@ const GLSLHills = ({
     }
 
     const renderLoop = () => {
+      animFrameId = 0
+      if (!visible || document.hidden || preference.matches) return
       const now = performance.now()
       const delta = (now - lastTime) / 1000
       lastTime = now
@@ -217,11 +221,27 @@ const GLSLHills = ({
     camera.lookAt(new THREE.Vector3(0, 28, 0))
     scene.add(plane.mesh)
     window.addEventListener('resize', resize)
-    renderLoop()
+    const updateActivity = () => {
+      cancelAnimationFrame(animFrameId)
+      animFrameId = 0
+      const active = visible && !document.hidden && !preference.matches
+      canvasRef.current?.setAttribute('data-rendering', active ? 'active' : 'paused')
+      if (active) { lastTime = performance.now(); animFrameId = requestAnimationFrame(renderLoop) }
+      else if (visible && !document.hidden) renderer.render(scene, camera)
+    }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateActivity() })
+    observer.observe(canvasRef.current)
+    document.addEventListener('visibilitychange', updateActivity)
+    preference.addEventListener('change', updateActivity)
 
     return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', updateActivity)
+      preference.removeEventListener('change', updateActivity)
       window.removeEventListener('resize', resize)
       cancelAnimationFrame(animFrameId)
+      plane.mesh.geometry.dispose()
+      ;(plane.mesh.material as THREE.Material).dispose()
       renderer.dispose()
     }
   }, [cameraZ, planeSize, speed])

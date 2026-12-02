@@ -1,7 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { staggerContainer, fadeInUp } from '@/lib/animations'
+import Reveal from '@/components/ui/Reveal'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { PROCESS_STEPS } from '@/lib/constants'
 import InteractiveNeuralVortex from '@/components/ui/interactive-neural-vortex-background'
@@ -28,17 +27,12 @@ export default function Process() {
         />
 
         {/* Steps */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
+        <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {PROCESS_STEPS.map((step, index) => (
-            <motion.div
+            <Reveal
               key={step.number}
-              variants={fadeInUp}
               className="relative"
             >
               {/* Connector line (desktop) */}
@@ -65,9 +59,9 @@ export default function Process() {
                   <span className={styles.compactCopy}>{compactDescriptions[index]}</span>
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )
