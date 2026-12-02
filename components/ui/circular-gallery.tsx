@@ -88,15 +88,15 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const anglePerItem = 360 / items.length
 
     useEffect(() => {
-      if (!inView || reduceMotion) return
+      if (!inView) return
       const tick = () => {
         if (!isDragging.current) {
-          if (Math.abs(velocityRef.current) > 0.01) {
+          if (!reduceMotion && Math.abs(velocityRef.current) > 0.01) {
             rotationRef.current += velocityRef.current
             velocityRef.current *= 0.94
           } else {
             velocityRef.current = 0
-            rotationRef.current += autoRotateSpeed
+            rotationRef.current += autoRotateSpeed * (reduceMotion ? 0.35 : 1)
           }
         }
         setRotation(rotationRef.current)
@@ -128,7 +128,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       ])
       videoRefs.current.forEach((v, i) => {
         if (!v) return
-        if (inView && !reduceMotion && active.has(i)) {
+        if (inView && active.has(i)) {
           v.muted = true
           const p = v.play()
           if (p && typeof p.catch === 'function') p.catch(() => {})
@@ -136,7 +136,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           v.pause()
         }
       })
-    }, [frontIndex, inView, items.length, reduceMotion])
+    }, [frontIndex, inView, items.length])
 
     const onPointerDown = (e: React.PointerEvent) => {
       isDragging.current = true
@@ -174,7 +174,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           else if (ref) ref.current = node
         }}
         className={cn('relative w-full h-full flex items-center justify-center select-none', className)}
-        data-gallery-motion={inView && !reduceMotion ? 'active' : 'paused'}
+        data-gallery-motion={inView ? 'active' : 'paused'}
         style={{ perspective: '2800px', cursor: isDragging.current ? 'grabbing' : 'grab', touchAction: 'pan-y' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
