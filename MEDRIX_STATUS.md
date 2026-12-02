@@ -226,4 +226,7 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Arquivos: app/page.tsx, components/sections/About.tsx, About.module.css, components/ui/WhatsAppButton.tsx e public/cinematic/about-ribbon-{desktop,mobile}.webp. StatsBar.tsx preservado no histórico e no projeto, sem duplicação na página.
 - Build e TypeScript aprovados. Chromium em 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402, 844×280, 1366×650 e 1920×1080: sem overflow horizontal, conteúdo dentro da seção e sem links/CTAs no bloco. Ajustada sobreposição de título/apoio em tablet usando composição vertical.
 - Limite: navegador Chromium, não teste físico no Safari. Arte adaptada à prévia; textos e métricas são HTML responsivo.
-- Próxima ação: publicar prévia independente, verificar URL e entregar ZIP completo.
+- Publicação: https://medrix-original-6xwb78bzm-tarso2.vercel.app/#sobre
+- Commit de implementação: d7e8966e8a4d5785fdf4b7c8db466d80e813959f. Deployment: dpl_5dHBgxK1VEY6YyZGtmHfTBkvtdem, READY.
+- Conferência pública: 390×844 (seção 756 px) e 1366×650 (554 px), artes corretas carregadas por orientação, sem overflow horizontal e sem erros no console capturado. Menu Sobre navega até a seção.
+- ZIP completo: Medrix_Quem_Somos_Cinematico_Completo.zip. Próxima ação: revisão visual do usuário em aparelho físico; versão original preservada.
