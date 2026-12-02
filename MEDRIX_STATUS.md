@@ -318,3 +318,8 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - About reconstruído: título, descrição, quatro métricas, conectores e etiquetas visíveis em HTML/CSS. Somente a fita isolada transparente usa imagem. Não usar imagem da seção completa nem esconder os textos reais.
 - Fundo de ponta a ponta com luz lilás localizada, piso em perspectiva e camadas SVG estáticas. Composições próprias para retrato e paisagem, sem animação da fita, foto de Rafael ou CTA neste bloco.
 - Build Next.js e TypeScript locais aprovados. Próxima ação: conferir visualmente proporções, corrigir qualquer sobreposição, publicar e registrar os testes.
+
+## Conferência dos elementos independentes
+- Tipografia Inter no título e métricas substitui Syne expandida para manter legibilidade e evitar corte do +200. Fita desktop ampliada e extremidades suavizadas por máscara; nenhum retângulo de fundo acompanha a arte transparente.
+- Chromium público: 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402, 1366×650, 2560×720, 3440×1440 e 844×280 sem overflow horizontal nem recorte dos textos/indicadores. Sem erros no console capturado.
+- Ajuste final amplia a fita em paisagem e retira o conector de Todos os nichos de cima das etiquetas. Próxima ação: conferir a publicação final e entregar. Safari físico não exercitado.
