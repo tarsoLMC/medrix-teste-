@@ -216,3 +216,14 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Prévia: https://medrix-original-2u27689si-tarso2.vercel.app/ — dpl_6yb6iX7T87Y2DJoHSxVNpJk5dEpM, READY.
 - Conferência pública em 390×844: câmera visível, foto carregada, sem overflow horizontal e sem erros no console capturado.
 - ZIP: Medrix_Rafael_Mobile_Completo.zip. Próxima ação: usuário revisar no iPhone físico.
+
+## Quem somos integrado — película roxa e indicadores verdes
+- Direção aprovada: uma seção interna unindo antigos StatsBar e About; sem foto do Rafael neste bloco e sem CTA. Hero e depoimentos preservados.
+- Título branco marfim, “Somos sua” lilás, “direção estratégica” e quatro indicadores em verde #ADFF85. Texto resumido a uma linha editorial.
+- Película própria para desktop e telefone/tablet em pé, com “MEDRIX — ISSO É MARKETING”. Duas artes WebP transparentes, 395308 bytes no total; carregamento lazy e seleção via picture.
+- Especialidades em etiquetas de vidro roxo, elementos de lista sem link, botão, tabulação ou cursor de ação.
+- WhatsApp flutuante oculto enquanto a seção está visível para não cobrir etiquetas. Demais posições preservadas.
+- Arquivos: app/page.tsx, components/sections/About.tsx, About.module.css, components/ui/WhatsAppButton.tsx e public/cinematic/about-ribbon-{desktop,mobile}.webp. StatsBar.tsx preservado no histórico e no projeto, sem duplicação na página.
+- Build e TypeScript aprovados. Chromium em 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402, 844×280, 1366×650 e 1920×1080: sem overflow horizontal, conteúdo dentro da seção e sem links/CTAs no bloco. Ajustada sobreposição de título/apoio em tablet usando composição vertical.
+- Limite: navegador Chromium, não teste físico no Safari. Arte adaptada à prévia; textos e métricas são HTML responsivo.
+- Próxima ação: publicar prévia independente, verificar URL e entregar ZIP completo.

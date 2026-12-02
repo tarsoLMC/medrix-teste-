@@ -20,6 +20,7 @@ export default function WhatsAppButton({
 }: WhatsAppButtonProps) {
   const url = buildWhatsAppUrl(message)
   const [hideOverHero, setHideOverHero] = useState(true)
+  const [hideOverAbout, setHideOverAbout] = useState(false)
 
   useEffect(() => {
     if (!floating) return
@@ -30,10 +31,15 @@ export default function WhatsAppButton({
       return
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setHideOverHero(entry.isIntersecting)
+    const about = document.getElementById('sobre')
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === hero) setHideOverHero(entry.isIntersecting)
+        if (entry.target === about) setHideOverAbout(entry.isIntersecting)
+      }
     }, { rootMargin: '-72px 0px 0px' })
     observer.observe(hero)
+    if (about) observer.observe(about)
     return () => observer.disconnect()
   }, [floating])
 
@@ -50,7 +56,7 @@ export default function WhatsAppButton({
         transition={{ delay: 2, duration: 0.4, type: 'spring' }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-shadow duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background ${hideOverHero ? 'max-md:invisible' : ''}`}
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-shadow duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background ${hideOverAbout ? 'invisible' : hideOverHero ? 'max-md:invisible' : ''}`}
       >
         {/* Pulse ring */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping-slow opacity-30" />

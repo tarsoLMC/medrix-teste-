@@ -7,7 +7,6 @@ import WhatsAppButton from '@/components/ui/WhatsAppButton'
 
 // Lazy load below-fold sections for performance
 const CinematicGlass = dynamic(() => import('@/components/sections/CinematicGlass'))
-const StatsBar = dynamic(() => import('@/components/sections/StatsBar'))
 const About = dynamic(() => import('@/components/sections/About'))
 const Services = dynamic(() => import('@/components/sections/Services'))
 const WhyMedrix = dynamic(() => import('@/components/sections/WhyMedrix'))
@@ -25,7 +24,6 @@ export default function Home() {
       <main>
         <Hero />
         <CinematicGlass />
-        <StatsBar />
         <About />
         <Services />
         <WhyMedrix />
