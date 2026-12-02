@@ -78,11 +78,7 @@
 .rayCore {filter:drop-shadow(0 0 5px #d18dff)}
 .raySecond {animation-delay:-2.7s;animation-duration:6.8s;stroke-dasharray:75 925;filter:drop-shadow(0 0 6px #c783ff)}
 @keyframes raySweep {0%{stroke-dashoffset:1100;opacity:0}8%{opacity:1}78%{opacity:1}100%{stroke-dashoffset:-120;opacity:0}}
-.section[data-motion='off'] .environment * {animation-play-state:paused!important}
-.motionControl {position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid #c995ff55;border-radius:50%;background:#110a1d9c;color:#d9b8ef;cursor:pointer}
-.motionControl:hover {background:#2c163c;border-color:#d6a4ff}
-.motionControl:focus-visible {outline:2px solid #e7d4ff;outline-offset:3px}
-@media(max-width:704px) and (orientation:portrait) {.eyebrow{padding-inline:28px}.vortex{opacity:.48}}
+@media(max-width:704px) and (orientation:portrait) {.vortex{opacity:.48}}
 .section[data-active='false'] .environment .ray {animation-play-state:paused!important}
 
 /* Opacity preserves every word's final space, including glyph positions on the arcs. */

@@ -41,7 +41,7 @@ const GLSLHills = ({
     let gpuLost = false
     let redraw = () => {}
     const sync = () => {
-      container.dataset.rendering = visible && !document.hidden && !motionIsReduced() ? 'active' : 'paused'
+      container.dataset.rendering = visible && !document.hidden ? 'active' : 'paused'
       redraw()
     }
     const useLightLayer = () => {
@@ -233,11 +233,11 @@ const GLSLHills = ({
 
     const renderLoop = () => {
       animFrameId = 0
-      if (!visible || gpuLost || document.hidden || motionIsReduced()) return
+      if (!visible || gpuLost || document.hidden) return
       const now = performance.now()
       const delta = (now - lastTime) / 1000
       lastTime = now
-      plane.render(delta)
+      plane.render(delta * (motionIsReduced() ? 0.2 : 1))
       renderer.render(scene, camera)
       animFrameId = requestAnimationFrame(renderLoop)
     }
@@ -252,11 +252,8 @@ const GLSLHills = ({
       cancelAnimationFrame(animFrameId)
       animFrameId = 0
       if (gpuLost || !visible || document.hidden) return
-      if (motionIsReduced()) renderer.render(scene, camera)
-      else {
-        lastTime = performance.now()
-        animFrameId = requestAnimationFrame(renderLoop)
-      }
+      lastTime = performance.now()
+      animFrameId = requestAnimationFrame(renderLoop)
     }
     const restore = () => {
       gpuLost = false

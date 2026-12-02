@@ -1,6 +1,6 @@
 'use client'
 
-import { useSiteReducedMotion, setMotionEnabled } from '@/lib/site-motion'
+import { useSiteReducedMotion } from '@/lib/site-motion'
 
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
@@ -148,14 +148,7 @@ export default function Navbar() {
           </nav>
 
           {/* CTA + Hamburger */}
-          <div className="flex items-center justify-self-end gap-2">
-            <button type="button" className={styles.motionButton}
-              onClick={() => setMotionEnabled(reduceMotion)}>
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
-                {reduceMotion ? <path d="M4 2v12l9-6z" /> : <path d="M3 2h3v12H3zm7 0h3v12h-3z" />}
-              </svg>
-              {reduceMotion ? 'Ativar animações' : 'Pausar animações'}
-            </button>
+          <div className="flex items-center justify-self-end">
             <a
               href={buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE)}
               target="_blank"

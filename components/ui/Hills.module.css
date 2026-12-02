@@ -15,3 +15,15 @@
   from { transform: translate(-5%, 3%) rotate(-4deg); }
   to { transform: translate(6%, -4%) rotate(4deg); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hills[data-renderer='light']::before {
+    animation-name: lightBreathe;
+    animation-duration: 8s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+@keyframes lightBreathe {
+  from { opacity: .65; }
+  to { opacity: .85; }
+}

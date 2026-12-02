@@ -1,11 +1,16 @@
 'use client'
 
-import { motionIsReduced, subscribeMotion } from '@/lib/site-motion'
+import { motionIsReduced } from '@/lib/site-motion'
 
 import { useEffect, useRef } from 'react'
 
+// A reduced-motion visit keeps the light moving slowly, with a fixed focal point.
+function fieldPhase(now: number, reduced: boolean) {
+  return (now * (reduced ? 0.00024 : 0.001)) % (2 * Math.PI)
+}
+
 /** Low-resolution rendering of the same field when a GPU context is unavailable. */
-function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boolean) {
+function startSoftwareField(canvas: HTMLCanvasElement) {
   let ctx: CanvasRenderingContext2D | null = null
   try { ctx = canvas.getContext('2d', { alpha: true }) } catch { return }
   if (!ctx) return
@@ -32,7 +37,7 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
     const red = .42 + .13 * mix + .20 * Math.sin(2 * scroll + 1.5)
     const green = .18 + .04 * mix
     const blue = .82 + .14 * mix + .55 * Math.sin(2 * scroll + 1.5)
-    const time = now * .001
+    const time = fieldPhase(now, motionIsReduced())
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const vx = (x + .5) / w, vy = 1 - (y + .5) / h
       let ux = .5 * vx * ratio, uy = .5 * vy
@@ -62,7 +67,7 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
     context.putImageData(image, 0, 0)
     canvas.dataset.frame = String(now)
   }
-  const running = () => visible && !document.hidden && !(respectReducedMotion && motionIsReduced())
+  const running = () => visible && !document.hidden
   const tick = (now: number) => {
     frame = 0
     if (disposed || !running()) return
@@ -73,7 +78,6 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
     cancelAnimationFrame(frame); frame = 0
     canvas.dataset.rendering = running() ? 'active' : 'paused'
     if (running()) frame = requestAnimationFrame(tick)
-    else if (visible && !document.hidden) draw(performance.now())
   }
   const onResize = () => { resize(); update() }
   resize()
@@ -82,16 +86,14 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
   observer.observe(canvas)
   window.addEventListener('resize', onResize)
   document.addEventListener('visibilitychange', update)
-  const unsubscribe = subscribeMotion(update)
   return () => {
     disposed = true; observer.disconnect(); cancelAnimationFrame(frame)
     window.removeEventListener('resize', onResize)
     document.removeEventListener('visibilitychange', update)
-    unsubscribe()
   }
 }
 
-const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion = true }: { pixelRatioLimit?: number; respectReducedMotion?: boolean }) => {
+const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25 }: { pixelRatioLimit?: number }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 })
   const animationRef = useRef<number>(0)
@@ -106,7 +108,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     } catch {
       // Keep the static CSS light field when GPU contexts are unavailable.
     }
-    if (!gl) return startSoftwareField(canvasEl, respectReducedMotion)
+    if (!gl) return startSoftwareField(canvasEl)
 
     const vsSource = `
       precision mediump float;
@@ -227,18 +229,19 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     window.addEventListener('resize', resizeCanvas)
 
     let visible = false
-    const render = () => {
+    const render = (now: number) => {
       animationRef.current = 0
-      if (!visible || document.hidden || (respectReducedMotion && motionIsReduced())) return
+      if (!visible || document.hidden) return
+      const reduced = motionIsReduced()
       pointer.current.x += (pointer.current.tX - pointer.current.x) * 0.2
       pointer.current.y += (pointer.current.tY - pointer.current.y) * 0.2
 
       // The field is periodic. Millisecond timestamps overflow mediump on mobile GPUs.
-      gl.uniform1f(uTime, (performance.now() / 1000) % (2 * Math.PI))
+      gl.uniform1f(uTime, fieldPhase(now, reduced))
       gl.uniform2f(
         uPointerPosition,
-        pointer.current.x / window.innerWidth,
-        1 - pointer.current.y / window.innerHeight
+        reduced ? 0.5 : pointer.current.x / window.innerWidth,
+        reduced ? 0.5 : 1 - pointer.current.y / window.innerHeight
       )
       gl.uniform1f(uScrollProgress, window.pageYOffset / (2 * window.innerHeight))
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -247,7 +250,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     }
 
     const startRender = () => {
-      if (!animationRef.current && visible && !document.hidden && !(respectReducedMotion && motionIsReduced())) animationRef.current = requestAnimationFrame(render)
+      if (!animationRef.current && visible && !document.hidden) animationRef.current = requestAnimationFrame(render)
     }
     const stopRender = () => {
       cancelAnimationFrame(animationRef.current)
@@ -255,7 +258,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     }
 
     const updateActivity = () => {
-      const active = visible && !document.hidden && !(respectReducedMotion && motionIsReduced())
+      const active = visible && !document.hidden
       canvasEl.dataset.rendering = active ? 'active' : 'paused'
       active ? startRender() : stopRender()
     }
@@ -265,7 +268,6 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     )
     observer.observe(canvasEl)
     document.addEventListener('visibilitychange', updateActivity)
-    const unsubscribe = subscribeMotion(updateActivity)
 
     const handlePointerMove = (e: PointerEvent) => {
       pointer.current.tX = e.clientX
@@ -284,7 +286,6 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', updateActivity)
-      unsubscribe()
       window.removeEventListener('resize', resizeCanvas)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('touchmove', handleTouchMove)
@@ -294,7 +295,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
       gl.deleteShader(vertexShader)
       gl.deleteShader(fragmentShader)
     }
-  }, [pixelRatioLimit, respectReducedMotion])
+  }, [pixelRatioLimit])
 
   return (
     <canvas

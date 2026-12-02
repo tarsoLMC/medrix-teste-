@@ -34,8 +34,8 @@ export default function AboutMotion() {
       const start = performance.now() + delay
       number.textContent = `${prefix}0`
       const tick = (now: number) => {
-        if (disposed || reduced) return
-        const progress = Math.max(0, Math.min(1, (now - start) / 1450))
+        if (disposed) return
+        const progress = Math.max(0, Math.min(1, (now - start) / (reduced ? 850 : 1450)))
         const value = Math.floor(target * (1 - Math.pow(1 - progress, 3)))
         number.textContent = `${prefix}${progress === 1 ? target : value}`
         if (progress < 1) schedule(tick)
@@ -58,8 +58,7 @@ export default function AboutMotion() {
       })
     }, { threshold: .15 })
 
-    if (reduced) finish()
-    else elements.forEach(element => {
+    elements.forEach(element => {
       element.dataset.aboutReveal = 'pending'
       observer.observe(element)
     })

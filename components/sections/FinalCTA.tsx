@@ -31,8 +31,6 @@ function readingWords(group: number, curved = false, start = 0, end = CTA_READIN
 export default function FinalCTA() {
   const section = useRef<HTMLElement>(null)
   const reduced = useSiteReducedMotion()
-  const [backgroundPaused, setBackgroundPaused] = useState(false)
-  const motionOn = !reduced && !backgroundPaused
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
@@ -67,10 +65,10 @@ export default function FinalCTA() {
   }, [])
 
   return (
-    <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" data-motion={motionOn ? 'on' : 'off'} className={styles.section} aria-labelledby="next-step-title">
+    <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" className={styles.section} aria-labelledby="next-step-title">
       <div className={styles.environment} aria-hidden="true">
         <div className={styles.haze} />
-        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} />}</div>
+        <div className={styles.vortex}>{inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} />}</div>
         <div className={`${styles.optic} ${styles.opticLeft}`} />
         <div className={`${styles.optic} ${styles.opticRight}`} />
         <svg className={styles.trails} viewBox="0 0 1600 900" preserveAspectRatio="none">
@@ -91,11 +89,6 @@ export default function FinalCTA() {
         <div className={styles.floor} />
         <div className={styles.dust}>{particles.map((style, i) => <i key={i} style={style as CSSProperties} />)}</div>
       </div>
-      {!reduced && <button type="button" className={styles.motionControl} aria-label={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} title={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} aria-pressed={motionOn} onClick={() => setBackgroundPaused(value => !value)}>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          {motionOn ? <path d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path d="M4 2.5v11L13 8z" />}
-        </svg>
-      </button>}
       <div className={styles.content}>
         <p className={styles.eyebrow}>O próximo passo é seu</p>
         <h2 id="next-step-title" className={styles.title}>
