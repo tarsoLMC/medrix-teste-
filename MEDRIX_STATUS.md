@@ -1,6 +1,16 @@
 # Medrix — status de continuidade
 
-Atualizado em 01/12/2026. Implementação e publicação concluídas.
+## Versão atual para revisão • 02/12/2026
+
+- Prévia verificada no Edge conectado em https://medrix-original-1zdul2tbm-tarso2.vercel.app/#sobre
+- Commit de código 083493506a491b47d755f10732d3899546eeccdd na branch feature/cinematic-glass-v3. Deployment de prévia dpl_6CTHxs4yc3rBRdFnzPAi1So9BHfg, estado READY.
+- Diagnóstico da versão anterior no Edge. A aba estava visível, com WebGL disponível, fundo de Quem somos pausado e duração de animação CSS de 0,001 ms. A preferência de movimento reduzido do navegador era aplicada independentemente em cada componente. O botão existente só atuava no fundo de uma seção.
+- A preferência inicial segue o navegador. O controle Ativar animações / Pausar animações no cabeçalho muda a escolha do visitante para todo o site e a salva para visitas ao mesmo endereço. Pausa de fundo da seção Próximo passo continua disponível quando os efeitos estão ativos.
+- Principais arquivos alterados no commit acima incluem lib/site-motion.ts, MotionProvider, Navbar, Reveal, componentes de fundo, carrossel, galeria, contadores e estilos de movimento. A abertura ganhou uma luz CSS para o caso de WebGL2 indisponível. O shader compartilhado recebe o tempo em segundos dentro de um período para evitar perda de precisão.
+- Verificação. Build de produção com TypeScript e scripts/verify-motion.cjs aprovados. No Edge, dois quadros mostraram o raio em lugares diferentes atrás da fita imóvel. Contadores passaram por +2 e +0 antes de alcançar +50 e +200. O carrossel e o fundo de Serviços responderam à pausa e à retomada. A escolha persistiu após recarregar. Cabeçalho conferido em viewports 390×844 e 874×402 sem transbordamento horizontal. Console sem erros observados. O teste móvel foi por redimensionamento no Edge.
+- Próxima ação opcional: conferência visual em Safari/iOS físico. Original em https://medrix-original-previa.vercel.app/
+
+## Histórico das versões
 
 ## Objetivo atual
 Cinematic Glass V3 — Vidro Lilás integrada ao Next.js original, imediatamente após Hero e antes de StatsBar, em uma página contínua. Prévia independente pronta para revisão visual.
