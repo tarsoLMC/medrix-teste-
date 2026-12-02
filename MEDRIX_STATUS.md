@@ -354,3 +354,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Movido o componente FinalCTA (Pronto para parar de aparecer e começar a ser escolhido?) para imediatamente depois de Services, antes de WhyMedrix.
 - Sem duplicar a seção; removida sua posição anterior entre Process e Contact. Conteúdo, WhatsApp, animações e estilos do componente preservados.
 - Arquivo de implementação alterado: app/page.tsx. Próxima ação: build e conferência pública da ordem das seções.
+
+## Publicação — Próximo passo após Serviços
+- Commit de código: d0927128647b1824e7d091455aaeb7d043367c3e.
+- Prévia: https://medrix-original-ig7pnkurj-tarso2.vercel.app/#servicos
+- Deployment dpl_BLQA9okJbK2VcAsBrupKPKYe4yJi: READY. Build/TypeScript locais aprovados.
+- Conferência pública confirmou: Services → FinalCTA → WhyMedrix, somente uma instância de FinalCTA e URL WhatsApp preservada. PC 1366×768 e telefone 390×844 sem overflow horizontal; console capturado sem erros.
+- Captura: Medrix_Proximo_Passo_Publicado.jpg. ZIP: Medrix_Proximo_Passo_Completo.zip. Original e outras versões preservados. Próxima ação: revisão do usuário.
