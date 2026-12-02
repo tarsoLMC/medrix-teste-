@@ -26,11 +26,11 @@ export default function Home() {
         <CinematicGlass />
         <About />
         <Services />
+        <FinalCTA />
         <WhyMedrix />
         <Works />
         <Clients />
         <Process />
-        <FinalCTA />
         <Contact />
       </main>
       <Footer />

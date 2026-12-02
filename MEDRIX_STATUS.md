@@ -349,3 +349,8 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Navegador de conferência usa reduzir movimento: confirmou transições desativadas e valores finais diretos. Fluxo normal validado executando o efeito real transpilado com observador, relógio e frames controlados: +0/+0/0 → +36/+147/2 → +50/+200/3; observação encerrada após entrada, sem frames pendentes. Testes adicionais de preferência reduzida inicial, alteração durante contagem e desmontagem aprovados. Animação normal não observada visualmente em Safari físico.
 - Captura: Medrix_Contadores_Publicado.jpg. ZIP completo atualizado: Medrix_Contadores_Completo.zip.
 - Original e prévias anteriores preservados. Próxima ação: revisão do usuário. No aparelho com Reduzir Movimento ligado os números aparecem diretamente, por acessibilidade.
+
+## Reordenação solicitada — Próximo passo
+- Movido o componente FinalCTA (Pronto para parar de aparecer e começar a ser escolhido?) para imediatamente depois de Services, antes de WhyMedrix.
+- Sem duplicar a seção; removida sua posição anterior entre Process e Contact. Conteúdo, WhatsApp, animações e estilos do componente preservados.
+- Arquivo de implementação alterado: app/page.tsx. Próxima ação: build e conferência pública da ordem das seções.
