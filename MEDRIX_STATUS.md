@@ -427,3 +427,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Desktop: títulos 19 px/1.35, descrições 16 px/1.65 com contraste maior e padding 24 px. Textos originais desktop preservados. No celular/paisagem descrições equivalentes mais curtas para manter respiro e enquadramento, sem promessas novas.
 - Layout de quatro etapas, animações e fundo WebGL preservados. CSS isolado para não mudar as outras seções. WhatsApp flutuante oculto enquanto Processo estiver na tela, corrigindo sobreposição observada sobre o último texto no telefone.
 - Build inicial aprovado. QA em Chrome cloud via iframe de proporções: 1366×650, 390×680, 320×740, 874×402 e 768×1024 sem overflow horizontal ou texto fora da seção; conferência visual PC e telefone aprovou fonte e entrelinha. Próxima ação: build final, confirmar botão oculto e publicar prévia independente.
+
+## Entrega — texto das etapas sem aparência achatada
+- Código: 117f79f762ff0b657a32288ab27f59534c263d46. Prévia: https://medrix-original-annmwd3in-tarso2.vercel.app/#processo
+- Deployment dpl_5JEez5gtmuNaGUpRHvjZfgqyB8WQ: READY. Build/TypeScript/diff --check aprovados.
+- Chrome cloud público confirmou Inter no título, títulos das etapas 19 px, corpo 16 px e entrelinha 26.4 px; sem overflow horizontal. Captura real Medrix_Etapas_Desktop.jpg.
+- Chrome cloud local/iframe: 1366×650, 390×680, 320×740, 874×402 e 768×1024 sem texto fora da seção ou overflow horizontal. Após ajuste final, 390×680 confirmou WhatsApp flutuante oculto e seção com 592 px de altura útil; captura Medrix_Etapas_Celular.jpg sem sobreposição. Não alegar teste em iPhone físico.
+- ZIP completo: Medrix_Etapas_Tipografia_Completo.zip. Quatro etapas, conteúdo original desktop e fundo WebGL preservados. Próxima ação: revisão visual do usuário. Original e demais prévias preservados.
