@@ -369,3 +369,12 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Botão #B5F36A sem neon ou reflexo verde, rótulo Quero crescer com a Medrix, mensagem WhatsApp atualizada; mesma posição após Serviços. Outras seções preservadas.
 - Build Next.js, TypeScript e git diff --check aprovados. HTML exportado confirma instância única após Serviços, cinco textPaths e ausência de img/canvas/video no bloco; WhatsApp correto.
 - Limitação de QA: navegador conectado indisponível (requer contexto do navegador de origem); nenhuma outra superfície CUA disponível. Não afirmar validação visual ou ausência de overflow em navegador nesta etapa. Próxima ação: publicar prévia independente e verificar resposta pública; revisar visualmente quando o navegador estiver disponível.
+
+## Entrega — CTA nativo semelhante à referência
+- Commit de implementação: 44e2ed193644c98cb7696d6df37b2deda81a17f7 (base visual 991c2bef6900b769a8c8ac29affda10209daf7bb).
+- Prévia: https://medrix-original-bqreqzwg0-tarso2.vercel.app/#proximo-passo
+- Deployment dpl_AeRW5CHD6DQrYEN9JyrSK2jEE895: READY.
+- Build/TypeScript e diff --check aprovados. Verificação HTTP da página e de cinco folhas CSS publicadas: todos 200; cinco textPaths, CTA/WhatsApp correto, cor #B5F36A e estilos de animação entregues. Nenhuma imagem, canvas ou vídeo na seção.
+- Espaçamento e altura dos arcos refinados para janelas baixas; no celular os arcos têm composição própria. Não declarar que qualquer proporção foi validada visualmente: navegador de origem indisponível nesta sessão e sem CUA alternativo disponível; não foi possível fazer screenshot real nem verificar overflow/console no navegador.
+- ZIP completo: Medrix_CTA_Cinematico_Nativo_Completo.zip. Imagem aprovada usada só como referência, não incorporada ao site. Original e prévias anteriores preservados.
+- Próxima ação: revisar esta prévia visualmente em desktop/mobile quando o navegador estiver disponível; manter fundo CSS/SVG em toda a seção e elementos nativos separados.
