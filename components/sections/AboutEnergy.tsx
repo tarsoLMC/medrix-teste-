@@ -37,6 +37,8 @@ export default function AboutEnergy() {
   const active = enabled && visible
   return <>
     <div ref={layer} className={styles.energy} data-about-energy data-active={String(active)} aria-hidden="true">
+      <div className={styles.aurora} />
+      <div className={styles.afterglow} />
       <div className={styles.field}>{active && <InteractiveNeuralVortex pixelRatioLimit={1.25} respectReducedMotion={false} />}</div>
       <svg className={styles.rays} viewBox="0 0 1600 800" preserveAspectRatio="none">
         <g fill="none" strokeLinecap="round">

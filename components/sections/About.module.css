@@ -3,7 +3,7 @@
 .atmosphere {position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 18% 55%,#3510486b,transparent 50%),radial-gradient(ellipse at 76% 54%,#2d123f70,transparent 58%),radial-gradient(ellipse at 60% 0,#48205b4d,transparent 42%)}
 .atmosphere::after {content:'';position:absolute;left:-10%;right:-10%;bottom:-8%;height:30%;background:radial-gradient(ellipse at 25% 50%,#8543a44d,transparent 27%),radial-gradient(ellipse at 70% 50%,#7639913b,transparent 30%);transform:perspective(700px) rotateX(65deg);filter:blur(16px)}
 .depth {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(5px);opacity:.65}
-.composition {position:relative;container-type:inline-size;width:min(1440px,100%);height:clamp(480px,calc(var(--scene-height,800px) - 48px),820px)}
+.composition {position:relative;z-index:1;container-type:inline-size;width:min(1440px,100%);height:clamp(480px,calc(var(--scene-height,800px) - 48px),820px)}
 .heading {position:absolute;z-index:2;top:3%;left:45%;width:54%}
 .eyebrow {margin:0 0 12px;color:#d8b8ff;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
 .heading h2 {margin:0;font-family:var(--font-inter),sans-serif;font-size:clamp(28px,2.8cqw,40px);font-weight:750;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}

@@ -472,3 +472,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Deployment dpl_4bHMyZ1Sh8MeGV8HDi1Uua9cAByh READY. Navegação Processo publicada confirmada; cinco revelações ao chegar, títulos legíveis sem filtros/opacity0 e sem overflow. Logs públicos sem erro da aplicação observado, apenas metadata da extensão.
 - Relatório completo MEDRIX_REVISAO.md inclui QA, correções e limites reais. ZIP:Medrix_Revisao_Funcional_Completo.zip.
 - Próxima ação:revisão no aparelho físico do usuário, especialmente aparência WebGL; não há pendência de build ou publicação desta etapa. Original e histórico preservados.
+
+## Quem somos — movimento perceptível mesmo sem WebGL
+- Usuário relatou fundo aparentemente estático. Camada existente estava atenuada e fallback WebGL era estático; reforçada a energia de fundo com luz difusa animada CSS e feixes SVG contínuos. WebGL original continua como camada complementar. Fita e composição permanecem estáticas.
+- Camadas explícitas: fundo z0 e composição z1, controle z5. Intensidade do campo ajustada, feixes maiores com ciclo4.8/6s e duas luzes CSS9/7s; pausa fora da tela/aba, botão de pausa e preferência reduzida preservados.
+- Arquivos modificados:AboutEnergy.tsx,AboutEnergy.module.css,About.module.css. Build/TypeScript/diff --check e scripts/verify-motion.cjs aprovados.
+- Chrome cloud observou transform da luz e strokeDashoffset mudando, fita transform none; pausa marcou ambas animações paused. QA1366×650,390×680,874×402 sem overflow, alturas úteis554/592/342px; contadores finais+50,+200,∞,3. Logs observados só da extensão, sem erro da aplicação. Não alegar aparelho físico.
+- Próxima ação:commit, publicar prévia independente e verificar movimento público.
