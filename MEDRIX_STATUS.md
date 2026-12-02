@@ -311,3 +311,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Build/TypeScript aprovados. Comparação em 1366×650 reproduziu contraste escuro e composição de ponta a ponta; 390×844, 874×402 e 2560×720 sem overflow horizontal, sem canvas e mistura de cores normal.
 - Conferência pública: sem erros no console capturado. Captura real Medrix_Referencia_Publicada.jpg gerada para comparação. Safari físico não testado.
 - ZIP: Medrix_Referencia_Fiel_Completo.zip. Próxima ação: revisão visual do usuário. Não aplicar banho roxo nem animar a fita.
+
+
+## Reconstrução com elementos independentes — em execução
+- Usuário autorizou alterações da fita e criação de todos os elementos necessários. A referência continua orientando o resultado, sem exigir fita idêntica.
+- About reconstruído: título, descrição, quatro métricas, conectores e etiquetas visíveis em HTML/CSS. Somente a fita isolada transparente usa imagem. Não usar imagem da seção completa nem esconder os textos reais.
+- Fundo de ponta a ponta com luz lilás localizada, piso em perspectiva e camadas SVG estáticas. Composições próprias para retrato e paisagem, sem animação da fita, foto de Rafael ou CTA neste bloco.
+- Build Next.js e TypeScript locais aprovados. Próxima ação: conferir visualmente proporções, corrigir qualquer sobreposição, publicar e registrar os testes.
