@@ -1,5 +1,7 @@
 'use client'
 
+import { motionIsReduced, subscribeMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef } from 'react'
 
 /** Low-resolution rendering of the same field when a GPU context is unavailable. */
@@ -8,7 +10,6 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
   try { ctx = canvas.getContext('2d', { alpha: true }) } catch { return }
   if (!ctx) return
   const context = ctx
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
   let visible = false
   let frame = 0
   let lastDraw = -Infinity
@@ -61,7 +62,7 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
     context.putImageData(image, 0, 0)
     canvas.dataset.frame = String(now)
   }
-  const running = () => visible && !document.hidden && !(respectReducedMotion && preference.matches)
+  const running = () => visible && !document.hidden && !(respectReducedMotion && motionIsReduced())
   const tick = (now: number) => {
     frame = 0
     if (disposed || !running()) return
@@ -81,12 +82,12 @@ function startSoftwareField(canvas: HTMLCanvasElement, respectReducedMotion: boo
   observer.observe(canvas)
   window.addEventListener('resize', onResize)
   document.addEventListener('visibilitychange', update)
-  preference.addEventListener('change', update)
+  const unsubscribe = subscribeMotion(update)
   return () => {
     disposed = true; observer.disconnect(); cancelAnimationFrame(frame)
     window.removeEventListener('resize', onResize)
     document.removeEventListener('visibilitychange', update)
-    preference.removeEventListener('change', update)
+    unsubscribe()
   }
 }
 
@@ -151,7 +152,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
         pointer.x *= u_ratio;
         float p = clamp(length(pointer), 0., 1.);
         p = .5 * pow(1. - p, 2.);
-        float t = .001 * u_time;
+        float t = u_time;
         vec3 color = vec3(0.);
         float noise = neuro_shape(uv, t, p);
         noise = 1.2 * pow(noise, 3.);
@@ -225,15 +226,15 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas)
 
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let visible = false
     const render = () => {
       animationRef.current = 0
-      if (!visible || document.hidden || (respectReducedMotion && preference.matches)) return
+      if (!visible || document.hidden || (respectReducedMotion && motionIsReduced())) return
       pointer.current.x += (pointer.current.tX - pointer.current.x) * 0.2
       pointer.current.y += (pointer.current.tY - pointer.current.y) * 0.2
 
-      gl.uniform1f(uTime, performance.now())
+      // The field is periodic. Millisecond timestamps overflow mediump on mobile GPUs.
+      gl.uniform1f(uTime, (performance.now() / 1000) % (2 * Math.PI))
       gl.uniform2f(
         uPointerPosition,
         pointer.current.x / window.innerWidth,
@@ -246,7 +247,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     }
 
     const startRender = () => {
-      if (!animationRef.current && visible && !document.hidden && !(respectReducedMotion && preference.matches)) animationRef.current = requestAnimationFrame(render)
+      if (!animationRef.current && visible && !document.hidden && !(respectReducedMotion && motionIsReduced())) animationRef.current = requestAnimationFrame(render)
     }
     const stopRender = () => {
       cancelAnimationFrame(animationRef.current)
@@ -254,7 +255,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     }
 
     const updateActivity = () => {
-      const active = visible && !document.hidden && !(respectReducedMotion && preference.matches)
+      const active = visible && !document.hidden && !(respectReducedMotion && motionIsReduced())
       canvasEl.dataset.rendering = active ? 'active' : 'paused'
       active ? startRender() : stopRender()
     }
@@ -264,7 +265,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     )
     observer.observe(canvasEl)
     document.addEventListener('visibilitychange', updateActivity)
-    preference.addEventListener('change', updateActivity)
+    const unsubscribe = subscribeMotion(updateActivity)
 
     const handlePointerMove = (e: PointerEvent) => {
       pointer.current.tX = e.clientX
@@ -283,7 +284,7 @@ const InteractiveNeuralVortex = ({ pixelRatioLimit = 1.25, respectReducedMotion 
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', updateActivity)
-      preference.removeEventListener('change', updateActivity)
+      unsubscribe()
       window.removeEventListener('resize', resizeCanvas)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('touchmove', handleTouchMove)

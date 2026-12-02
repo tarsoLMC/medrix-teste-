@@ -58,6 +58,4 @@
 .clients {--reveal-delay:180ms}.videos {--reveal-delay:280ms}.niches {--reveal-delay:380ms}.years {--reveal-delay:480ms}
 .metric dd {font-variant-numeric:tabular-nums}
 .services li:nth-child(1) {--reveal-delay:400ms}.services li:nth-child(2) {--reveal-delay:480ms}.services li:nth-child(3) {--reveal-delay:560ms}.services li:nth-child(4) {--reveal-delay:640ms}
-@media(prefers-reduced-motion:reduce) {
- .section [data-about-reveal] {transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
-}
+:global(html[data-site-motion='off']) .section [data-about-reveal] {transition:none!important;animation:none!important;opacity:1!important;transform:none!important}

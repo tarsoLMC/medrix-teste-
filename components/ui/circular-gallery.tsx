@@ -1,5 +1,7 @@
 'use client'
 
+import { useSiteReducedMotion } from '@/lib/site-motion'
+
 import React, { useState, useEffect, useRef, HTMLAttributes } from 'react'
 
 const cn = (...classes: (string | undefined | null | false)[]) =>
@@ -41,7 +43,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const [frontIndex, setFrontIndex] = useState(0)
     const lastFrontRef = useRef(-1)
     const [inView, setInView] = useState(false)
-    const [reduceMotion, setReduceMotion] = useState(false)
+    const reduceMotion = useSiteReducedMotion()
 
     // Drag sensitivity (deg per px). Higher = lighter / easier to spin.
     const DRAG = 0.26
@@ -67,14 +69,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         : viewW < 1024
           ? radiusForGap(38)
           : Math.max(radius, radiusForGap(56))
-
-    useEffect(() => {
-      const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-      const update = () => setReduceMotion(preference.matches)
-      update()
-      preference.addEventListener('change', update)
-      return () => preference.removeEventListener('change', update)
-    }, [])
 
     // Pause everything when the gallery scrolls out of view.
     useEffect(() => {

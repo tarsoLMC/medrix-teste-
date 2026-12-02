@@ -71,10 +71,6 @@
 @media(orientation:landscape) and (max-height:340px) {
  .section[data-viewport-section] {padding:10px 20px}.content{gap:5px 20px}.section .title{height:140px}.description{font-size:12px}.closing{font-size:14px}.button{min-height:38px;padding:8px 12px;font-size:13px}.caption{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce) {
- .section .environment * {animation:none!important}.button{transition:none}.button:hover{transform:none}
-}
-
 /* Same live WebGL field used in Services; animated light heads travel the optical arcs. */
 .vortex {position:absolute;inset:0;opacity:.58;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at 50% 42%,#0003 12%,#000a 63%,#000 100%)}
 .ray {stroke-dasharray:110 890;stroke-dashoffset:1100;animation:raySweep 5.4s linear infinite}
@@ -87,11 +83,6 @@
 .motionControl:hover {background:#2c163c;border-color:#d6a4ff}
 .motionControl:focus-visible {outline:2px solid #e7d4ff;outline-offset:3px}
 @media(max-width:704px) and (orientation:portrait) {.eyebrow{padding-inline:28px}.vortex{opacity:.48}}
-@media(prefers-reduced-motion:reduce) {
- /* Only a deliberate press of the play control enables motion in this mode. */
- .section[data-motion='on'] .environment .ray {animation:raySweep 5.4s linear infinite!important}
- .section[data-motion='on'] .environment .raySecond {animation-delay:-2.7s!important;animation-duration:6.8s!important}
-}
 .section[data-active='false'] .environment .ray {animation-play-state:paused!important}
 
 /* Opacity preserves every word's final space, including glyph positions on the arcs. */
@@ -100,6 +91,4 @@
 .section[data-reading='pending'] .revealWord {opacity:0}
 .section[data-reading='running'] .revealWord {animation:readWord var(--word-fade,240ms) ease var(--word-delay,0ms) both}
 @keyframes readWord {from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce) {
- .section .revealWord {animation:none!important;opacity:1!important}
-}
+:global(html[data-site-motion='off']) .section .revealWord {animation:none!important;opacity:1!important}

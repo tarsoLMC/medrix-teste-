@@ -1,5 +1,7 @@
 'use client'
 
+import { motionIsReduced, subscribeMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef, useState } from 'react'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import styles from './CinematicGlass.module.css'
@@ -165,19 +167,18 @@ export default function CinematicGlass() {
   useEffect(() => {
     const element = section.current
     if (!element) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const coarse = window.matchMedia('(pointer: coarse)')
     let frame = 0
     let visible = false
     const resetMotion = () => element.style.setProperty('--scene-progress', '0')
     const update = () => {
       frame = 0
-      if (reduced.matches || coarse.matches || !visible) return
+      if (motionIsReduced() || coarse.matches || !visible) return
       const rect = element.getBoundingClientRect()
       const progress = Math.max(-1, Math.min(1, (window.innerHeight / 2 - rect.top - rect.height / 2) / ((rect.height + window.innerHeight) / 2)))
       element.style.setProperty('--scene-progress', progress.toFixed(4))
     }
-    const scroll = () => { if (!frame && visible && !reduced.matches && !coarse.matches) frame = requestAnimationFrame(update) }
+    const scroll = () => { if (!frame && visible && !motionIsReduced() && !coarse.matches) frame = requestAnimationFrame(update) }
     const preference = () => { resetMotion(); scroll() }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -198,7 +199,7 @@ export default function CinematicGlass() {
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('resize', scroll, { passive: true })
     document.addEventListener('visibilitychange', pauseIfHidden)
-    reduced.addEventListener('change', preference)
+    const unsubscribe = subscribeMotion(preference)
     coarse.addEventListener('change', preference)
     return () => {
       observer.disconnect()
@@ -206,7 +207,7 @@ export default function CinematicGlass() {
       window.removeEventListener('scroll', scroll)
       window.removeEventListener('resize', scroll)
       document.removeEventListener('visibilitychange', pauseIfHidden)
-      reduced.removeEventListener('change', preference)
+      unsubscribe()
       coarse.removeEventListener('change', preference)
     }
   }, [])

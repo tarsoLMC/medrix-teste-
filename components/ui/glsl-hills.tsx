@@ -1,7 +1,10 @@
 'use client'
 
+import { motionIsReduced, subscribeMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import styles from './Hills.module.css'
 
 interface GLSLHillsProps {
   width?: string
@@ -22,20 +25,42 @@ const GLSLHills = ({
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!canvasRef.current) return
+    const canvas = canvasRef.current
+    const container = containerRef.current
+    if (!canvas || !container) return
 
     // Three.js requires WebGL2. Keep the page usable on devices without it.
     let context: WebGL2RenderingContext | null = null
     try {
-      context = canvasRef.current.getContext('webgl2', { antialias: false })
+      context = canvas.getContext('webgl2', { antialias: false })
     } catch {
       // Some browsers deny GPU contexts instead of returning null.
     }
+    // Keep a lightweight layer available when the GPU is denied or lost in this tab.
+    let visible = false
+    let gpuLost = false
+    let redraw = () => {}
+    const sync = () => {
+      container.dataset.rendering = visible && !document.hidden && !motionIsReduced() ? 'active' : 'paused'
+      redraw()
+    }
+    const useLightLayer = () => {
+      gpuLost = true
+      container.dataset.renderer = 'light'
+      sync()
+    }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() })
+    observer.observe(container)
+    document.addEventListener('visibilitychange', sync)
+    const unsubscribe = subscribeMotion(sync)
+    const detach = () => {
+      observer.disconnect()
+      unsubscribe()
+      document.removeEventListener('visibilitychange', sync)
+    }
     if (!context) {
-      if (containerRef.current) {
-        containerRef.current.style.background = 'radial-gradient(ellipse at 50% 68%, #62349b24, transparent 65%)'
-      }
-      return
+      useLightLayer()
+      return detach
     }
 
     class Plane {
@@ -152,7 +177,7 @@ const GLSLHills = ({
                   noise1 * sin1 * 8.0
                   + noise2 * sin1 * 8.0
                   + noise3 * (abs(sin1) * 2.0 + 0.5)
-                  + pow(sin1, 2.0) * 40.0, 0.0);
+                  + sin1 * sin1 * 40.0, 0.0);
 
                 vPosition = lastPosition;
                 gl_Position = projectionMatrix * modelViewMatrix * vec4(lastPosition, 1.0);
@@ -179,11 +204,15 @@ const GLSLHills = ({
       }
     }
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      context,
-      antialias: false,
-    })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, context, antialias: false })
+    } catch {
+      useLightLayer()
+      return detach
+    }
+    container.dataset.renderer = 'webgl'
+    renderer.debug.onShaderError = useLightLayer
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -193,8 +222,6 @@ const GLSLHills = ({
     )
     const plane = new Plane()
     let animFrameId = 0
-    let visible = false
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let lastTime = performance.now()
 
     const resize = () => {
@@ -206,7 +233,7 @@ const GLSLHills = ({
 
     const renderLoop = () => {
       animFrameId = 0
-      if (!visible || document.hidden || preference.matches) return
+      if (!visible || gpuLost || document.hidden || motionIsReduced()) return
       const now = performance.now()
       const delta = (now - lastTime) / 1000
       lastTime = now
@@ -221,23 +248,29 @@ const GLSLHills = ({
     camera.lookAt(new THREE.Vector3(0, 28, 0))
     scene.add(plane.mesh)
     window.addEventListener('resize', resize)
-    const updateActivity = () => {
+    redraw = () => {
       cancelAnimationFrame(animFrameId)
       animFrameId = 0
-      const active = visible && !document.hidden && !preference.matches
-      canvasRef.current?.setAttribute('data-rendering', active ? 'active' : 'paused')
-      if (active) { lastTime = performance.now(); animFrameId = requestAnimationFrame(renderLoop) }
-      else if (visible && !document.hidden) renderer.render(scene, camera)
+      if (gpuLost || !visible || document.hidden) return
+      if (motionIsReduced()) renderer.render(scene, camera)
+      else {
+        lastTime = performance.now()
+        animFrameId = requestAnimationFrame(renderLoop)
+      }
     }
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateActivity() })
-    observer.observe(canvasRef.current)
-    document.addEventListener('visibilitychange', updateActivity)
-    preference.addEventListener('change', updateActivity)
+    const restore = () => {
+      gpuLost = false
+      container.dataset.renderer = 'webgl'
+      sync()
+    }
+    canvas.addEventListener('webglcontextlost', useLightLayer)
+    canvas.addEventListener('webglcontextrestored', restore)
+    sync()
 
     return () => {
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', updateActivity)
-      preference.removeEventListener('change', updateActivity)
+      detach()
+      canvas.removeEventListener('webglcontextlost', useLightLayer)
+      canvas.removeEventListener('webglcontextrestored', restore)
       window.removeEventListener('resize', resize)
       cancelAnimationFrame(animFrameId)
       plane.mesh.geometry.dispose()
@@ -247,7 +280,7 @@ const GLSLHills = ({
   }, [cameraZ, planeSize, speed])
 
   return (
-    <div ref={containerRef} style={{ position: 'relative', width, height }}>
+    <div ref={containerRef} aria-hidden="true" className={styles.hills} style={{ position: 'relative', width, height }}>
       <canvas
         ref={canvasRef}
         style={{

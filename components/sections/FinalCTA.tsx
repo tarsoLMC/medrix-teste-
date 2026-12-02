@@ -1,5 +1,7 @@
 'use client'
 
+import { useSiteReducedMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
@@ -28,39 +30,26 @@ function readingWords(group: number, curved = false, start = 0, end = CTA_READIN
 
 export default function FinalCTA() {
   const section = useRef<HTMLElement>(null)
-  const [motionOn, setMotionOn] = useState(false)
+  const reduced = useSiteReducedMotion()
+  const [backgroundPaused, setBackgroundPaused] = useState(false)
+  const motionOn = !reduced && !backgroundPaused
   const [inView, setInView] = useState(false)
-  const manualMotion = useRef(false)
 
   useEffect(() => {
     const element = section.current
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (!element || preference.matches || !('IntersectionObserver' in window)) return
+    if (!element || reduced || !('IntersectionObserver' in window)) return
     element.dataset.reading = 'pending'
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return
       element.dataset.reading = 'running'
       observer.disconnect()
     }, { threshold: .12 })
-    const finish = () => {
-      if (preference.matches) { element.dataset.reading = 'complete'; observer.disconnect() }
-    }
     observer.observe(element)
-    preference.addEventListener('change', finish)
     return () => {
       observer.disconnect()
-      preference.removeEventListener('change', finish)
       element.dataset.reading = 'complete'
     }
-  }, [])
-
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => { if (!manualMotion.current) setMotionOn(!preference.matches) }
-    update()
-    preference.addEventListener('change', update)
-    return () => preference.removeEventListener('change', update)
-  }, [])
+  }, [reduced])
 
   useEffect(() => {
     const element = section.current
@@ -81,7 +70,7 @@ export default function FinalCTA() {
     <section ref={section} id="proximo-passo" data-viewport-section="finalcta" data-cinematic-cta data-active="false" data-motion={motionOn ? 'on' : 'off'} className={styles.section} aria-labelledby="next-step-title">
       <div className={styles.environment} aria-hidden="true">
         <div className={styles.haze} />
-        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} respectReducedMotion={false} />}</div>
+        <div className={styles.vortex}>{motionOn && inView && <InteractiveNeuralVortex pixelRatioLimit={1.25} />}</div>
         <div className={`${styles.optic} ${styles.opticLeft}`} />
         <div className={`${styles.optic} ${styles.opticRight}`} />
         <svg className={styles.trails} viewBox="0 0 1600 900" preserveAspectRatio="none">
@@ -102,11 +91,11 @@ export default function FinalCTA() {
         <div className={styles.floor} />
         <div className={styles.dust}>{particles.map((style, i) => <i key={i} style={style as CSSProperties} />)}</div>
       </div>
-      <button type="button" className={styles.motionControl} aria-label={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} title={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} aria-pressed={motionOn} onClick={() => { manualMotion.current = true; setMotionOn(value => !value) }}>
+      {!reduced && <button type="button" className={styles.motionControl} aria-label={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} title={motionOn ? 'Pausar animação do fundo' : 'Animar fundo'} aria-pressed={motionOn} onClick={() => setBackgroundPaused(value => !value)}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           {motionOn ? <path d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path d="M4 2.5v11L13 8z" />}
         </svg>
-      </button>
+      </button>}
       <div className={styles.content}>
         <p className={styles.eyebrow}>O próximo passo é seu</p>
         <h2 id="next-step-title" className={styles.title}>

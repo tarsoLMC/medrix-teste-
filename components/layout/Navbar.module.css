@@ -163,3 +163,17 @@
   .contactButton { min-height: 38px; border-radius: 12px; padding-inline: 12px; font-size: 12px; }
   .navLink { font-size: 12px; padding: 8px; }
 }
+
+.motionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 5px 9px;
+  color: #e3d7f6;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 12px;
+}
+.motionButton:hover { background: #b797ee19; }
+.motionButton:focus-visible { outline: 2px solid #c997ff; }

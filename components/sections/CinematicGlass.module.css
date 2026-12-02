@@ -125,13 +125,11 @@
   .closeout h3 { font-size: 1.35rem; }
   .cta { font-size: .8rem; }
 }
-@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+@media (pointer: coarse) {
   .beam, .lensLayer, .playLayer { transform: none; }
   .film { transform: rotate(-2deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
+:global(html[data-site-motion='off']) .section * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 
 /* Each editorial scene fits the usable desktop viewport at browser zoom 100%. */
 @media (min-width: 44.01rem) {

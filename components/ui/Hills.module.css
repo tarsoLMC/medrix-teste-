@@ -1,0 +1,17 @@
+.hills { overflow: hidden; }
+.hills[data-renderer='light'] canvas { visibility: hidden; }
+.hills[data-renderer='light']::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(ellipse at 23% 68%, #7234ad66, transparent 37%),
+    radial-gradient(ellipse at 75% 58%, #6044ae59, transparent 38%);
+  animation: hillsDrift 7s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.hills[data-renderer='light'][data-rendering='active']::before { animation-play-state: running; }
+@keyframes hillsDrift {
+  from { transform: translate(-5%, 3%) rotate(-4deg); }
+  to { transform: translate(6%, -4%) rotate(4deg); }
+}

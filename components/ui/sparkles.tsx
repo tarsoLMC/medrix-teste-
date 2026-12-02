@@ -1,5 +1,7 @@
 'use client'
 
+import { useSiteReducedMotion } from '@/lib/site-motion'
+
 import { useEffect, useId, useState } from 'react'
 import Particles, { initParticlesEngine } from '@tsparticles/react'
 import { loadSlim } from '@tsparticles/slim'
@@ -31,6 +33,7 @@ export function Sparkles({
   color = '#FFFFFF',
   background = 'transparent',
 }: SparklesProps) {
+  const reduced = useSiteReducedMotion()
   const [isReady, setIsReady] = useState(false)
 
   useEffect(() => {
@@ -47,11 +50,11 @@ export function Sparkles({
     fpsLimit: 30,
     pauseOnBlur: true,
     pauseOnOutsideViewport: true,
-    motion: { reduce: { value: true, factor: 4 }, disable: true },
+    motion: { reduce: { value: false }, disable: false },
     particles: {
       color: { value: color },
       move: {
-        enable: true,
+        enable: !reduced,
         direction: 'none' as const,
         speed: { min: minSpeed ?? speed / 10, max: speed },
         straight: false,
@@ -59,7 +62,7 @@ export function Sparkles({
       number: { value: density },
       opacity: {
         value: { min: minOpacity ?? opacity / 10, max: opacity },
-        animation: { enable: true, sync: false, speed: opacitySpeed },
+        animation: { enable: !reduced, sync: false, speed: opacitySpeed },
       },
       size: { value: { min: minSize ?? size / 2.5, max: size } },
     },

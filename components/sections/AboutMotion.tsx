@@ -1,16 +1,18 @@
 'use client'
 
+import { useSiteReducedMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef } from 'react'
 
 /** Progressive enhancement: server copy stays readable without JavaScript. */
 export default function AboutMotion() {
+  const reduced = useSiteReducedMotion()
   const marker = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const section = marker.current?.closest('section')
     if (!section || !('IntersectionObserver' in window)) return
     const elements = Array.from(section.querySelectorAll<HTMLElement>('[data-about-reveal]'))
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const frames = new Set<number>()
     let disposed = false
 
@@ -32,7 +34,7 @@ export default function AboutMotion() {
       const start = performance.now() + delay
       number.textContent = `${prefix}0`
       const tick = (now: number) => {
-        if (disposed || preference.matches) return
+        if (disposed || reduced) return
         const progress = Math.max(0, Math.min(1, (now - start) / 1450))
         const value = Math.floor(target * (1 - Math.pow(1 - progress, 3)))
         number.textContent = `${prefix}${progress === 1 ? target : value}`
@@ -56,20 +58,17 @@ export default function AboutMotion() {
       })
     }, { threshold: .15 })
 
-    const onPreference = () => { if (preference.matches) { observer.disconnect(); finish() } }
-    if (preference.matches) finish()
+    if (reduced) finish()
     else elements.forEach(element => {
       element.dataset.aboutReveal = 'pending'
       observer.observe(element)
     })
-    preference.addEventListener('change', onPreference)
     return () => {
       disposed = true
       observer.disconnect()
-      preference.removeEventListener('change', onPreference)
       finish()
     }
-  }, [])
+  }, [reduced])
 
   return <span ref={marker} hidden aria-hidden="true" />
 }

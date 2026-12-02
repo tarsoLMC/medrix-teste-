@@ -1,5 +1,7 @@
 'use client'
 
+import { motionIsReduced, subscribeMotion } from '@/lib/site-motion'
+
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import SectionHeader from '@/components/ui/SectionHeader'
@@ -32,9 +34,8 @@ export default function Services() {
     if (!track) return
 
     const SPEED = 0.5
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let visible = false
-    const active = () => visible && !document.hidden && !preference.matches
+    const active = () => visible && !document.hidden && !motionIsReduced()
 
     const getSingleSetWidth = () => {
       return (track.scrollWidth / DUPLICATED.length) * SERVICES.length
@@ -75,7 +76,7 @@ export default function Services() {
       updateActivity()
     }, { threshold: .01 })
     observer.observe(track.closest('section') ?? track)
-    preference.addEventListener('change', updateActivity)
+    const unsubscribe = subscribeMotion(updateActivity)
     document.addEventListener('visibilitychange', updateActivity)
 
     // --- Pointer drag ---
@@ -117,7 +118,7 @@ export default function Services() {
     return () => {
       cancelAnimationFrame(rafRef.current)
       observer.disconnect()
-      preference.removeEventListener('change', updateActivity)
+      unsubscribe()
       document.removeEventListener('visibilitychange', updateActivity)
       track.removeEventListener('pointerdown', onPointerDown)
       track.removeEventListener('pointermove', onPointerMove)

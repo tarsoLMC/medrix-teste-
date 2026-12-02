@@ -12,12 +12,21 @@ function fixture(file, refs, props = {}, reduced = false, extra = {}) {
  win.IntersectionObserver=IO
  let refIndex=0
  const react={useEffect:cb=>effects.push(cb),useRef:value=>({current:value===null?refs[refIndex++]:value})}
+ const settings = new Map()
+ win.localStorage = {
+   getItem: key => settings.get(key) ?? null,
+   setItem: (key, value) => settings.set(key, value),
+ }
+ react.useSyncExternalStore = (_subscribe, getSnapshot) => getSnapshot()
+ const motionModule = {exports:{}}
+ const motionSource = ts.transpileModule(fs.readFileSync('lib/site-motion.ts','utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText
+ vm.runInNewContext(motionSource, {exports:motionModule.exports, module:motionModule, window:win, require:()=>react})
  const mod={exports:{}}
  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS}}).outputText
- vm.runInNewContext(code,{exports:mod.exports,module:mod,require:n=>n==='react'?react:n==='react/jsx-runtime'?{jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})}:n.endsWith('.css')?{default:{reveal:'reveal'}}:extra[n]??{},window:win,document:doc,IntersectionObserver:IO,performance:{now:()=>100},requestAnimationFrame:cb=>{frames.set(++id,cb);return id},cancelAnimationFrame:n=>frames.delete(n),Float32Array})
+ vm.runInNewContext(code,{exports:mod.exports,module:mod,require:n=>n==='react'?react:n==='react/jsx-runtime'?{jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})}:n.endsWith('.css')?{default:{reveal:'reveal'}}:n==='@/lib/site-motion'?motionModule.exports:extra[n]??{},window:win,document:doc,IntersectionObserver:IO,performance:{now:()=>100},requestAnimationFrame:cb=>{frames.set(++id,cb);return id},cancelAnimationFrame:n=>frames.delete(n),Float32Array})
  const Component=mod.exports.default||mod.exports.GLSLHills
  Component(props);const cleanup=effects.map(cb=>cb()).filter(Boolean)
- return {frames,media,doc,enter:v=>observer.cb([{isIntersecting:v}]),visibility:()=>listeners.visibilitychange(),preference:()=>mediaListeners.change(),cleanup:()=>cleanup.forEach(cb=>cb()),frame:()=>{const [key,cb]=frames.entries().next().value;frames.delete(key);cb(200)}}
+ return {frames,media,doc,motion:motionModule.exports,settings,enter:v=>observer.cb([{isIntersecting:v}]),visibility:()=>listeners.visibilitychange(),preference:()=>mediaListeners.change(),cleanup:()=>cleanup.forEach(cb=>cb()),frame:()=>{const [key,cb]=frames.entries().next().value;frames.delete(key);cb(200)}}
 }
 function gpu(reduced=false,props={}) {
  let draws=0,buffers=0
@@ -49,6 +58,13 @@ assert.equal(service.frames.size,0);service.enter(true);assert.equal(service.fra
 service.doc.hidden=true;service.visibility();assert.equal(service.frames.size,0)
 service.doc.hidden=false;service.visibility();assert.equal(service.frames.size,1)
 service.media.matches=true;service.preference();assert.equal(service.frames.size,0)
+// A browser reporting reduced motion must start again on explicit opt-in.
+service.motion.setMotionEnabled(true)
+assert.equal(service.frames.size,1)
+assert.equal(track.dataset.autoMotion,'active')
+assert.equal(service.settings.get('medrix:motion'),'on')
+service.motion.setMotionEnabled(false)
+assert.equal(service.frames.size,0)
 service.enter(false);service.cleanup();assert.equal(service.frames.size,0)
 let softwareDraws=0
 const softwareContext={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData:()=>softwareDraws++}
@@ -59,6 +75,20 @@ assert.equal(software.frames.size,0);software.enter(true);software.frame();asser
 assert.ok(softwareCanvas.width*softwareCanvas.height<18000)
 software.doc.hidden=true;software.visibility();assert.equal(software.frames.size,0)
 software.doc.hidden=false;software.visibility();assert.equal(software.frames.size,1)
+software.media.matches=true;software.preference();assert.equal(software.frames.size,0)
+software.motion.setMotionEnabled(true);assert.equal(software.frames.size,1)
 software.enter(false);assert.equal(software.frames.size,0);software.cleanup()
 console.log('PASS: software fallback renders actual field, respects visibility and pixel budget')
 console.log('PASS: GPU viewport/visibility/reduced-motion/manual override/pixel cap/cleanup/fallback; safe reveal; services viewport/visibility/reduced-motion')
+
+const hillsRoot = {dataset:{}}
+const hills = fixture('components/ui/glsl-hills.tsx',[{getContext:()=>null}, hillsRoot],{},true)
+hills.enter(true)
+assert.equal(hillsRoot.dataset.renderer, 'light')
+assert.equal(hillsRoot.dataset.rendering, 'paused')
+hills.motion.setMotionEnabled(true)
+assert.equal(hillsRoot.dataset.rendering, 'active')
+hills.enter(false)
+assert.equal(hillsRoot.dataset.rendering, 'paused')
+hills.cleanup()
+console.log('PASS: site preference resumes motion under OS reduction and pauses hero fallback offscreen')
