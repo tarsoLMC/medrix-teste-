@@ -8,7 +8,7 @@
   padding: 20px 24px;
   overflow: clip;
   scroll-margin-top: var(--header-offset, 96px);
-  background: #09080c;
+  background: #030305;
   color: #f5f2fa;
 }
 .section::before {
@@ -24,7 +24,7 @@
 .heading h2 strong { color: var(--proof); font-weight: inherit; }
 .description { position: absolute; z-index: 2; top: 25%; left: 44%; width: 55%; font-size: clamp(14px, 1.45cqw, 19px); line-height: 1.4; margin: 0; }
 .ribbon { display: block; position: absolute; inset: 25% -3% 10%; pointer-events: none; }
-.ribbon img { width: 100%; height: 100%; object-fit: contain; }
+.ribbon canvas { display: block; width: 100%; height: 100%; }
 .metrics { margin: 0; }
 .metric { position: absolute; z-index: 2; color: var(--proof); display: flex; flex-direction: column; width: 18%; }
 .metric dd { order: -1; margin: 0; font-family: var(--font-heading), sans-serif; font-weight: 750; font-size: clamp(42px, 5.4cqw, 72px); line-height: .98; letter-spacing: -.055em; }
@@ -86,7 +86,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .section { scroll-behavior: auto; } }
 
-@media (min-width: 768px) and (min-height: 601px) { .ribbon img { transform: scale(1.16); } }
+
 @media (max-width: 1023px) and (orientation: portrait) { .niches dd { font-size: clamp(60px, 18cqw, 80px); } }
 @media (orientation: landscape) and (max-height: 340px) {
   .composition { height: max(190px, calc(var(--scene-height) - 24px)); }
@@ -96,3 +96,11 @@
   .description { top: 35%; font-size: 12px; }
   .niches dd { font-size: 42px; }
 }
+
+.ribbon { pointer-events: none; }
+.vectorFallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ribbon[data-renderer="webgl"] .vectorFallback { display: none; }
+.starfield { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; mask-image: linear-gradient(transparent, #000 12% 88%, transparent); }
+.starfield i { position: absolute; border-radius: 50%; background: #e9d9ff; opacity: .4; box-shadow: 0 0 5px #d0a5ff66; animation: aboutSnow 22s linear infinite; }
+@keyframes aboutSnow { from { transform: translate3d(0, -600px, 0); } to { transform: translate3d(-35px, 850px, 0); } }
+@media (prefers-reduced-motion: reduce) { .starfield i { animation: none; } }

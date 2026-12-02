@@ -1,4 +1,5 @@
 import styles from './About.module.css'
+import AboutRibbon3D from './AboutRibbon3D'
 
 const metrics = [
   { value: '+50', label: 'Clientes atendidos', position: 'clients' },
@@ -7,10 +8,11 @@ const metrics = [
   { value: '3', label: 'Anos de experiência', position: 'years' },
 ]
 
-/** About and proof numbers form one editorial scene, with independent phone art. */
+/** About and proof numbers form one editorial scene, with independent phone geometry. */
 export default function About() {
   return (
     <section id="sobre" className={styles.section} aria-labelledby="about-title" data-about-section>
+      <div className={styles.starfield} aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 7) % 100}%`, top: `${(i * 23) % 100}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${18 + i % 13}s`, width: i % 4 === 0 ? 3 : 1, height: i % 4 === 0 ? 3 : 1 }} />)}</div>
       <span id="stats" className={styles.anchor} aria-hidden="true" />
       <div className={styles.composition}>
         <header className={styles.heading}>
@@ -18,12 +20,7 @@ export default function About() {
           <h2 id="about-title">Não somos só uma agência. <span>Somos sua <strong>direção estratégica.</strong></span></h2>
         </header>
         <p className={styles.description}>Audiovisual, estratégia e posicionamento em uma só direção.</p>
-        <picture className={styles.ribbon}>
-          <source media="(max-width: 1023px) and (orientation: portrait)" srcSet="/cinematic/about-ribbon-mobile.webp" />
-          {/* Native picture keeps the separately composed mobile artwork intact. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/cinematic/about-ribbon-desktop.webp" width="1774" height="887" alt="Película roxa de vidro com a frase Medrix — Isso é marketing" loading="lazy" decoding="async" />
-        </picture>
+        <AboutRibbon3D />
         <dl className={styles.metrics} aria-label="Medrix em números">
           {metrics.map(({ value, label, position }) => (
             <div key={position} className={`${styles.metric} ${styles[position]}`}>
