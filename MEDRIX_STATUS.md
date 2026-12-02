@@ -262,3 +262,11 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Fundo preto com volumes de luz, sombras e piso em perspectiva estáticos. Bordas suavizadas e composição em screen integram o preto ao ambiente. Nenhum canvas, Three.js, animação, parallax ou partículas nesta seção. AboutRibbon3D.tsx fica preservado no histórico/projeto, sem importação ou execução.
 - Sem CTA e sem foto de Rafael neste bloco. Restante do site preservado. Enquadramento considera --scene-height, sem zoom artificial do navegador.
 - Build/TypeScript aprovados; conferência inicial desktop 1366×650 e telefone 390×844 comparou a composição com a referência original. Próxima ação: conferência final e publicação independente.
+
+## Publicação da arte original sem movimento
+- Commit 02ee0b3c28422c6c44112bc9d01ca28d1adca594.
+- URL: https://medrix-original-khbaowo81-tarso2.vercel.app/#sobre
+- Deployment dpl_12m6UqZfwjhVXzms1989g5tkKui8: READY.
+- Chromium: 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402 e 1366×650: arte inteira dentro da seção, sem overflow horizontal, zero canvas e zero animações neste bloco.
+- Público 390×844: arte carregada, sem erros no console capturado; composição do telefone conferida com a referência aprovada. Safari físico não testado.
+- ZIP: Medrix_Arte_Aprovada_Estatica_Completo.zip. Próxima ação: revisão visual do usuário. Não voltar a redesenhar ou animar a fita.
