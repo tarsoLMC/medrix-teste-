@@ -323,3 +323,13 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Tipografia Inter no título e métricas substitui Syne expandida para manter legibilidade e evitar corte do +200. Fita desktop ampliada e extremidades suavizadas por máscara; nenhum retângulo de fundo acompanha a arte transparente.
 - Chromium público: 320×740, 390×680, 390×844, 412×915, 768×1024, 874×402, 1366×650, 2560×720, 3440×1440 e 844×280 sem overflow horizontal nem recorte dos textos/indicadores. Sem erros no console capturado.
 - Ajuste final amplia a fita em paisagem e retira o conector de Todos os nichos de cima das etiquetas. Próxima ação: conferir a publicação final e entregar. Safari físico não exercitado.
+
+## Entrega — seção reconstruída como elementos reais
+- Commit de código: d5880dba20edd3a9b1e85bfc8d7eace038f6e9e2. Branch feature/cinematic-glass-v3.
+- Prévia independente: https://medrix-original-hc5tsced5-tarso2.vercel.app/#sobre
+- Deployment dpl_6aEUpiFeaS2PkDR2pGXoD1Mp1XRv: READY, conferido publicamente em 1366×650, 390×844 e 874×402 após os últimos ajustes. Sem erros no console capturado.
+- Build e TypeScript locais aprovados. Testes de limites e overflow realizados nas dez proporções registradas acima; conferência visual final em PC, retrato e paisagem. Não alegar testes em iPhone/Samsung físicos.
+- Capturas reais: Medrix_Elementos_Separados_PC.jpg e Medrix_Elementos_Separados_Celular.jpg. ZIP completo: Medrix_Elementos_Separados_Completo.zip.
+- Original preservado: https://medrix-original-previa.vercel.app/
+- Próxima ação: revisão visual do usuário; manter elementos HTML/CSS independentes, fundo de toda a seção e fita estática. Não voltar a usar screenshot da seção como implementação.
+
