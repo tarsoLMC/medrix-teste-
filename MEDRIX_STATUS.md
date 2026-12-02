@@ -386,3 +386,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Controle discreto play/pause no canto superior direito. Se prefers-reduced-motion estiver ativo, inicia estático e permite ativação manual explícita; WebGL não monta até usuário ativar. Pausa com aba oculta ou seção fora de vista. Fallback de traços SVG continua disponível sem WebGL.
 - Build/TypeScript/diff --check aprovados. Efeito real transpilado validado com hooks/observador controlados: autoplay normal, pause manual, ativação com preferência reduzida, cap de pixels e desmontagem ao ocultar aba passaram. Isso não substitui QA visual de GPU real.
 - Navegador conectado ainda indisponível (contexto de origem ausente); sem confirmação visual desta etapa. Próxima ação: publicar e verificar entrega HTTP dos novos estilos/controle.
+
+## Publicação — WebGL e raios em movimento
+- Código: a74a20aaf8e06de8dfde6d16a403b5829b587105. Prévia: https://medrix-original-3276pahlb-tarso2.vercel.app/#proximo-passo
+- Deployment dpl_DgModP6H8NTCxyBM6nRMn2XjB2QN: READY. Página e cinco folhas CSS verificadas via HTTP 200; controle Animar fundo e estilos raySweep/data-motion entregues.
+- Build e testes controlados de estado aprovados; renderização WebGL e aparência não observadas em navegador nesta sessão por indisponibilidade do contexto conectado. Não afirmar QA de GPU/aparelho físico ou console visual.
+- Controle circular no canto superior direito: play habilita movimento explicitamente se o aparelho usa Reduzir Movimento; pause desliga WebGL e traços. Sem mexer na tipografia, proporções e botão aprovados.
+- ZIP: Medrix_CTA_Raios_Animados_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário ou QA com navegador conectado disponível.
