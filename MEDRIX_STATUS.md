@@ -297,3 +297,9 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Conferência local em 1366×650 e 390×844: gradiente roxo na própria section, ocupando toda a largura e a altura. Sem overflow horizontal; composição e proporções preservadas.
 - Conferência pública: fundo computado linear-gradient com cores #1d0c31, #2a1243 e #190c2d, visível até as bordas. Sem erros no console capturado. Build/TypeScript aprovados.
 - ZIP: Medrix_Fundo_Roxo_Secao_Completo.zip. Próxima ação: revisão do usuário; Safari físico não testado. Original preservado.
+
+## Restaurar contraste exato da referência
+- Usuário rejeitou o roxo clareado aplicado à seção. A referência é preto profundo com iluminação roxa localizada, e deve comandar o resultado visual.
+- Removidos gradiente opaco roxo, volumes CSS extras e mix-blend-mode screen que lavava a arte. Desktop sem padding nem limite de 1600 px: composição ocupa toda a seção na proporção aprovada, respeitando a altura útil.
+- Arte estática e composição do telefone preservadas, sem refazer fita nem animar. Em janelas ultralargas e baixas o encaixe mantém toda a composição visível.
+- Arquivos alterados: About.module.css e este registro. Próxima ação: build, comparação visual e publicação independente.
