@@ -239,3 +239,19 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Primeira prévia 3D: d336705a4d4bf8d840d3505fc9a408db55af76b5, https://medrix-original-bz1ciujz5-tarso2.vercel.app/#sobre — WebGL confirmado no Edge conectado, sem erros capturados no site. Ajuste posterior suaviza reflexos e libera espaço perto dos indicadores.
 - Navegador cloud sem aceleração gráfica mostrou fallback; navegador Edge conectado confirmou canvas e data-renderer=webgl em telefone e desktop. Build/TypeScript aprovados após corrigir tipo de BufferGeometry.
 - Próxima ação: publicar refinamento e conferir renderização, enquadramento e entregar ZIP atualizado.
+
+## Validação do refinamento 3D
+- Enquadramento 320×740, 390×680, 412×915, 768×1024, 874×402, 844×280 e 1366×650: sem overflow horizontal, sem textos ultrapassando a seção e zero elementos img neste bloco.
+- Malha WebGL confirmada no Edge conectado em 390×844 e 1366×650. Console capturado sem erros do site. Partículas e quadro 3D mantêm textos em HTML.
+- Ajustes de material: reflexos mais suaves, textura GPU limitada a 4096×256, curva mobile mais larga e afastada de +200.
+- Commit final: b2b9a29719a871898e4fbf821733a27f8b7bf7c9.
+- ZIP completo: Medrix_3D_Real_Completo.zip.
+
+- Layout horizontal final reserva a faixa central inferior para a fita e desloca +200 à direita; apoio termina antes do canvas. Validado em 874×402 com cena de 342 px.
+
+## Publicação final 3D real
+- URL: https://medrix-original-e8djbcdz9-tarso2.vercel.app/#sobre
+- Deployment dpl_EaPV6Rk9n9wkApbetir8npVDdSRD: READY.
+- Conferência pública final em 874×402: data-renderer=webgl, sem overflow horizontal, sem erros capturados no console, texto separado da fita.
+- Versões intermediárias 390×844 e 1366×650 também confirmaram WebGL no mesmo navegador. Safari físico não exercitado.
+- Build local e Vercel aprovados. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário no aparelho.
