@@ -230,3 +230,12 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Commit de implementação: d7e8966e8a4d5785fdf4b7c8db466d80e813959f. Deployment: dpl_5dHBgxK1VEY6YyZGtmHfTBkvtdem, READY.
 - Conferência pública: 390×844 (seção 756 px) e 1366×650 (554 px), artes corretas carregadas por orientação, sem overflow horizontal e sem erros no console capturado. Menu Sobre navega até a seção.
 - ZIP completo: Medrix_Quem_Somos_Cinematico_Completo.zip. Próxima ação: revisão visual do usuário em aparelho físico; versão original preservada.
+
+## Correção: seção 3D real e fundo vivo
+- A versão anterior usava arte WebP estática na fita; substituída por AboutRibbon3D.tsx com malha paramétrica Three.js, perfurações por textura procedural de canvas e frase impressa na superfície. Nenhuma imagem de fita é carregada pela seção.
+- Curvas diferentes para desktop e telefone/tablet; reflexos, iluminação, rotação suave e resposta discreta ao mouse. Fundo preto com 30 partículas claras em queda.
+- Inicialização próxima ao viewport, limite de pixel ratio 1.5, textura até 4096×256, alvo de 30 fps, pausa fora da tela/aba e prefers-reduced-motion respeitado. ResizeObserver recalcula a câmera sem zoom do site.
+- Sem WebGL2, usa versão vetorial de segurança; não afirmar 3D ativo nessa situação.
+- Primeira prévia 3D: d336705a4d4bf8d840d3505fc9a408db55af76b5, https://medrix-original-bz1ciujz5-tarso2.vercel.app/#sobre — WebGL confirmado no Edge conectado, sem erros capturados no site. Ajuste posterior suaviza reflexos e libera espaço perto dos indicadores.
+- Navegador cloud sem aceleração gráfica mostrou fallback; navegador Edge conectado confirmou canvas e data-renderer=webgl em telefone e desktop. Build/TypeScript aprovados após corrigir tipo de BufferGeometry.
+- Próxima ação: publicar refinamento e conferir renderização, enquadramento e entregar ZIP atualizado.

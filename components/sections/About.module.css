@@ -104,3 +104,5 @@
 .starfield i { position: absolute; border-radius: 50%; background: #e9d9ff; opacity: .4; box-shadow: 0 0 5px #d0a5ff66; animation: aboutSnow 22s linear infinite; }
 @keyframes aboutSnow { from { transform: translate3d(0, -600px, 0); } to { transform: translate3d(-35px, 850px, 0); } }
 @media (prefers-reduced-motion: reduce) { .starfield i { animation: none; } }
+
+.section[data-scene-motion="paused"] .starfield i { animation-play-state: paused; }

@@ -28,7 +28,7 @@ export default function AboutRibbon3D() {
         renderer.setClearColor(0x000000, 0)
         renderer.outputColorSpace = THREE.SRGBColorSpace
         renderer.toneMapping = THREE.ACESFilmicToneMapping
-        renderer.toneMappingExposure = 1.2
+        renderer.toneMappingExposure = .85
         renderer.domElement.setAttribute('aria-hidden', 'true')
         host.appendChild(renderer.domElement)
         const scene = new THREE.Scene()
@@ -41,17 +41,18 @@ export default function AboutRibbon3D() {
         room.dispose()
         pmrem.dispose()
         scene.add(new THREE.AmbientLight(0xb99ae8, 1.4))
-        const key = new THREE.PointLight(0xf9ecff, 55, 30)
+        const key = new THREE.PointLight(0xf9ecff, 28, 30)
         key.position.set(-3, 4, 6); scene.add(key)
-        const violet = new THREE.PointLight(0xa25bff, 55, 25)
+        const violet = new THREE.PointLight(0xa25bff, 32, 25)
         violet.position.set(4, -1, 3); scene.add(violet)
-        const rim = new THREE.PointLight(0xffffff, 35, 25)
+        const rim = new THREE.PointLight(0xffffff, 20, 25)
         rim.position.set(-4, -3, 2); scene.add(rim)
 
         // Perforations and lettering are drawn procedurally, never a scene screenshot.
         const textureCanvas = document.createElement('canvas')
-        textureCanvas.width = 6144; textureCanvas.height = 384
+        textureCanvas.width = Math.min(4096, renderer.capabilities.maxTextureSize); textureCanvas.height = 256
         const ctx = textureCanvas.getContext('2d')!
+        ctx.scale(textureCanvas.width / 6144, textureCanvas.height / 384)
         const gradient = ctx.createLinearGradient(0, 0, 0, 384)
         gradient.addColorStop(0, '#f1c9ff'); gradient.addColorStop(.055, '#ae62e2')
         gradient.addColorStop(.22, '#552184'); gradient.addColorStop(.5, '#391264')
@@ -72,9 +73,9 @@ export default function AboutRibbon3D() {
         texture.colorSpace = THREE.SRGBColorSpace
         texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4)
         const material = new THREE.MeshPhysicalMaterial({
-          map: texture, color: 0xe9ccff, metalness: .38, roughness: .22,
+          map: texture, color: 0xe9ccff, metalness: .28, roughness: .3,
           clearcoat: 1, clearcoatRoughness: .12, side: THREE.DoubleSide,
-          alphaTest: .45, envMapIntensity: 1.3,
+          alphaTest: .45, envMapIntensity: .8,
         })
         const edgeMaterial = new THREE.LineBasicMaterial({ color: 0xd4a3ff, transparent: true, opacity: .75 })
         const group = new THREE.Group(); scene.add(group)
@@ -96,7 +97,8 @@ export default function AboutRibbon3D() {
             const t = i / segments, center = curve.getPoint(t), tangent = curve.getTangent(t)
             const across = new THREE.Vector3(0,0,1).cross(tangent).normalize()
             across.applyAxisAngle(tangent, Math.sin(t * Math.PI * 3) * (mobile ? .25 : .38))
-            const half = mobile ? .46 : .55
+            center.x *= mobile ? 1.4 : .88
+            const half = mobile ? .58 : .55
             const a = center.clone().addScaledVector(across, -half)
             const b = center.clone().addScaledVector(across, half)
             left.push(a); right.push(b)
@@ -118,6 +120,7 @@ export default function AboutRibbon3D() {
           texture.needsUpdate=true
           const box=new THREE.Box3().setFromObject(group), center=box.getCenter(new THREE.Vector3())
           group.position.copy(center.multiplyScalar(-1))
+          if (!mobile) group.position.y -= .25
         }
         build()
         let frame=0, visible=false, lost=false, last=0, elapsed=0
@@ -150,7 +153,7 @@ export default function AboutRibbon3D() {
           start()
         }
         const resizer=new ResizeObserver(resize);resizer.observe(host)
-        const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else{cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'})
+        const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;host.closest('section')?.setAttribute('data-scene-motion', visible ? 'active' : 'paused');if(visible)start();else{cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'})
         visibility.observe(host)
         const pointer=(event:PointerEvent)=>{if(event.pointerType!=='mouse'||reduced.matches)return;const b=host.getBoundingClientRect();target.x=(event.clientX-b.left)/b.width-.5;target.y=(event.clientY-b.top)/b.height-.5}
         const leave=()=>{target.x=0;target.y=0}
