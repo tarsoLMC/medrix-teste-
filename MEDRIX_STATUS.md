@@ -447,3 +447,10 @@ A etapa solicitada está concluída. A próxima alteração deve partir da branc
 - Deployment dpl_2KwFSRUazLDgNKfmMjGQwc7BA14K: READY. Chrome cloud público confirmou um canvas ativo, contadores finais corretos, fita sem animação e nenhum overflow horizontal. Logs capturados apenas com falha de metadata da extensão, sem erro da aplicação observado.
 - Capturas reais: Medrix_Quem_Somos_Fundo_Desktop.jpg (publicado), Medrix_Quem_Somos_Fundo_Celular.jpg (build local equivalente, iframe390×680). Feixes em movimento confirmados por strokeDashoffset variando de889.689 para549.982 sem mudar a fita.
 - ZIP completo: Medrix_Quem_Somos_Fundo_Animado_Completo.zip. Original e prévias anteriores preservados. Próxima ação: revisão visual do usuário; nenhuma alteração adicional necessária para esta solicitação.
+
+## Encerramento simples — Faça parte da Medrix
+- Nova ClosingCTA depois de Processo e antes do rodapé. Título branco/lilás e botão verde suave “Tenha um diagnóstico grátis”, sem ícone, direcionado ao WhatsApp5521993969489 com mensagem de diagnóstico.
+- Fundo escuro texturizado com ruído SVG estático e gradientes discretos; sem animações, WebGL, novas dependências ou imagem da seção. WhatsApp flutuante oculto enquanto o encerramento aparece, mantendo o bloco sem símbolo.
+- Arquivos: app/page.tsx, components/sections/ClosingCTA.tsx, ClosingCTA.module.css e components/ui/WhatsAppButton.tsx.
+- Build Next.js/TypeScript e diff --check aprovados. QA Chrome cloud/iframe1366×650,320×740,390×680,874×402 e844×280: texto/botão dentro da seção, sem overflow horizontal, zero ícones no bloco e animation none. Visual PC/mobile e ocultação do flutuante conferidos. Não constitui teste em aparelho físico.
+- Próxima ação: salvar commit e publicar prévia independente.
